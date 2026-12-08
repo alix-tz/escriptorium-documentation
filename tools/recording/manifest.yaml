@@ -73,3 +73,6 @@ train/monitor_models_list.gif: train:monitor_models_list
 collaborate/escriptorium_collaborate_share_project.gif: collaborate:share_project
 collaborate/escriptorium_collaborate_share_model.gif: collaborate:share_model
 collaborate/escriptorium_collaborate_share_document.gif: collaborate:share_document
+users/login_logout.gif: users:login_logout
+users/review_edit_profile.gif: users:review_edit_profile
+users/invite.gif: users:invite
