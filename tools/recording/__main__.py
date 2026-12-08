@@ -128,6 +128,8 @@ def main():
             is_gif = rel.endswith(".gif")
             vp = cfg["viewport"]
             scenario = load_scenario(spec)
+            if hasattr(scenario, "prepare"):      # slow off-camera setup runs before the video starts
+                scenario.prepare(cfg)
             ctx = browser.new_context(
                 storage_state=None if getattr(scenario, "anonymous", False) else state,
                 viewport=vp,

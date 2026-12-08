@@ -70,3 +70,6 @@ search/search_document_tlevels.gif: search:search_scope
 train/train_recognizer.gif: train:train_recognizer
 train/train_segmenter.gif: train:train_segmenter
 train/monitor_models_list.gif: train:monitor_models_list
+collaborate/escriptorium_collaborate_share_project.gif: collaborate:share_project
+collaborate/escriptorium_collaborate_share_model.gif: collaborate:share_model
+collaborate/escriptorium_collaborate_share_document.gif: collaborate:share_document

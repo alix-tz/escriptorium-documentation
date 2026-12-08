@@ -139,3 +139,30 @@ def reindex_search(cfg):
     cmd = cfg.get("search_index_cmd")
     if cmd:
         subprocess.run(shlex.split(cmd), check=True, capture_output=True)
+
+
+def reset_sharing(cfg):
+    """Off-camera: remove every user/group share of projects, documents and models (collaborate scenarios)."""
+    code = ("from core.models import Project, Document, OcrModel\n"
+            "for m in (Project, Document):\n"
+            "    for o in m.objects.all():\n"
+            "        o.shared_with_users.clear(); o.shared_with_groups.clear()\n"
+            "for o in OcrModel.objects.all():\n"
+            "    o.ocr_model_rights.all().delete()\n")
+    subprocess.run(shlex.split(cfg["shell_cmd"]) + [code], check=True, capture_output=True)
+
+
+TEAM = "Fashion plates team"
+
+
+def ensure_team(cfg, with_members=True):
+    """Off-camera: a team owned by the demo user, optionally containing the colleague (sharing scenarios)."""
+    code = ("from django.contrib.auth.models import Group\n"
+            "from users.models import User, GroupOwner\n"
+            f"Group.objects.filter(name={TEAM!r}).delete()\n"
+            f"g = Group.objects.create(name={TEAM!r})\n"
+            "me = User.objects.get(username='docs-demo')\n"
+            "GroupOwner.objects.create(group=g, owner=me)\n"
+            "me.groups.add(g)\n"
+            + ("User.objects.get(username='docs-colleague').groups.add(g)\n" if with_members else ""))
+    subprocess.run(shlex.split(cfg["shell_cmd"]) + [code], check=True, capture_output=True)

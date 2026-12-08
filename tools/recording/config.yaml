@@ -21,3 +21,5 @@ flush_cache_cmd: docker exec escdocs-web-1 python manage.py shell -c "from djang
 iiif_manifest: https://iiif.wellcomecollection.org/presentation/v2/b18035723
 # search needs Elasticsearch (see README); rebuilds the index so results match the demo data
 search_index_cmd: docker exec escdocs-web-1 python manage.py index --drop
+# Runs python code in the Django shell of the demo stack (used to reset sharing between recordings)
+shell_cmd: docker exec escdocs-web-1 python manage.py shell -c
