@@ -2,7 +2,7 @@
 import time
 
 from .. import selectors as S
-from ..assets import demo_images, demo_pdf
+from ..assets import demo_images, demo_pdf, export_zip
 from ..session import cancel_import, empty_document, find_document, start, wait_tasks_done
 
 SCRATCH = "Import demo"
@@ -62,3 +62,29 @@ def import_iiif(page, cfg):
     _finish(page, a, 3)          # the manifest has many pages: the recording stops after the first three
     cancel_import(page, cfg, doc)
     wait_tasks_done(page, cfg)
+
+
+def _upload_zip(page, a, tab, name):
+    modal = page.locator(S.MODAL)
+    if tab == "METS":
+        a.click(modal.get_by_text("Upload file", exact=True))
+    a.move_to(modal.locator("input[type=file]"))
+    page.set_input_files(f"{S.MODAL} input[type=file]", export_zip())
+    a.wait(1000)
+    if name:
+        field = modal.locator("input[type=text]").last
+        a.click(field)
+        page.keyboard.type(name, delay=25 * 1.6)
+        a.wait(600)
+
+
+def import_xml(page, cfg):
+    a, _ = _open_import(page, cfg, "XML / ZIP")
+    _upload_zip(page, a, "XML", "Imported from XML")
+    _finish(page, a, 5)
+
+
+def import_mets(page, cfg):
+    a, _ = _open_import(page, cfg, "METS")
+    _upload_zip(page, a, "METS", "Imported from METS")
+    _finish(page, a, 5)

@@ -21,3 +21,5 @@ export/escriptorium_export_format.gif: export:export_format
 export/escriptorium_export_include_images.gif: export:export_include_images
 export/escriptorium_export_region_types.gif: export:export_region_types
 export/escriptorium_export_download.gif: export:export_download
+import/import_xml.gif: imports:import_xml
+import/import_mets.gif: imports:import_mets
