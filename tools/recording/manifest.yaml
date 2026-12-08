@@ -26,3 +26,4 @@ export/escriptorium_export_region_types.gif: export:export_region_types
 export/escriptorium_export_download.gif: export:export_download
 import/import_xml.gif: imports:import_xml
 import/import_mets.gif: imports:import_mets
+quick_start/view_segmentation_results.gif: editor:view_segmentation_results

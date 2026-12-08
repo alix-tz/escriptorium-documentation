@@ -12,3 +12,11 @@ IMAGE_CHECKBOX = ".image-checkbox"
 MULTI_TRIGGER = ".escr-multiselect-trigger"
 MULTI_ACTION = ".escr-multiselect-action-btn"
 MULTI_OPTION = ".escr-multiselect-option"
+
+# editor (segmentation panel toolbar)
+VIEW_LINES = "label[for=segmentation-view-mode-lines]"
+VIEW_MASKS = "label[for=segmentation-view-mode-masks]"
+VIEW_REGIONS = "label[for=segmentation-view-mode-regions]"
+LINE_NUMBERS = "#line-numbers-toggle label"
+AUTO_ORDER = "#toggle-auto-order label"
+ADD_LINES = "#add-lines label"
