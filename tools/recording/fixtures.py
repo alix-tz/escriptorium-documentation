@@ -18,8 +18,9 @@ def _session(cfg):
                        os.environ.get("ESCRIPTORIUM_PASSWORD", cfg["password"]))
 
 
-def reset_editor_doc(cfg):
-    """Return (document pk, part pk) of a freshly restored editor fixture."""
+def reset_editor_doc(cfg, drop_regions=None):
+    """Return (document pk, part pk) of a freshly restored editor fixture.
+    drop_regions: None (keep all), "fig" (remove the figure caption region) or "all" (no regions, lines kept)."""
     base, s = _session(cfg)
     docs = results(api(s, base, "get", "documents/?page_size=100"))
     src = next(d for d in docs if d["name"] == SOURCE_DOC)["pk"]
@@ -51,6 +52,8 @@ def reset_editor_doc(cfg):
 
     bmap = {}
     for b in sorted(blocks, key=lambda x: x["order"]):
+        if drop_regions == "all" or (drop_regions == "fig" and b["box"][0] == [715, 924]):
+            continue
         nb = api(s, base, "post", f"documents/{d}/parts/{pp}/blocks/",
                  json={"document_part": pp, "box": b["box"], "typology": b["typology"]})
         bmap[b["pk"]] = nb["pk"]

@@ -25,9 +25,9 @@ def view_segmentation_results(page, cfg):
 
 
 # ---------- editing on the "Editor demo" fixture (restored off-camera before each run) ----------
-def _fixture(page, cfg):
+def _fixture(page, cfg, drop_regions=None):
     from ..fixtures import reset_editor_doc
-    d, p = reset_editor_doc(cfg)
+    d, p = reset_editor_doc(cfg, drop_regions)
     a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
     page.wait_for_timeout(2000)
     return a
@@ -87,4 +87,32 @@ def fix_transcription(page, cfg):
     page.keyboard.press("Enter")
     a.wait(1500)
     a.click_xy(1247, 105)                      # close the line modal
+    a.wait(1500)
+
+
+def add_region(page, cfg):
+    a = _fixture(page, cfg, drop_regions="fig")
+    a.wait(800)
+    a.click(S.VIEW_REGIONS)                    # regions mode
+    a.wait(800)
+    a.click(S.ADD_REGIONS)
+    a.wait(500)
+    _draw(page, a, [(298, 485), (398, 510)])   # opposite corners of the missing caption region
+    a.wait(2000)
+
+
+def draw_all_regions(page, cfg):
+    a = _fixture(page, cfg, drop_regions="all")
+    a.wait(800)
+    a.click(S.VIEW_REGIONS)
+    a.wait(800)
+    a.click(S.ADD_REGIONS)
+    a.wait(500)
+    for corners in ([(274, 443), (415, 474)],
+                    [(298, 485), (398, 510)],
+                    [(166, 510), (527, 636)]):
+        _draw(page, a, corners)
+        a.wait(900)
+        page.keyboard.press("Escape")           # finish this region before starting the next
+        a.wait(700)
     a.wait(1500)
