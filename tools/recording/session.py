@@ -106,3 +106,11 @@ def empty_document(page, cfg, document):
 def cancel_import(page, cfg, document):
     """Off-camera: stop a running import (e.g. a 36-page IIIF manifest we only needed the first pages of)."""
     page.request.post(f"{cfg['base_url']}/api/documents/{document}/cancel_import/", headers=_csrf_headers(page, cfg))
+
+
+def delete_downloads(page, cfg):
+    """Off-camera: empty the 'My Exports' list so an export scenario shows only its own result."""
+    hdr = _csrf_headers(page, cfg)
+    r = page.request.get(f"{cfg['base_url']}/api/downloads/?page_size=100", headers=hdr).json()
+    for d in (r["results"] if isinstance(r, dict) else r):
+        page.request.delete(f"{cfg['base_url']}/api/downloads/{d['fingerprint']}/", headers=hdr)

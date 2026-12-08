@@ -14,3 +14,10 @@ predict/predict_transcription_page.gif: predict:predict_transcription_page
 import/import_local_files.gif: imports:import_local_files
 import/import_pdf.gif: imports:import_pdf
 import/import_iiif.gif: imports:import_iiif
+# exports: export_download saves the ZIP that the XML/METS import GIFs upload (keep it before them)
+export/escriptorium_export_select_partdocuments.gif: export:export_select_partdocuments
+export/escriptorium_export_transcription_version.gif: export:export_transcription_version
+export/escriptorium_export_format.gif: export:export_format
+export/escriptorium_export_include_images.gif: export:export_include_images
+export/escriptorium_export_region_types.gif: export:export_region_types
+export/escriptorium_export_download.gif: export:export_download

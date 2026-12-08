@@ -27,3 +27,8 @@ def demo_pdf(n=3):
         imgs = [Image.open(p).convert("RGB") for p in demo_images(n)]
         imgs[0].save(pdf, save_all=True, append_images=imgs[1:], resolution=100)
     return str(pdf)
+
+
+def export_zip():
+    """PageXML export (with images + METS.xml) saved by the export_download scenario."""
+    return str(CACHE / "exports" / "pagexml_with_images.zip")
