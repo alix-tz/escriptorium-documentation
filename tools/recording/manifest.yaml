@@ -92,3 +92,11 @@ transcribe/text_panel.png: shots:text_panel_shot
 transcribe/transcription_panel.png: shots:transcription_panel_shot
 transcribe/transcription_text_panels.png: shots:panels_menu
 users/signup_form.png: shots:signup_form
+predict/task_reports.png: shots:task_reports
+predict/task_report_details.png: shots:task_report_details
+predict/task_monitoring.png: shots:task_monitoring
+quick_start/inria_s_public_models.png: shots:models_list
+train/train_rights_yes.png: shots:train_button
+quick_start/document_description.png: shots:document_description
+search/search_homepage.png: shots:search_homepage
+search/search_document.png: shots:search_document

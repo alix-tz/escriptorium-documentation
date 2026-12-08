@@ -129,3 +129,71 @@ def panels_menu(page, cfg):
     a.click(page.get_by_role("button", name="Change Panel").last)
     a.wait(800)
     page.mouse.move(1270, 710)
+
+
+# ---------------- tasks, models, search entry points ----------------
+def _prepare_clean_reports(cfg):
+    """Off-camera: forget the crashed/cancelled reports left by earlier experiments."""
+    import shlex
+    import subprocess
+    code = ("from reporting.models import TaskReport\n"
+            "TaskReport.objects.exclude(workflow_state=3).delete()\n")
+    subprocess.run(shlex.split(cfg["shell_cmd"]) + [code], check=True, capture_output=True)
+
+
+def task_reports(page, cfg):
+    _shot(page, cfg, "/quotas/", "text=Task report")
+
+
+def task_report_details(page, cfg):
+    a = _shot(page, cfg, "/quotas/", "text=Task report")
+    a.click(page.get_by_text("Details", exact=True).first)
+    a.wait(1800)
+    page.mouse.move(1270, 710)
+
+
+def task_monitoring(page, cfg):
+    _shot(page, cfg, "/documents/tasks/", "text=Task Monitoring")
+
+
+task_reports.prepare = _prepare_clean_reports
+task_report_details.prepare = _prepare_clean_reports
+
+
+def models_list(page, cfg):
+    _shot(page, cfg, "/models/", "text=Models")
+
+
+def train_button(page, cfg):
+    """Images selection bar, with the Train Model action."""
+    a = start(page, cfg, "/document/1/images/")
+    a.wait(1500)
+    page.mouse.click(175, 240)
+    a.wait(1000)
+    page.mouse.move(1270, 710)
+
+
+def document_description(page, cfg):
+    a = start(page, cfg, "/document/1/")
+    a.wait(1500)
+    a.click_xy(690, 84)
+    a.click_xy(590, 140)
+    a.wait(1200)
+    page.mouse.move(1270, 710)
+
+
+def search_homepage(page, cfg):
+    """Search entry of the sidebar, menu open."""
+    a = start(page, cfg, "/projects/")
+    a.wait(1000)
+    a.click(page.get_by_text("Search", exact=True).locator("visible=true").first)
+    a.wait(800)
+    page.mouse.move(1270, 710)
+
+
+def search_document(page, cfg):
+    a = start(page, cfg, "/document/1/")
+    a.wait(1000)
+    a.click(page.get_by_text("Search Document"))
+    a.wait(1000)
+    page.mouse.move(1270, 710)
