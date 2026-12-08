@@ -77,3 +77,36 @@ def share_model(page, cfg):
 
 
 share_model.prepare = _prepare_share_model
+
+
+TEAM_NAME = "Reading group"
+
+
+def _prepare_create_team(cfg):
+    import shlex
+    import subprocess
+    code = ("from django.contrib.auth.models import Group\n"
+            f"Group.objects.filter(name={TEAM_NAME!r}).delete()\n")
+    subprocess.run(shlex.split(cfg["shell_cmd"]) + [code], check=True, capture_output=True)
+
+
+def create_team(page, cfg):
+    a = start(page, cfg, "/profile/teams/")
+    a.wait(1200)
+    a.click(page.get_by_placeholder("Name"))
+    page.keyboard.type(TEAM_NAME, delay=70 * cfg.get("pace", 1.0))
+    a.wait(600)
+    a.click(page.get_by_role("button", name="Create"))
+    a.wait(2000)
+    a.click(page.get_by_text(f"{TEAM_NAME} (owner)"))
+    a.wait(1500)
+    a.click_xy(313, 210)                                   # the "Email or username" field
+    page.keyboard.type("docs-coll", delay=70 * cfg.get("pace", 1.0))
+    a.wait(1200)
+    a.click(page.get_by_text("docs-colleague", exact=True).locator("visible=true").last)
+    a.wait(800)
+    a.click(page.get_by_role("button", name="Send invitation"))
+    a.wait(2500)
+
+
+create_team.prepare = _prepare_create_team
