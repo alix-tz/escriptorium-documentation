@@ -116,3 +116,10 @@ def draw_all_regions(page, cfg):
         page.keyboard.press("Escape")           # finish this region before starting the next
         a.wait(700)
     a.wait(1500)
+
+
+def check_line_order(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(800)
+    a.click(S.LINE_NUMBERS)                    # show the reading order on the page
+    a.wait(3000)
