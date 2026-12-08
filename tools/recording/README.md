@@ -28,6 +28,15 @@ python -m tools.recording.seed                 # project + document with the dem
 #   ppocrv6_medium.safetensors, dfine_ladas_medium.safetensors   (see scenarios/models.py)
 ```
 
+Optional extras used by some scenarios:
+
+- **Search** (`search/` GIFs and screenshots): add an Elasticsearch 8 service to the demo stack (single node,
+  `xpack.security.enabled=false`) and set `DISABLE_ELASTICSEARCH=false` and `ELASTICSEARCH_URL=http://es:9200` on the
+  `web` and `celery` services. The index is rebuilt before each search scenario with `search_index_cmd`
+  (`manage.py index`).
+- **`shell_cmd`** in `config.yaml` runs Python in the Django shell of the demo web container. Scenarios use it
+  off-camera to reset sharing, teams, training collections, task reports or invitations. Adjust the container name.
+
 ## 2. Record
 
 ```sh
@@ -55,6 +64,16 @@ python -m tools.recording.trim_static a.gif -o b.gif --hold 0.4 --min-freeze 0.5
 A frame counts as still when no pixel changed by more than `--threshold` (default 30/255) since the previous
 frame; the maximum is used, not the mean, so a lone pointer or typed character counts as movement.
 Re-trimming an already trimmed GIF is cheap but re-quantises colours; prefer re-recording for final output.
+
+## Screenshots
+
+Entries ending in `.png` are screenshots: the scenario only has to leave the page in the right state
+(see `scenarios/shots.py`); the file is saved when the scenario returns.
+
+## Slow set-up before recording
+
+Give a scenario a `prepare(cfg)` attribute (`my_scenario.prepare = fn`) for slow off-camera set-up (resetting data,
+creating invitations...). It runs before the video context is created, so it never ends up in the GIF.
 
 ## Extending
 

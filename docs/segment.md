@@ -71,7 +71,7 @@ You can delete an active region by clicking on the red trashcan button, or by pr
 !!! tip
     All advanced features are described in a help window, just click on **`?`** in the Segmentation panel.  
 
-    You should also check [the shortcut page](shortcuts.md#edition-page---segmentation-panel) in this documentation!
+    You should also check [the shortcut page](shortcuts.md#edition-page-segmentation-panel) in this documentation!
 
 !!! note
     It is possible to create nested text regions or to have several regions overlapping. Note, however that this may cause strange behavior when you want to associate a series of lines to their corresponding regions, and above all that it is not possible to efficiently train a segmentation model to produce overlapping regions: currently kraken segmentation models are not able to assign more than one type to a pixel.
@@ -140,7 +140,7 @@ Other line manipulations include:
 !!! tip
     All advanced features are described in a help window, just click on **`?`** in the Segmentation panel.
 
-    You should also check [the shortcut page](shortcuts.md#edition-page---segmentation-panel) in this documentation!
+    You should also check [the shortcut page](shortcuts.md#edition-page-segmentation-panel) in this documentation!
 
 ### Draw the masks
 

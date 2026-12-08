@@ -106,7 +106,7 @@ Now that the images are loaded on the application, we need to apply a segmentati
 
 Let's go back to the document's dashboard and click on the "Images" tab (`{base_url}/document/{document_id}/images/`). Each thumbnail allows you to interact with one of the document's pages. Select the first page by clicking on the checkbox at the top of thumbnail (it should become black) and then click on the "Segment" button just above.
 
-As explained [in the documentation](segment.md#overview-of-the-segmentation-panel), it will open a panel where we can enter a configuration for the segmentation and layout detection task.
+As explained [in the documentation](segment.md), it will open a panel where we can enter a configuration for the segmentation and layout detection task.
 
 To familiarize with the segmentation interface, we will start with solely detecting the lines on the image. Select the "Default Segmentation Model", tick "Lines" in the "Include" section and keep the "Horizontal Left to Right" text direction. Leave the "Overwrite Existing Segmentation and Transcriptions" box unchecked (there is nothing to overwrite yet) and click on "Segment". While the segmentation task in running, a yellow button appears on the thumbnail: it allows you to stop the process if necessary.
 
@@ -114,7 +114,7 @@ Once the task is over, it is possible to see the result by clicking on the "Edit
 
 ![image: animation showing the process to start a segmentation task on a document part following the instructions given above. At the end, we show that the document part now displays blues lines marking the location of text lines](img/predict/predict_segmentation_page.gif "After the segmentation task is over, blue lines indicate the location of the text lines.")
 
-![image: screenshot of the segmentation panel showing which options are used for this step, as listed in the instructions above](img/quick_start//segment_config_lines.png "Make sure the form is filled as shown in this image")
+![image: screenshot of the segmentation panel showing which options are used for this step, as listed in the instructions above](img/quick_start/segment_config_lines.png "Make sure the form is filled as shown in this image")
 
 ## Loading and applying a transcription model
 
@@ -154,6 +154,8 @@ Once the task is over, it is possible to see the result by clicking on the "Edit
 ## Manually correct the segmentation and the transcription
 
 Let's look at the result of our automatic segmentation and transcription. Click on the "Edit" button: the editor opens with the image on the left. Use the "Change Panel" menu to display the "Segmentation" panel and the "Transcription" panel (see [the description of the panels](terminology.md#edition-panels)).
+
+![image: animation showing how to open the editor and look at the segmentation and the transcription of a page](img/quick_start/view_segmentation_results.gif "Opening the editor to look at the result of the segmentation and transcription")
 
 In the image below, we see that one line was incorrectly segmented (therefore its transcription is incomplete) and a total of eight segments contains incorrect transcriptions. We highlighted the errors in red.
 
@@ -208,7 +210,7 @@ First, let's use the segmentation panel to control the order of the lines. We on
 
 ![image: animation showing how to check the order of the lines in the segmentation panel.](img/quick_start/check_line_order.gif "Checking the order of the lines")
 
-If you need to fix the order of the line, you can check the documentation [here](segment.md#reordering).
+If you need to fix the order of the line, you can check the documentation [here](segment.md#reordering-lines).
 
 Now, let's click on the first line, in the ["Transcription" panel](transcribe.md#editing-with-the-transcription-panel), and use the interface to correct the text. Pressing ++enter++ allows us to save the modification and move to the next segment of text.
 

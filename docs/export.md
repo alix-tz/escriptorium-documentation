@@ -25,7 +25,7 @@ You can export a model with the download button, located after all its metadata 
 
 ## Export annotations
 
-eScriptorium allows users to export annotations (segmentation and transcription), with or without images, to three different [output formats](#selecting-the-output-format).  
+eScriptorium allows users to export annotations (segmentation and transcription), with or without images, to three different [output formats](#select-the-output-format).  
 
 The exporting feature is located in the "Images" page (also accessible at `{base_url}/document/{document-id}/images/`), inside an eScriptorium document.  
 

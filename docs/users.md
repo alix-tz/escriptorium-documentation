@@ -54,7 +54,7 @@ Each user can access their profile settings (click on "Profile" in the sidebar, 
 
 ![image: Illustration of the profile page](img/users/review_edit_profile.gif "Browsing the Profile page")
 
-## Task reports (My Tasks)
+## Task reports
 
 !!! Warning
     The documentation on this feature is not complete.
