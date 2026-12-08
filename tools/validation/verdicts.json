@@ -1,38 +1,62 @@
 {
   "import/import_models.gif": {
-    "mtime": 1796739455.820707,
+    "mtime": 1796739808.442796,
     "note": "",
-    "updated": "2026-12-08T15:18:45",
+    "updated": "2026-12-08T15:24:39",
     "verdict": "approved"
   },
   "predict/go_to_task_monitoring.gif": {
-    "mtime": 1796739477.2537732,
+    "mtime": 1796740149.3859081,
     "note": "Need a non-admin user",
-    "updated": "2026-12-08T15:19:27",
-    "verdict": "needs_work"
+    "updated": "2026-12-08T15:37:13",
+    "verdict": "approved"
   },
   "predict/go_to_task_reports.gif": {
-    "mtime": 1796739478.5597773,
+    "mtime": 1796740161.5999484,
     "note": "",
-    "updated": "2026-12-08T15:20:42",
+    "updated": "2026-12-08T15:37:26",
     "verdict": "approved"
   },
   "predict/predict_regions_dfine.gif": {
-    "mtime": 1796739475.9367692,
+    "mtime": 1796740865.2262697,
     "note": "",
-    "updated": "2026-12-08T15:22:08",
+    "updated": "2026-12-08T15:43:08",
     "verdict": "approved"
   },
   "predict/predict_segmentation.gif": {
-    "mtime": 1796739469.365749,
+    "mtime": 1796740832.886163,
     "note": "Should be line and regions :)",
-    "updated": "2026-12-08T15:22:38",
-    "verdict": "needs_work"
+    "updated": "2026-12-08T15:43:24",
+    "verdict": "approved"
   },
   "predict/predict_segmentation_page.gif": {
-    "mtime": 1796739481.760787,
+    "mtime": 1796740346.4425583,
     "note": "Show also how you can select multiple.",
-    "updated": "2026-12-08T15:23:55",
-    "verdict": "needs_work"
+    "updated": "2026-12-08T15:38:05",
+    "verdict": "approved"
+  },
+  "predict/predict_transcription.gif": {
+    "mtime": 1796740898.0073779,
+    "note": "",
+    "updated": "2026-12-08T15:43:45",
+    "verdict": "approved"
+  },
+  "predict/predict_transcription_page.gif": {
+    "mtime": 1796740410.013768,
+    "note": "Show also how you can select multiple.",
+    "updated": "2026-12-08T15:35:43",
+    "verdict": "approved"
+  },
+  "quick_start/browsing_homepage_and_login.gif": {
+    "mtime": 1796739762.4726539,
+    "note": "",
+    "updated": "2026-12-08T15:25:31",
+    "verdict": "approved"
+  },
+  "quick_start/import_model.gif": {
+    "mtime": 1796739785.9397264,
+    "note": "",
+    "updated": "2026-12-08T15:25:56",
+    "verdict": "approved"
   }
 }

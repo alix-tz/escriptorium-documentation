@@ -1,12 +1,13 @@
 # output file (relative to output_root) -> scenario "module:function"
 # Add one line per GIF/PNG. Extension decides the output: .gif = video, .png = screenshot.
+# NOTE: the predict scenarios chain (segment -> regions -> transcribe -> per-page); keep this order.
 quick_start/browsing_homepage_and_login.gif: quick_start:login
 import/import_models.gif: models:import_recognition
 quick_start/import_model.gif: models:import_segmentation
-predict/predict_segmentation.gif: predict:predict_segmentation
-predict/predict_transcription.gif: predict:predict_transcription
-predict/predict_regions_dfine.gif: predict:predict_regions
 predict/go_to_task_monitoring.gif: predict:go_to_task_monitoring
 predict/go_to_task_reports.gif: predict:go_to_task_reports
+predict/predict_segmentation.gif: predict:predict_segmentation
+predict/predict_regions_dfine.gif: predict:predict_regions
+predict/predict_transcription.gif: predict:predict_transcription
 predict/predict_segmentation_page.gif: predict:predict_segmentation_page
 predict/predict_transcription_page.gif: predict:predict_transcription_page

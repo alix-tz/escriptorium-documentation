@@ -12,12 +12,11 @@ def start(page, cfg, path="/"):
     return Actor(page, cfg)
 
 
-def clear_page(page, cfg, document, part):
-    """Off-camera reset: delete every line and region of a page through the API (session cookies)."""
+def clear_page(page, cfg, document, part, kinds=("lines", "blocks")):
+    """Off-camera reset: delete lines and/or regions (blocks) of a page through the API."""
     base = f"{cfg['base_url']}/api/documents/{document}/parts/{part}"
-    token = next(c["value"] for c in page.context.cookies() if c["name"] == "csrftoken")
-    hdr = {"X-CSRFToken": token, "Referer": cfg["base_url"] + "/"}
-    for kind in ("lines", "blocks"):
+    hdr = _csrf_headers(page, cfg)
+    for kind in kinds:
         while True:
             r = page.request.get(f"{base}/{kind}/?page_size=100", headers=hdr).json()
             rows = r["results"] if isinstance(r, dict) else r
@@ -25,6 +24,35 @@ def clear_page(page, cfg, document, part):
                 break
             for row in rows:
                 page.request.delete(f"{base}/{kind}/{row['pk']}/", headers=hdr)
+
+
+def clear_document(page, cfg, document, kinds=("lines", "blocks")):
+    hdr = _csrf_headers(page, cfg)
+    r = page.request.get(f"{cfg['base_url']}/api/documents/{document}/parts/?page_size=100", headers=hdr).json()
+    for part in (r["results"] if isinstance(r, dict) else r):
+        clear_page(page, cfg, document, part["pk"], kinds)
+
+
+def refresh_stats(page, cfg, document=1):
+    """Dashboard statistics are cached for an hour per document; recompute them so the numbers
+    shown in a recording match the data."""
+    page.request.get(f"{cfg['base_url']}/api/documents/{document}/stats/?refresh=true",
+                     headers=_csrf_headers(page, cfg))
+
+
+def wait_tasks_done(page, cfg, timeout=300):
+    """Off-camera: block until no task is queued or running (states 0/1), so scenarios can chain.
+    Refreshes the cached dashboard statistics once everything has finished."""
+    hdr = _csrf_headers(page, cfg)
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        r = page.request.get(f"{cfg['base_url']}/api/tasks/?page_size=30", headers=hdr).json()
+        rows = r["results"] if isinstance(r, dict) else r
+        if not any(t["workflow_state"] in (0, 1) for t in rows):
+            refresh_stats(page, cfg)
+            return
+        time.sleep(2)
+    raise TimeoutError("tasks still running")
 
 
 def _csrf_headers(page, cfg):
