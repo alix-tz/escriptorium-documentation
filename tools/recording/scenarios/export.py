@@ -21,13 +21,38 @@ def _open_export(page, cfg):
     return a
 
 
+_POPUP_JS = """([el, labels]) => {
+  const r = el.getBoundingClientRect();
+  const box = document.createElement('div');
+  box.id = '__fake_select';
+  box.style.cssText = `position:fixed;z-index:2147483646;left:${r.left}px;top:${r.bottom + 2}px;width:${r.width}px;
+    background:#fff;border:1px solid #888;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.25);
+    font:${getComputedStyle(el).font};color:#222;padding:2px 0`;
+  labels.forEach((t, i) => {
+    const o = document.createElement('div');
+    o.textContent = t; o.dataset.i = i;
+    o.style.cssText = 'padding:5px 10px;cursor:default';
+    box.appendChild(o);
+  });
+  document.body.appendChild(box);
+}"""
+
+
 def _choose(page, a, select, label):
-    """Native <select>: show the pointer on it, then change the value (the popup isn't recordable)."""
-    a.move_to(select)
-    select.focus()
+    """Native <select> popups are not captured by the screen recorder, so we draw an equivalent list of
+    options under the field, move the pointer to the wanted one, then apply the value."""
+    labels = [t.strip() for t in select.locator("option").all_inner_texts()]
+    a.click(select)                                    # pointer on the field, as for a real click
+    page.keyboard.press("Escape")                      # close the (invisible) native popup
+    page.evaluate(_POPUP_JS, [select.element_handle(), labels])
     a.wait(500)
+    target = page.locator(f"#__fake_select div[data-i='{labels.index(label)}']")
+    a.move_to(target)
+    target.evaluate("e => e.style.background = '#cfe3ff'")
+    a.wait(500)
+    page.evaluate("() => document.getElementById('__fake_select').remove()")
     select.select_option(label=label)
-    a.wait(900)
+    a.wait(800)
 
 
 def export_select_partdocuments(page, cfg):
@@ -38,48 +63,59 @@ def export_select_partdocuments(page, cfg):
     a.wait(1500)
 
 
+def _fill(modal, layer=True, fmt=True):
+    """Set the required fields without the demo (quick, for the part that is not the point of the GIF)."""
+    if layer:
+        modal.locator("select").nth(0).select_option(label=LAYER)
+    if fmt:
+        modal.locator("select").nth(1).select_option(label="PageXML")
+
+
+def _click_export(page, a, modal):
+    a.click(modal.get_by_role("button", name="Export", exact=True))
+    a.wait(2500)                                       # "export queued" toast
+
+
 def export_transcription_version(page, cfg):
     a = _open_export(page, cfg)
-    sel = page.locator(S.MODAL).locator("select").nth(0)
-    _choose(page, a, sel, "manual")
-    _choose(page, a, sel, LAYER)
-    a.wait(800)
+    modal = page.locator(S.MODAL)
+    _choose(page, a, modal.locator("select").nth(0), LAYER)
+    _fill(modal, layer=False)
+    _click_export(page, a, modal)
 
 
 def export_format(page, cfg):
     a = _open_export(page, cfg)
     modal = page.locator(S.MODAL)
-    _choose(page, a, modal.locator("select").nth(0), LAYER)
-    fmt = modal.locator("select").nth(1)
-    for label in ("Text", "PageXML", "ALTO"):
-        _choose(page, a, fmt, label)
+    _fill(modal, fmt=False)
+    _choose(page, a, modal.locator("select").nth(1), "PageXML")
+    _click_export(page, a, modal)
 
 
 def export_include_images(page, cfg):
     a = _open_export(page, cfg)
     modal = page.locator(S.MODAL)
-    _choose(page, a, modal.locator("select").nth(0), LAYER)
-    _choose(page, a, modal.locator("select").nth(1), "PageXML")
+    _fill(modal)
     a.click(modal.get_by_label("Include images"))
-    a.wait(1500)
+    a.wait(1000)
+    _click_export(page, a, modal)
 
 
 def export_region_types(page, cfg):
     a = _open_export(page, cfg)
     modal = page.locator(S.MODAL)
-    _choose(page, a, modal.locator("select").nth(0), LAYER)
-    _choose(page, a, modal.locator("select").nth(1), "PageXML")
+    _fill(modal)
     trigger = modal.locator(S.MULTI_TRIGGER)
     trigger.scroll_into_view_if_needed()
     a.wait(500)
     a.click(trigger)                    # all region types start selected
     page.mouse.wheel(0, 400)            # the option list opens at the bottom of the dialog
     a.wait(500)
-    for box in modal.locator(S.MULTI_OPTION).all()[:3]:   # untick three types to leave them out
+    for box in modal.locator(S.MULTI_OPTION).all()[:2]:   # untick two types to leave them out
         a.click(box)
-    a.wait(1200)
-    a.click(modal.locator(S.MULTI_ACTION).filter(has_text="Select All"))
-    a.wait(1200)
+    a.wait(800)
+    page.keyboard.press("Escape")
+    _click_export(page, a, modal)
 
 
 def export_download(page, cfg):

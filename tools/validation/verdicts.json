@@ -1,8 +1,50 @@
 {
+  "export/escriptorium_export_download.gif": {
+    "mtime": 1796742018.247098,
+    "note": "",
+    "updated": "2026-12-08T16:11:26",
+    "verdict": "approved"
+  },
+  "export/escriptorium_export_format.gif": {
+    "mtime": 1796741901.9256861,
+    "note": "",
+    "updated": "2026-12-08T16:13:46",
+    "verdict": "approved"
+  },
+  "import/import_iiif.gif": {
+    "mtime": 1796741542.860503,
+    "note": "",
+    "updated": "2026-12-08T16:32:12",
+    "verdict": "approved"
+  },
+  "import/import_local_files.gif": {
+    "mtime": 1796741244.1585186,
+    "note": "",
+    "updated": "2026-12-08T16:31:55",
+    "verdict": "approved"
+  },
+  "import/import_mets.gif": {
+    "mtime": 1796742268.3020012,
+    "note": "",
+    "updated": "2026-12-08T16:31:45",
+    "verdict": "approved"
+  },
   "import/import_models.gif": {
     "mtime": 1796739808.442796,
     "note": "",
     "updated": "2026-12-08T15:24:39",
+    "verdict": "approved"
+  },
+  "import/import_pdf.gif": {
+    "mtime": 1796741272.6866126,
+    "note": "",
+    "updated": "2026-12-08T16:30:35",
+    "verdict": "approved"
+  },
+  "import/import_xml.gif": {
+    "mtime": 1796742301.7131221,
+    "note": "",
+    "updated": "2026-12-08T16:30:51",
     "verdict": "approved"
   },
   "predict/go_to_task_monitoring.gif": {

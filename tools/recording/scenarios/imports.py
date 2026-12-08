@@ -8,25 +8,41 @@ from ..session import cancel_import, empty_document, find_document, start, wait_
 SCRATCH = "Import demo"
 
 
-def _open_import(page, cfg, tab):
+def _open_import(page, cfg, tab, dashboard=False):
     doc = find_document(page, cfg, SCRATCH)
     empty_document(page, cfg, doc)
-    a = start(page, cfg, f"/document/{doc}/images/")
-    a.wait(300)
-    a.click(page.get_by_role("button", name="Import").first)
+    if dashboard:                                     # from the document's main page, via Quick Actions
+        a = start(page, cfg, f"/document/{doc}/")
+        a.wait(300)
+        a.click(page.get_by_text("Quick Actions"))
+        a.click(page.locator(".escr-sidebar-container").get_by_text("Import", exact=True))
+    else:                                             # from the Images page
+        a = start(page, cfg, f"/document/{doc}/images/")
+        a.wait(300)
+        a.click(page.get_by_role("button", name="Import").first)
     page.wait_for_selector(S.MODAL, state="visible")
     a.wait(500)
     a.click(page.locator(S.MODAL).get_by_text(tab, exact=True))
     return a, doc
 
 
-def _finish(page, a, expected_cards):
-    """Upload, close the dialog and watch the imported pages appear."""
+def _finish(page, a, expected_cards, cfg=None):
+    """Upload and watch the imported pages appear. With cfg (dashboard imports) we wait for the task,
+    then open the Images page from the dashboard to show the result."""
     a.click(page.locator(S.MODAL).get_by_role("button", name="Upload", exact=True))
+    if cfg is not None:
+        a.wait(2500)                                   # "Import queued" toast on the dashboard
+        wait_tasks_done(page, cfg)
+        a.click(page.get_by_role("button", name="View All").last)
     deadline = time.monotonic() + 120
-    while time.monotonic() < deadline and page.locator(S.IMAGE_CARD).count() < expected_cards:
+    while time.monotonic() < deadline and _loaded_cards(page) < expected_cards:
         page.wait_for_timeout(500)
-    a.wait(1500)
+    a.wait(2500)
+
+
+def _loaded_cards(page):
+    """Cards whose thumbnail has loaded (the grid first shows placeholders)."""
+    return page.locator(f"{S.IMAGE_CARD} img").evaluate_all("els => els.filter(e => e.complete && e.naturalWidth > 0).length")
 
 
 def import_local_files(page, cfg):
@@ -41,25 +57,31 @@ def import_local_files(page, cfg):
     if up.count() and up.first.is_visible():          # some versions start the import automatically
         a.click(up.first)
     deadline = time.monotonic() + 120
-    while time.monotonic() < deadline and page.locator(S.IMAGE_CARD).count() < 3:
+    while time.monotonic() < deadline and _loaded_cards(page) < 3:
         page.wait_for_timeout(500)
     a.wait(1500)
 
 
 def import_pdf(page, cfg):
-    a, _ = _open_import(page, cfg, "PDF")
+    a, _ = _open_import(page, cfg, "PDF", dashboard=True)
     a.move_to(page.locator(f"{S.MODAL} input[type=file]"))
     page.set_input_files(f"{S.MODAL} input[type=file]", demo_pdf(3))
     a.wait(1000)
-    _finish(page, a, 3)
+    _finish(page, a, 3, cfg)
 
 
 def import_iiif(page, cfg):
-    a, doc = _open_import(page, cfg, "IIIF")
+    a, doc = _open_import(page, cfg, "IIIF", dashboard=True)
     a.click(f"{S.MODAL} input[type=text]")
     page.keyboard.type(cfg["iiif_manifest"], delay=25 * cfg.get("pace", 1.0))
     a.wait(800)
-    _finish(page, a, 3)          # the manifest has many pages: the recording stops after the first three
+    a.click(page.locator(S.MODAL).get_by_role("button", name="Upload", exact=True))
+    a.wait(2500)
+    a.click(page.get_by_role("button", name="View All").last)   # watch the pages arrive on the Images page
+    deadline = time.monotonic() + 120
+    while time.monotonic() < deadline and _loaded_cards(page) < 3:
+        page.wait_for_timeout(500)
+    a.wait(1500)                  # the manifest has many pages: the recording stops after the first three
     cancel_import(page, cfg, doc)
     wait_tasks_done(page, cfg)
 
@@ -79,12 +101,12 @@ def _upload_zip(page, a, tab, name):
 
 
 def import_xml(page, cfg):
-    a, _ = _open_import(page, cfg, "XML / ZIP")
+    a, _ = _open_import(page, cfg, "XML / ZIP", dashboard=True)
     _upload_zip(page, a, "XML", "Imported from XML")
-    _finish(page, a, 5)
+    _finish(page, a, 5, cfg)
 
 
 def import_mets(page, cfg):
-    a, _ = _open_import(page, cfg, "METS")
+    a, _ = _open_import(page, cfg, "METS", dashboard=True)
     _upload_zip(page, a, "METS", "Imported from METS")
-    _finish(page, a, 5)
+    _finish(page, a, 5, cfg)
