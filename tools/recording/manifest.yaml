@@ -2,6 +2,9 @@
 # Add one line per GIF/PNG. Extension decides the output: .gif = video, .png = screenshot.
 # NOTE: the predict scenarios chain (segment -> regions -> transcribe -> per-page); keep this order.
 quick_start/browsing_homepage_and_login.gif: quick_start:login
+quick_start/create_my_first_project.gif: quick_start:create_project
+quick_start/create_my_first_document.gif: quick_start:create_document
+quick_start/import_images.gif: quick_start:import_images
 import/import_models.gif: models:import_recognition
 quick_start/import_model.gif: models:import_segmentation
 predict/go_to_task_monitoring.gif: predict:go_to_task_monitoring

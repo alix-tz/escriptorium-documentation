@@ -8,8 +8,8 @@ from ..session import cancel_import, empty_document, find_document, start, wait_
 SCRATCH = "Import demo"
 
 
-def _open_import(page, cfg, tab, dashboard=False):
-    doc = find_document(page, cfg, SCRATCH)
+def _open_import(page, cfg, tab, dashboard=False, name=SCRATCH):
+    doc = find_document(page, cfg, name)
     empty_document(page, cfg, doc)
     if dashboard:                                     # from the document's main page, via Quick Actions
         a = start(page, cfg, f"/document/{doc}/")

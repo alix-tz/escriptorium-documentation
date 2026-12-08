@@ -114,3 +114,21 @@ def delete_downloads(page, cfg):
     r = page.request.get(f"{cfg['base_url']}/api/downloads/?page_size=100", headers=hdr).json()
     for d in (r["results"] if isinstance(r, dict) else r):
         page.request.delete(f"{cfg['base_url']}/api/downloads/{d['fingerprint']}/", headers=hdr)
+
+
+def delete_project(page, cfg, name):
+    """Off-camera: delete the project called `name` (and so its documents) if it exists, so a
+    'create' scenario starts from a clean state."""
+    hdr = _csrf_headers(page, cfg)
+    r = page.request.get(f"{cfg['base_url']}/api/projects/?page_size=100", headers=hdr).json()
+    for p in (r["results"] if isinstance(r, dict) else r):
+        if p["name"] == name:
+            page.request.delete(f"{cfg['base_url']}/api/projects/{p['id'] if 'id' in p else p['pk']}/", headers=hdr)
+
+
+def delete_document_named(page, cfg, name):
+    hdr = _csrf_headers(page, cfg)
+    r = page.request.get(f"{cfg['base_url']}/api/documents/?page_size=100", headers=hdr).json()
+    for d in (r["results"] if isinstance(r, dict) else r):
+        if d["name"] == name:
+            page.request.delete(f"{cfg['base_url']}/api/documents/{d['pk']}/", headers=hdr)
