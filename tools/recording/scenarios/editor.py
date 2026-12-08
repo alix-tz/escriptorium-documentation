@@ -303,3 +303,55 @@ def transcription_comparison(page, cfg):
     a.wait(800)
     a.click(page.locator(".v-popper__popper").get_by_text("manual", exact=True).locator("visible=true").first)
     a.wait(3000)
+
+
+# ---------------- ontology (segment.md) ----------------
+def _open_ontology(page, a):
+    a.click(page.get_by_role("button", name="Manage Ontology"))
+    page.wait_for_selector(".escr-edit-ontology", state="visible")
+    a.wait(1200)
+
+
+def _scroll_modal(page, a, steps, dy=180):
+    a.move_to_xy(640, 400)
+    for _ in range(steps):
+        page.mouse.wheel(0, dy)
+        a.wait(350)
+
+
+def default_text_regions(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _open_ontology(page, a)
+    _scroll_modal(page, a, 6)                   # the default region types (can be switched on and off)
+    a.wait(1500)
+
+
+def create_text_regions_ontology(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _open_ontology(page, a)
+    _scroll_modal(page, a, 12, 400)             # down to "Custom Region Types"
+    a.click(page.get_by_role("button", name="Add New"))
+    a.wait(1200)
+    inp = page.locator(".escr-edit-ontology input[type=text]").last
+    a.click(inp)
+    page.keyboard.type("Poem", delay=60 * cfg.get("pace", 1.0))
+    a.wait(1200)
+    a.click(page.locator(".escr-edit-ontology").get_by_role("button", name="Save"))
+    a.wait(2500)
+
+
+def labeling_text_regions(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    a.click(S.VIEW_REGIONS)
+    a.wait(800)
+    _tap(page, a, 350, 520)                     # select the paragraph region
+    a.wait(1000)
+    a.click_xy(316, 190)                        # "set type" menu (the numbers are keyboard shortcuts)
+    a.wait(1500)
+    a.click(page.get_by_text("MainZone (5)", exact=True))
+    a.wait(1000)
+    a.click_xy(186, 190)                        # toggle region labels to see the type on the page
+    a.wait(2500)

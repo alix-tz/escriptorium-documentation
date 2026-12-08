@@ -27,7 +27,9 @@ def reset_editor_doc(cfg, drop_regions=None, skew_line=None, drop_lines=(), manu
     docs = results(api(s, base, "get", "documents/?page_size=100"))
     src = next(d for d in docs if d["name"] == SOURCE_DOC)["pk"]
     proj = next(p for p in results(api(s, base, "get", "projects/?page_size=100")) if p["name"] == PROJECT)
-    doc = next((d for d in docs if d["name"] == EDITOR_DOC), None) or api(s, base, "post", "documents/", json={
+    for old in [d for d in docs if d["name"] == EDITOR_DOC]:      # recreate: removes custom ontology types too
+        api(s, base, "delete", f"documents/{old['pk']}/")
+    doc = api(s, base, "post", "documents/", json={
         "name": EDITOR_DOC, "project": proj["slug"], "main_script": "Latin", "read_direction": "ltr"})
     d = doc["pk"]
 
