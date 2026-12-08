@@ -132,3 +132,10 @@ def delete_document_named(page, cfg, name):
     for d in (r["results"] if isinstance(r, dict) else r):
         if d["name"] == name:
             page.request.delete(f"{cfg['base_url']}/api/documents/{d['pk']}/", headers=hdr)
+
+
+def reindex_search(cfg):
+    """Off-camera: rebuild the Elasticsearch index (search scenarios; needs `search_index_cmd` in config.yaml)."""
+    cmd = cfg.get("search_index_cmd")
+    if cmd:
+        subprocess.run(shlex.split(cmd), check=True, capture_output=True)

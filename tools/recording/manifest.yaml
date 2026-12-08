@@ -65,3 +65,5 @@ tags/one_tag_to_several_docs.gif: tags:one_tag_to_several_docs
 tags/filter_by_tag.gif: tags:filter_by_tag
 tags/change_tag_color_or_text.gif: tags:change_tag_color_or_text
 tags/delete_a_tag.gif: tags:delete_a_tag
+search/query_from_search_bar.gif: search:query_from_search_bar
+search/search_document_tlevels.gif: search:search_scope
