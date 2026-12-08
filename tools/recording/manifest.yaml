@@ -28,3 +28,4 @@ import/import_xml.gif: imports:import_xml
 import/import_mets.gif: imports:import_mets
 quick_start/view_segmentation_results.gif: editor:view_segmentation_results
 quick_start/fix_baseline_by_redrawing.gif: editor:fix_baseline_by_redrawing
+quick_start/fix_transcription.gif: editor:fix_transcription

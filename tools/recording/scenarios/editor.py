@@ -71,3 +71,20 @@ def fix_baseline_by_redrawing(page, cfg):
     a.wait(500)
     _draw(page, a, [(118, 573), (350, 572), (582, 572)])
     a.wait(1800)
+
+
+def fix_transcription(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(800)
+    a.click_xy(900, 553)                       # the line with the recognition mistake ("gokd cord")
+    page.wait_for_selector("input.display-virtual-keyboard", state="visible")
+    a.wait(1500)
+    field = page.locator("input.display-virtual-keyboard").first
+    field.press("Control+a")
+    page.keyboard.type("of the crown and fixed with a gold cord and tassels, tied into a bow, the",
+                       delay=30 * cfg.get("pace", 1.0))
+    a.wait(1200)
+    page.keyboard.press("Enter")
+    a.wait(1500)
+    a.click_xy(1247, 105)                      # close the line modal
+    a.wait(1500)

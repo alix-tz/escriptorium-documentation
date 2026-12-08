@@ -19,6 +19,13 @@ class Actor:
         self.page.mouse.move(x, y, steps=int(steps * self.pace))
         self.wait(250)
 
+    def click_xy(self, x, y):
+        self.move_to_xy(x, y)
+        self.page.mouse.down()
+        self.wait(90)
+        self.page.mouse.up()
+        self.wait(400)
+
     def move_to(self, target, steps=35):
         box = target.bounding_box() if hasattr(target, "bounding_box") else None
         if box is None:

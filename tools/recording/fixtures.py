@@ -9,6 +9,7 @@ from .seed import PROJECT, api, login, results
 EDITOR_DOC = "Editor demo"
 SOURCE_DOC, SOURCE_PART = "Demo poem", 3
 LAYER = "pp-ocr medium"
+TYPOS = {"gold cord": "gokd cord"}      # recognition mistakes planted in the copy, for the "fix transcription" GIFs
 
 
 def _session(cfg):
@@ -63,5 +64,11 @@ def reset_editor_doc(cfg):
         if t["line"] in lmap:
             api(s, base, "post", f"documents/{d}/parts/{pp}/transcriptions/", json={
                 "line": lmap[t["line"]], "transcription": layers[src_layers[t["transcription"]]],
-                "content": t["content"], "graphs": t.get("graphs")})
+                "content": _typo(t["content"]), "graphs": None if _typo(t["content"]) != t["content"] else t.get("graphs")})
     return d, pp
+
+
+def _typo(text):
+    for good, bad in TYPOS.items():
+        text = text.replace(good, bad)
+    return text
