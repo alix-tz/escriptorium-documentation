@@ -1,8 +1,38 @@
 {
-  "predict/predict_regions_dfine.gif": {
-    "mtime": 1796735490.5889795,
+  "import/import_models.gif": {
+    "mtime": 1796739455.820707,
     "note": "",
-    "updated": "2026-12-08T15:02:09",
+    "updated": "2026-12-08T15:18:45",
     "verdict": "approved"
+  },
+  "predict/go_to_task_monitoring.gif": {
+    "mtime": 1796739477.2537732,
+    "note": "Need a non-admin user",
+    "updated": "2026-12-08T15:19:27",
+    "verdict": "needs_work"
+  },
+  "predict/go_to_task_reports.gif": {
+    "mtime": 1796739478.5597773,
+    "note": "",
+    "updated": "2026-12-08T15:20:42",
+    "verdict": "approved"
+  },
+  "predict/predict_regions_dfine.gif": {
+    "mtime": 1796739475.9367692,
+    "note": "",
+    "updated": "2026-12-08T15:22:08",
+    "verdict": "approved"
+  },
+  "predict/predict_segmentation.gif": {
+    "mtime": 1796739469.365749,
+    "note": "Should be line and regions :)",
+    "updated": "2026-12-08T15:22:38",
+    "verdict": "needs_work"
+  },
+  "predict/predict_segmentation_page.gif": {
+    "mtime": 1796739481.760787,
+    "note": "Show also how you can select multiple.",
+    "updated": "2026-12-08T15:23:55",
+    "verdict": "needs_work"
   }
 }

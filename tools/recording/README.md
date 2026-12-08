@@ -15,6 +15,11 @@ docker compose -p escdocs -f docker-compose.yml up -d              # separate pr
 docker compose -p escdocs exec -T web python manage.py shell < tools/recording/seed_user.py
 ```
 
+This creates three accounts (password `docs-demo-password`): `docs-demo` (regular user, used for almost every
+GIF so no admin features show), `docs-colleague` (second regular user, for sharing/teams) and `docs-admin`
+(superuser, only for the Administrators page). To record as another account:
+`ESCRIPTORIUM_USER=docs-admin python -m tools.recording --gif ...`.
+
 Then seed data and models:
 
 ```sh
