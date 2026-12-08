@@ -157,3 +157,4 @@ cython_debug/
 
 site/
 .vscode/__pycache__/
+tools/recording/.cache/

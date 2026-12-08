@@ -11,3 +11,6 @@ predict/predict_regions_dfine.gif: predict:predict_regions
 predict/predict_transcription.gif: predict:predict_transcription
 predict/predict_segmentation_page.gif: predict:predict_segmentation_page
 predict/predict_transcription_page.gif: predict:predict_transcription_page
+import/import_local_files.gif: imports:import_local_files
+import/import_pdf.gif: imports:import_pdf
+import/import_iiif.gif: imports:import_iiif

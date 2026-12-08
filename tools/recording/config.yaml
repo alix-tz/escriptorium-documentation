@@ -15,3 +15,7 @@ models_dir: ~/escriptorium-demo-models
 # Dashboard statistics are cached for an hour; this command clears Django's cache (Redis db 1 only) so
 # a recording's numbers match the data. Adjust the container name to your demo stack.
 flush_cache_cmd: docker exec escdocs-web-1 python manage.py shell -c "from django.core.cache import cache; cache.clear()"
+# IIIF Presentation 2 manifest for the IIIF import GIF. It must be reachable from the eScriptorium server,
+# expose an image service and be openly accessible (no user-agent tricks: Gallica blocks bots; eScriptorium
+# also refuses private addresses). Wellcome Collection: printed book, 36 pages (the GIF stops after 3).
+iiif_manifest: https://iiif.wellcomecollection.org/presentation/v2/b18035723

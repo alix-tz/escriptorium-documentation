@@ -78,3 +78,31 @@ def delete_models(page, cfg, names):
     for m in (rows["results"] if isinstance(rows, dict) else rows):
         if m["name"] in names:
             page.request.delete(f"{cfg['base_url']}/api/models/{m['pk']}/", headers=hdr)
+
+
+def find_document(page, cfg, name):
+    """Return the pk of the document called `name` (created by seed.py)."""
+    rows = page.request.get(f"{cfg['base_url']}/api/documents/?page_size=100",
+                            headers=_csrf_headers(page, cfg)).json()
+    for d in (rows["results"] if isinstance(rows, dict) else rows):
+        if d["name"] == name:
+            return d["pk"]
+    raise RuntimeError(f"document {name!r} not found - run `python -m tools.recording.seed`")
+
+
+def empty_document(page, cfg, document):
+    """Off-camera: delete every page of a (scratch) document so an import scenario starts empty."""
+    hdr = _csrf_headers(page, cfg)
+    base = f"{cfg['base_url']}/api/documents/{document}/parts"
+    while True:
+        r = page.request.get(f"{base}/?page_size=100", headers=hdr).json()
+        rows = r["results"] if isinstance(r, dict) else r
+        if not rows:
+            return
+        for row in rows:
+            page.request.delete(f"{base}/{row['pk']}/", headers=hdr)
+
+
+def cancel_import(page, cfg, document):
+    """Off-camera: stop a running import (e.g. a 36-page IIIF manifest we only needed the first pages of)."""
+    page.request.post(f"{cfg['base_url']}/api/documents/{document}/cancel_import/", headers=_csrf_headers(page, cfg))

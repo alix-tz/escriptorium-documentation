@@ -18,6 +18,7 @@ import yaml
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 PROJECT, DOCUMENT = "Poems demo", "Demo poem"
+SCRATCH = "Import demo"  # emptied and refilled by the import scenarios
 
 
 def login(base, user, password):
@@ -57,6 +58,10 @@ def main():
         or api(s, base, "post", "documents/", json={
             "name": DOCUMENT, "project": proj["slug"], "main_script": "Latin", "read_direction": "ltr"})
     print("document", doc["pk"])
+    if not any(d["name"] == SCRATCH for d in results(api(s, base, "get", "documents/"))):
+        api(s, base, "post", "documents/", json={
+            "name": SCRATCH, "project": proj["slug"], "main_script": "Latin", "read_direction": "ltr"})
+        print("created scratch document", SCRATCH)
 
     existing = api(s, base, "get", f"documents/{doc['pk']}/parts/")
     if not results(existing):
