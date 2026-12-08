@@ -165,7 +165,7 @@ As mentioned above, regions and lines are ordered. The reading order of the text
 
 - You can display the reading order of the lines on the “Segmentation” panel by clicking on the **Toggle ordering display** button or by pressing ++l++.
 
-- You can also use the “Text” panel (shortcut ++ctrl+5++) where the transcription will appear as a succession of lines. Each line is associated to a number, corresponding to the reading order.
+- You can also use the “Text / Line Ordering” panel (chosen from the "Change Panel" menu) where the transcription will appear as a succession of lines. Each line is associated to a number, corresponding to the reading order.
 
 Reading order doesn't affect the transcription task but it will affect how the text is exported. In some cases the reading order is crucial so you will want to control and correct it, while in other cases it is not important or not necessary.
 
@@ -198,34 +198,20 @@ Labeling lines and regions allows you to associate types to them. Labeling is ha
 
 ### Define the ontology
 
-The ontology panel is one of the tabs you can access when you are working in a document (also accessible via `{base_url}/document/{document-id}/ontology/`).
+The ontology is managed from the "Manage Ontology" dialog of the edition page (the button at the top-right corner of the page, next to the "information" button).
 
-Region types and lines types are defined in two different sections of the form.
+Region types, line types and part types are defined in different tabs of the dialog. The ontology belongs to a document: changing it does not affect the other documents.
 
-![image: Ontology tab](img/segment/ontology_tab.png "Illustration of the ontology tab.")
+![image: Ontology tab](img/segment/ontology_tab.png "The Ontology dialog, with its Region Types tab.")
 
-By default, eScriptorium documents are created with four active region types:
-
-- Commentary
-- Illustration
-- Main
-- Title
-
-And four inactive line types:
-
-- Correction
-- Main
-- Numbering
-- Signature
-
-You can use them or deactivate them to use your own. Simply check or uncheck the box next to a type to activate/deactivate it. Remember to click on the "Update" button to save the changes.
+By default, eScriptorium documents come with a list of default region types (based on the [SegmOnto](https://segmonto.github.io/) vocabulary, such as "MainZone", "DropCapitalZone" or "TitlePageZone") and default line types. You can use them or deactivate them to use your own. Simply check or uncheck the box next to a type to activate/deactivate it. Remember to click on the "Save" button to save the changes.
 
 ![image: Deactivating default text regions](img/segment/default_text_regions.gif "Modifying the text region ontology by deactivating default region types.")
 
 !!! note "More region/line types"
     When you import the segmentation/transcription [from XML files](import.md#import-segmentation-and-transcription), new region and line types are created automatically to match the ontology used in the imported documents.
 
-To create your own types, write the desired name for the new region in the dedicated field and then click on the **`+`** button. Again, remember to click on the "Update" button to save the changes.
+To create your own types, click on "Add New" in the "Custom Region Types" section, write the desired name for the new type and choose a color. Again, remember to click on the "Save" button to save the changes.
 
 ![image: Creating a custom ontology](img/segment/create_text_regions_ontology.gif "Adding region types to the text region ontology.")
 

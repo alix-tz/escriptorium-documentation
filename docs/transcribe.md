@@ -17,17 +17,17 @@ Manual transcription is usually necessary to produce training materials or when 
 
 ## Where to find the transcription features
 
-To work on the transcription manually, you need to be on the "Edit" tab of a document dashboard (`{base_url}/document/{document-id}/images/`), which is available:
+To work on the transcription manually, you need to be in the edition page of a document part (`{base_url}/document/{document-id}/part/{part-id}/edit/`), which is available:
 
-- by clicking on the "Edit" button once you are in your document dashboard (it will send you to the last edited page of the document),
-- or by clicking on the "Edit" button of a page thumbnail, in the Images tab
+- by clicking on "Edit last updated Element" in your document dashboard (it will send you to the last edited page of the document),
+- or by clicking on the "Edit" button of a page thumbnail, in the Images page
 
-Two panels allow you to manually modify the transcription:
+Two panels allow you to manually modify the transcription. Both are chosen from the "Change Panel" menu (or added with "Add Panel"):
 
-- the 4th panel, called "Transcription" (++control+4++),
-- and the 5th panel, called "Text" (++control+5++).
+- the "Transcription" panel,
+- and the "Text / Line Ordering" panel (called "Text" panel below).
 
-![image: Screenshot of the 5 activated panels (Transcription panel framed in red, Text panel framed in blue) ](img/transcribe/transcription_text_panels.png "The 4th and the 5th panels are for manually editing the transcription")
+![image: Screenshot of the "Change Panel" menu listing the editor panels](img/transcribe/transcription_text_panels.png "The Change Panel menu gives access to the panels used for manually editing the transcription")
 
 !!! Tip
     If your transcription project requires using special characters, you can set and use a [virtual keyboard](virtual_keyboard.md).

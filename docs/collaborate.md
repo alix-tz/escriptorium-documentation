@@ -69,7 +69,7 @@ You can stop sharing a project or a document in the same pop-up box as for shari
 
 eScriptorium allows you to share your models with the other users of your eScriptorium instance.
 
-To do so, go to the "My Models" page, accessible via the navigation bar, in the upper right section of the interface, or via `{base_url}/models/`.
+To do so, go to the "Models" page, accessible via the sidebar, or via `{base_url}/models/`.
 
 Click on the "Share model" button. It will open a new URL, `{base_url}/models/{your model's number}/rights/`, where you can choose to share a model to users from the teams you belong to, or to a whole team.
 
@@ -80,7 +80,7 @@ All users or teams you shared the model with are also listed here. Users will ha
 !!! Note
     You can only share a model that you own.
 
-![image: Sharing a model from the "My Models" page, with a team](img/collaborate/escriptorium_collaborate_share_model.gif "Sharing a model with a team")
+![image: Sharing a model from the "Models" page, with a team](img/collaborate/escriptorium_collaborate_share_model.gif "Sharing a model with a team")
 
 ### Stop sharing a model
 

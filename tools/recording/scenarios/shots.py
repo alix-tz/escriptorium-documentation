@@ -12,20 +12,27 @@ def _shot(page, cfg, path, ready=None, wait=1500):
     return a
 
 
+def _ontology_dialog(page, cfg, annotations=False):
+    from ..fixtures import reset_editor_doc
+    d, p = reset_editor_doc(cfg, annotations="annotated" if annotations else False)
+    a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
+    page.wait_for_timeout(2500)
+    a.click(page.get_by_role("button", name="Manage Ontology"))
+    page.wait_for_selector(".escr-edit-ontology", state="visible")
+    a.wait(1500)
+    return a
+
+
 def ontology_tab(page, cfg):
-    """The Ontology card of the document dashboard (region/line types in use)."""
-    a = _shot(page, cfg, "/document/1/", "text=Document Statistics")
-    page.get_by_text("Ontology", exact=True).first.scroll_into_view_if_needed()
-    a.wait(600)
+    """The Manage Ontology dialog of the editor: region and line types."""
+    _ontology_dialog(page, cfg)
     page.mouse.move(1270, 710)
 
 
 def ontology_annotations(page, cfg):
-    """Image/text annotation categories in the Ontology Overview page."""
-    from ..fixtures import reset_editor_doc
-    d, _ = reset_editor_doc(cfg, annotations="annotated")
-    a = _shot(page, cfg, f"/document/{d}/ontology-overview/", "text=Ontology Overview")
-    a.click(page.get_by_text("Image Annotations", exact=True))
+    """The same dialog, scrolled to the annotation categories."""
+    a = _ontology_dialog(page, cfg, annotations=True)
+    a.click(page.locator(".escr-edit-ontology").get_by_text("Image Annotations", exact=True))
     a.wait(1500)
     page.mouse.move(1270, 710)
 
@@ -203,5 +210,16 @@ def overview_panel(page, cfg):
     a = _editor(page, cfg)
     a.click(page.get_by_role("button", name="Change Panel").last)
     a.click(page.get_by_text("Overview", exact=True).locator("visible=true").first)
+    a.wait(2000)
+    page.mouse.move(1270, 710)
+
+
+def annotation_panel_shot(page, cfg):
+    from ..fixtures import reset_editor_doc
+    d, p = reset_editor_doc(cfg)
+    a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
+    page.wait_for_timeout(2500)
+    a.click(page.get_by_role("button", name="Change Panel").last)
+    a.click(page.get_by_text("Image Annotation", exact=True).locator("visible=true").first)
     a.wait(2000)
     page.mouse.move(1270, 710)

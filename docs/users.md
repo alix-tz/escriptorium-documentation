@@ -24,12 +24,12 @@ Logging in the application requires a user account, which is associated to sever
 
 Most pages on eScriptorium are only accessible to logged-in users.
 
-The login page is accessible from any page of the application, in the top-right corner of the navigation bar (or at `{base_url}/login`). A small logging form appears: 
+The login page is accessible from any page of the application, with the "Sign In" entry of the sidebar (or at `{base_url}/login`). A small login form appears: 
 
 - in "username", type your username (not your email address!), 
 - then in "password", type your password.
 
-To log out, go to the menu on the top-right corner and select "Logout".
+To log out, click on "Profile" at the bottom of the sidebar and select "Logout".
 
 ![image: Illustration of the login and logout processes.](img/users/login_logout.gif "Logging in and out of eScriptorium.")
 
@@ -39,7 +39,7 @@ If you lost your password, you can request to receive a link to reset it. On the
 
 If you lost the email address associated to your eScriptorium account, you should get in touch with the administrator of your eScriptorium server.  
 
-You can also change your password directly from the user's menu, on the top-right corner of the navigation bar. Click on "Hello, {first name}" and then on "Change password" (also accessible at `{base_url}/password_change/`). Fill the fields and click on "Change my password".
+You can also change your password directly from the profile menu, at the bottom of the sidebar. Click on "Profile" and then on "Change Password" (also accessible at `{base_url}/password_change/`). Fill the fields and click on "Change my password".
 
 ## Review and edit your profile
 
@@ -79,7 +79,7 @@ A user can access the list of all the tasks they started on eScriptorium from th
 
 ## Invite  
 
-Not all users are allowed to send invitations. If you have that right, you will see "Invite" in the user menu on the top-right corner of the navigation bar, or be able to access `{base_url}/invite/`.  
+Not all users are allowed to send invitations. If you have that right, you will see "Invite Users" in the profile menu of the sidebar, or be able to access `{base_url}/invite/`.  
 
 The corresponding page contains a form where the recipient's information can be filled in. Only the email address is mandatory, other information are optional. When a user sends an invitation, they can associate the future user to a [Team](collaborate.md#teams) they already belong to.
 

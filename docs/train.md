@@ -76,7 +76,7 @@ Training can take several hours, you can normally monitor the evolution of a tra
 
 There are two ways to access a list of models:
 
-- in the "My Models" page (also accessible via `{base_url}/models`), all the models belonging to or shared with a user are listed.  
+- in the "Models" page (also accessible via `{base_url}/models`), all the models belonging to or shared with a user are listed.  
 - in a document's "Models" tab, only the models associated with the current document are listed.  
 
 In both of these display, you can see the "Training Status" of a model: either currently training or "done".  

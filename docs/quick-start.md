@@ -26,7 +26,7 @@ As long as you are not logged in the application, many pages will not be accessi
 
 ![image: scrolling on the homepage of eScriptorium and logging into the application](img/quick_start/browsing_homepage_and_login.gif "Browsing the homepage before logging into the application (v. v0.13.4b)")
 
-After successfully logging in, you are sent to `{base_url}/projects/` which is your overall dashboard. This page can also be accessed by clicking on "My Projects" in the top navigation bar (the link only appears when you are logged in).
+After successfully logging in, you are sent to `{base_url}/projects/` which is your overall dashboard. This page can also be accessed by clicking on "Projects" in the sidebar (the sidebar entries only appear when you are logged in).
 
 ## Creating a new project
 
@@ -39,7 +39,7 @@ In eScriptorium, the data is organized inside **projects** which contain **docum
 
 You need to have at least one project in your dashboard to create and/or access a document and use eScriptorium's annotation features. Let's create a new project then!
 
-Go to "My Projects" (`{base_url}/projects/`) by clicking on "My Projects" in the nav bar. It will display a list of projects, or an empty page. Now click on the "Create new Project" button: it will open a new page where you can simply type the name of your future project before clicking on "Create". For this tutorial, let's name the project "Sandbox project".
+Go to "My Projects" (`{base_url}/projects/`) by clicking on "Projects" in the sidebar. It will display a list of projects, or an empty page. Now click on the "Create New" button: a dialog opens where you can simply type the name of your future project (a link in the dialog points to the guidelines on how to describe a project) before clicking on "Create". For this tutorial, let's name the project "Sandbox project".
 
 !!! Danger "Before creating a new project"
     Currently, **it is not possible to delete or rename a project**. We strongly advise you to first consider the actual necessity of creating a new project, and secondly to give enough reflection time to choosing the name of your new project. For example, you should avoid names such as "1" or "project" or "blah blah" to make it easier for you identify your projects later, when you will have several projects.  
@@ -125,7 +125,7 @@ Ideally, you should always control the result of the segmentation step before st
 Contrary to the segmentation task, eScriptorium does not systematically provide a default recognition model for the transcription task. Since our document contains printed English, we will use the Manu McFrench model. It is normally designed for French texts, but it is capable of reading printed English as well with relatively good results.
 
 !!! Note "Skip this part if..."
-    You can skip this part if you already have access to the Manu McFrench model in your application. To know whether or not it is the case, go to the models page by clicking on "My Models" in the top nav bar.
+    You can skip this part if you already have access to the Manu McFrench model in your application. To know whether or not it is the case, go to the models page by clicking on "Models" in the sidebar.
     
     On Inria's eScriptorium server, for example, several models are "public", which means they are accessible to all users. Manu McFrench is one of them.
 
@@ -133,7 +133,7 @@ Contrary to the segmentation task, eScriptorium does not systematically provide 
 
 Click on [this link](https://doi.org/10.5281/zenodo.6657809) and download the "HTR-United-Manu_McFrench.mlmodel" file.  
 
-Let's now [import the model](import.md#import-models) on the application: click on "My Models" in the navigation menu at the top of the window, then click on "Import a model". It will open a new page (`{base_url}/models/new/`) where you select the model to upload and give it a name ("HTR-United-Manu_McFrench (demo)" in the case of our demo). Click on "Upload" and wait until the model is loaded: it now appears in the list of models.
+Let's now [import the model](import.md#import-models) on the application: click on "Models" in the sidebar, then click on "Upload a model". It will open a new page (`{base_url}/models/new/`) where you select the model to upload and give it a name ("HTR-United-Manu_McFrench (demo)" in the case of our demo). Click on "Upload" and wait until the model is loaded: it now appears in the list of models.
 
 ![image: animation showing the process to upload a model in the application. At the end, we show that the model now appears in the list of available models.](img/quick_start/import_model.gif "Uploading a model is straightforward but you should avoid uploading several times the same model.")
 
@@ -153,7 +153,7 @@ Once the task is over, it is possible to see the result by clicking on the "Edit
 
 ## Manually correct the segmentation and the transcription
 
-Let's look at the result of our automatic segmentation and transcription. Click on the "Edit" button and make sure to activate the "Segmentation" (++ctrl+3++) and "Transcription" (++ctrl+4++) panels. You can deactivate the other panels. <!-- todo: add a link to an overview description of the panels -->
+Let's look at the result of our automatic segmentation and transcription. Click on the "Edit" button: the editor opens with the image on the left. Use the "Change Panel" menu to display the "Segmentation" panel and the "Transcription" panel (see [the description of the panels](terminology.md#edition-panels)).
 
 In the image below, we see that one line was incorrectly segmented (therefore its transcription is incomplete) and a total of eight segments contains incorrect transcriptions. We highlighted the errors in red.
 

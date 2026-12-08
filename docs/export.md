@@ -12,7 +12,7 @@ date: 2023-02-13
 
 eScriptorium allows users to export models that were previously imported, or models they trained.
 
-To do so, go to the "My Models" page, accessible via the navigation bar, in the upper right section of the interface, or via `{base_url}/models/`.
+To do so, go to the "Models" page, accessible via the sidebar, or via `{base_url}/models/`.
 
 All models linked to a specific account are listed there with their metadata.
 
@@ -27,7 +27,7 @@ You can export a model with the download button, located after all its metadata 
 
 eScriptorium allows users to export annotations (segmentation and transcription), with or without images, to three different [output formats](#selecting-the-output-format).  
 
-The exporting feature is located in the "Images" tab (also accessible at `{base_url}/document/{document-id}/images/`), inside an eScriptorium document.  
+The exporting feature is located in the "Images" page (also accessible at `{base_url}/document/{document-id}/images/`), inside an eScriptorium document.  
 
 Select the relevant document-parts by ticking their checkboxes, then click on the "Export" button, next to the "Import" button. A pop-up box then appears. It allows to set four parameters for the export.
 
@@ -77,7 +77,7 @@ You can include or exclude lines or whole regions and their associated lines wit
 
 To do so, tick the checkboxes associated to the region types you want to export or uncheck the ones you want to ignore.  
 
-The list of region types corresponds to the region types activated in the "Ontology" tab <!-- todo: add link to that once it's available -->. Two additional options allow you to include or ignore untyped-regions <!-- todo: add link to segmentation, which would hopefully explain that --> or orphan lines (lines that are not linked <!-- todo: add link to linking segments to regions -->to any region).
+The list of region types corresponds to the region types activated in the document's ontology (see the "Ontology" card of the document dashboard and the [Ontology Overview](annotate.md#ontology-overview)). Two additional options allow you to include or ignore untyped-regions <!-- todo: add link to segmentation, which would hopefully explain that --> or orphan lines (lines that are not linked <!-- todo: add link to linking segments to regions -->to any region).
 
 You can export a region type even though it does not contain any transcription. In ALTO and PAGE files, the resulting regions will simply be empty elements.  
 

@@ -51,7 +51,7 @@ Go to `{base_url}/document/{document-id}/images/` to access the main dashboard t
 
 ## Import models
 
-Segmentation and Transcription models trained with Kraken can be imported from the "My Models" page (`{base_url}/models`), which lists the models accessible to a user. Such models can be trained by the user, shared with them or uploaded by them.  
+Segmentation and Transcription models trained with Kraken can be imported from the "Models" page (`{base_url}/models`), which lists the models accessible to a user. Such models can be trained by the user, shared with them or uploaded by them.  
 
 Click "Upload a model" to open a page where you can:
 
