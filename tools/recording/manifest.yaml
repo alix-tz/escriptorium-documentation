@@ -6,7 +6,7 @@ quick_start/create_my_first_project.gif: quick_start:create_project
 quick_start/create_my_first_document.gif: quick_start:create_document
 quick_start/import_images.gif: quick_start:import_images
 import/import_models.gif: models:import_recognition
-quick_start/import_model.gif: models:import_segmentation
+quick_start/import_model.gif: models:import_recognition
 predict/go_to_task_monitoring.gif: predict:go_to_task_monitoring
 predict/go_to_task_reports.gif: predict:go_to_task_reports
 predict/predict_segmentation.gif: predict:predict_segmentation

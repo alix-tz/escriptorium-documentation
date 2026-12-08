@@ -122,18 +122,18 @@ Ideally, you should always control the result of the segmentation step before st
 
 ### Fetch and load a transcription model  
 
-Contrary to the segmentation task, eScriptorium does not systematically provide a default recognition model for the transcription task. Since our document contains printed English, we will use the Manu McFrench model. It is normally designed for French texts, but it is capable of reading printed English as well with relatively good results.
+Contrary to the segmentation task, eScriptorium does not systematically provide a default recognition model for the transcription task. Since our document contains printed English, we will use a general-purpose text recognition model such as PP-OCRv6 (medium), which handles printed Latin text with relatively good results.
 
 !!! Note "Skip this part if..."
-    You can skip this part if you already have access to the Manu McFrench model in your application. To know whether or not it is the case, go to the models page by clicking on "Models" in the sidebar.
+    You can skip this part if you already have access to a suitable recognition model in your application. To know whether or not it is the case, go to the models page by clicking on "Models" in the sidebar.
     
-    On Inria's eScriptorium server, for example, several models are "public", which means they are accessible to all users. Manu McFrench is one of them.
+    On some servers, several models are "public", which means they are accessible to all users.
 
-    ![image: screenshot of the list of models on Inria's server, including 4 public models](img/quick_start/inria_s_public_models.png "Inria's server offers at least 4 public models to all the users")
+    ![image: screenshot of the list of models](img/quick_start/inria_s_public_models.png "The Models page lists the models available to you")
 
-Click on [this link](https://doi.org/10.5281/zenodo.6657809) and download the "HTR-United-Manu_McFrench.mlmodel" file.  
+Get the model file from the place where it is published (a model repository such as [Zenodo](https://zenodo.org/communities/ocr_models/) or the [HTRMoPo](https://htrmopo.github.io/) repository). The "Find a model" button of the Models page can also search HTRMoPo directly from eScriptorium.
 
-Let's now [import the model](import.md#import-models) on the application: click on "Models" in the sidebar, then click on "Upload a model". It will open a new page (`{base_url}/models/new/`) where you select the model to upload and give it a name ("HTR-United-Manu_McFrench (demo)" in the case of our demo). Click on "Upload" and wait until the model is loaded: it now appears in the list of models.
+Let's now [import the model](import.md#import-models) on the application: click on "Models" in the sidebar, then click on "Upload a model". It will open a new page (`{base_url}/models/new/`) where you select the model to upload and give it a name ("PP-OCRv6 medium" in the case of our demo). Click on "Upload" and wait until the model is loaded: it now appears in the list of models.
 
 ![image: animation showing the process to upload a model in the application. At the end, we show that the model now appears in the list of available models.](img/quick_start/import_model.gif "Uploading a model is straightforward but you should avoid uploading several times the same model.")
 
