@@ -39,7 +39,7 @@ Segmentation can result [from a prediction](predict.md#predict-the-segmentation)
 
 ## Region segmentation
 
-In the following example, we segmented and labeled the zones that bear a semantic role for our comprehension of the text. We are dealing with a poem, so we drew with eScriptorium bounding boxes around the page number (in blue), the title (in purple), and the stanzas (in green).
+In the following example, we segmented and labeled the zones that bear a semantic role for our comprehension of the text. The page comes from a fashion magazine of the early 19th century ("Gallery of Fashion"): we drew with eScriptorium bounding boxes around the title, the figure number and the paragraph of description.
 
 However, you could have decided to annotate the layout more precisely. For example, the printed page number on the top right corner could have been annotated too. It is up to you to decide how deep you want to go into the text regions segmentation, depending on your needs.
 
