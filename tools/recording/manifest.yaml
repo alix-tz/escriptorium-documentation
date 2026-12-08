@@ -79,3 +79,8 @@ users/invite.gif: users:invite
 keyboard/toggle.gif: editor:keyboard_toggle
 keyboard/create.gif: editor:keyboard_create
 keyboard/import.gif: editor:keyboard_import
+segment/ontology_tab.png: shots:ontology_tab
+annotate/ontology.png: shots:ontology_annotations
+annotate/ontology_overview.png: shots:ontology_overview
+search/search_results.png: shots:search_results
+quick_start/segment_config_lines.png: shots:segment_dialog

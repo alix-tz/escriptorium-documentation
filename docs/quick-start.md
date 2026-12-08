@@ -108,11 +108,11 @@ Let's go back to the document's dashboard and click on the "Images" tab (`{base_
 
 As explained [in the documentation](segment.md#overview-of-the-segmentation-panel), it will open a panel where we can enter a configuration for the segmentation and layout detection task.
 
-To familiarize with the segmentation interface, we will start with solely detecting the lines on the image. Select the default segmentation model ("default (blla.mlmodel)"), the "Lines Baselines and Masks" and the "Horizontal l2r" options. Make sure the "Override" box is checked and click on "Segment". While the segmentation task in running, a yellow button appears on the thumbnail: it allows you to stop the process if necessary.
+To familiarize with the segmentation interface, we will start with solely detecting the lines on the image. Select the "Default Segmentation Model", tick "Lines" in the "Include" section and keep the "Horizontal Left to Right" text direction. Leave the "Overwrite Existing Segmentation and Transcriptions" box unchecked (there is nothing to overwrite yet) and click on "Segment". While the segmentation task in running, a yellow button appears on the thumbnail: it allows you to stop the process if necessary.
 
 Once the task is over, it is possible to see the result by clicking on the "Edit" button, on the thumbnail.
 
-![image: animation showing the process to start a segmentation task on a document part following the instructions given above. At the end, we show that the document part now displays blues lines marking the location of text lines](img/quick_start/segment_one_page.gif "After the segmentation task is over, blue lines indicate the location of the text lines.")
+![image: animation showing the process to start a segmentation task on a document part following the instructions given above. At the end, we show that the document part now displays blues lines marking the location of text lines](img/predict/predict_segmentation_page.gif "After the segmentation task is over, blue lines indicate the location of the text lines.")
 
 ![image: screenshot of the segmentation panel showing which options are used for this step, as listed in the instructions above](img/quick_start//segment_config_lines.png "Make sure the form is filled as shown in this image")
 
@@ -141,11 +141,11 @@ Let's now [import the model](import.md#import-models) on the application: click 
 
 Now that we have a transcription model, let's go back to our document dashboard. Starting a recognition task is similar to starting a segmentation tasks: we select the first image (the image we previously segmented) by checking the box at the top of the thumbnail and click on the "Transcribe" button.
 
-A shorter form appears, where we select the recognition model to be used. If you successfully uploaded Manu McFrench previously, the model now appears in the list of available models. Select it, and click on "Transcribe". Like before, a yellow button appears on the thumbnail, allowing you to stop the process if necessary.
+A shorter form appears, where we select the recognition model to be used and the name of the transcription layer that will receive the result (for example the name of the model). If you successfully uploaded a model previously, it now appears in the list of available models under "Your Models". Select it, choose or create a layer name, and click on "Transcribe". Like before, a yellow button appears on the thumbnail, allowing you to stop the process if necessary.
 
 Once the task is over, it is possible to see the result by clicking on the "Edit" button, on the thumbnail.
 
-![image: animation showing the process to apply a recognition model to a document. At the end, we show that the page now displays a transcription generated automatically.](img/quick_start/transcribe_one_page.gif "Transcribing a document with a model creates a new transcription version named after the model.")
+![image: animation showing the process to apply a recognition model to a document. At the end, we show that the page now displays a transcription generated automatically.](img/predict/predict_transcription_page.gif "Transcribing a document with a model creates a new transcription version named after the model.")
 
 !!! Note "Where is the transcription?"
     When you click on "Edit" after transcribing a document for the first time, you may not see a text at first: it is because you are, by default, viewing the "manual" transcription version. You need to [switch the displayed transcription version](transcribe.md#transcription-versions) to the one generated during the transcription in order to see the generated text.
