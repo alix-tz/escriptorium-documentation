@@ -108,3 +108,26 @@ def _typo(text):
     for good, bad in TYPOS.items():
         text = text.replace(good, bad)
     return text
+
+
+TAGS_PROJECT = "Tags demo"
+TAG_DOCS = ["Letters 1850", "Poems", "Receipts", "Parish register"]
+
+
+def reset_tags_project(cfg, with_tags=False):
+    """Recreate a project of four empty documents; with_tags: add tags "French"/"To review"/"Gold" and assign some."""
+    base, s = _session(cfg)
+    for p in results(api(s, base, "get", "projects/?page_size=100")):
+        if p["name"] == TAGS_PROJECT:
+            api(s, base, "delete", f"projects/{p['id']}/")
+    proj = api(s, base, "post", "projects/", json={"name": TAGS_PROJECT})
+    docs = [api(s, base, "post", "documents/", json={"name": n, "project": proj["slug"], "main_script": "Latin",
+                                                     "read_direction": "ltr"}) for n in TAG_DOCS]
+    if with_tags:
+        tags = {}
+        for name, color in (("French", "#E63946"), ("To review", "#FFD166"), ("Gold", "#2A9D8F")):
+            tags[name] = api(s, base, "post", f"projects/{proj['id']}/tags/", json={"name": name, "color": color})["pk"]
+        for d, names in zip(docs, (("French", "To review"), ("Gold",), ("French",), ())):
+            if names:
+                api(s, base, "patch", f"documents/{d['pk']}/", json={"tags": [tags[n] for n in names]})
+    return proj["slug"], [d["pk"] for d in docs]

@@ -60,3 +60,8 @@ annotate/use_image_annotation_polygon.gif: editor:use_image_annotation_polygon
 annotate/remove_image_annotation.gif: editor:remove_image_annotation
 annotate/use_text_annotation.gif: editor:use_text_annotation
 annotate/remove_text_annotation.gif: editor:remove_text_annotation
+tags/one_tag_to_one_doc.gif: tags:one_tag_to_one_doc
+tags/one_tag_to_several_docs.gif: tags:one_tag_to_several_docs
+tags/filter_by_tag.gif: tags:filter_by_tag
+tags/change_tag_color_or_text.gif: tags:change_tag_color_or_text
+tags/delete_a_tag.gif: tags:delete_a_tag
