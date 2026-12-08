@@ -90,3 +90,5 @@ transcribe/by_hand_2.gif: editor:by_hand_text_panel
 transcribe/correction_2.gif: editor:correct_text_panel
 transcribe/text_panel.png: shots:text_panel_shot
 transcribe/transcription_panel.png: shots:transcription_panel_shot
+transcribe/transcription_text_panels.png: shots:panels_menu
+users/signup_form.png: shots:signup_form

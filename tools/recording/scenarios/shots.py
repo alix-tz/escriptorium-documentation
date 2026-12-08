@@ -45,11 +45,26 @@ def search_results(page, cfg):
     page.mouse.move(1270, 710)
 
 
+def _prepare_signup(cfg):
+    """Off-camera: a fresh invitation whose token the scenario opens."""
+    import shlex
+    import subprocess
+    code = ("from users.models import Invitation, User\n"
+            "u = User.objects.get(username='docs-demo')\n"
+            "Invitation.objects.filter(recipient_email='camille@example.org').delete()\n"
+            "i = Invitation.objects.create(sender=u, recipient_email='camille@example.org',"
+            " recipient_first_name='Camille', recipient_last_name='Durand')\n"
+            "print('TOKEN', i.token)\n")
+    out = subprocess.run(shlex.split(cfg["shell_cmd"]) + [code], check=True, capture_output=True, text=True).stdout
+    cfg["_invite_token"] = out.split("TOKEN")[-1].strip()
+
+
 def signup_form(page, cfg):
-    raise NotImplementedError
+    _shot(page, cfg, f"/accept/{cfg['_invite_token']}/", None, wait=2000)
 
 
 signup_form.anonymous = True
+signup_form.prepare = _prepare_signup
 
 
 def segment_dialog(page, cfg):
@@ -105,4 +120,12 @@ def transcription_panel_shot(page, cfg):
     a.click(page.get_by_role("button", name="Change Panel").last)
     a.click(page.get_by_text("Transcription", exact=True).locator("visible=true").first)
     a.wait(1500)
+    page.mouse.move(1270, 710)
+
+
+def panels_menu(page, cfg):
+    """The "Change Panel" menu listing the editor panels."""
+    a = _editor(page, cfg)
+    a.click(page.get_by_role("button", name="Change Panel").last)
+    a.wait(800)
     page.mouse.move(1270, 710)
