@@ -8,11 +8,11 @@ date: 2023-10-09
 
 # Segment with eScriptorium
 
-This section introduces the **segmentation panel** and some related features. The segmentation panel is [one of the panels available](terminology.md#edition-panels) in the "Edit" tab, once you are in a document (`{base_url}/document/{document-id}/images/`).
+This section introduces the **segmentation panel** and some related features. The segmentation panel is [one of the panels available](terminology.md#edition-panels) in the edition page of a document part (`{base_url}/document/{document-id}/part/{part-id}/edit/`).
 
-The segmentation panel is toggled by clicking on the "Segmentation" button at the top of the page (or by pressing ++control+3++).
+The segmentation panel is selected from the "Change Panel" menu at the top of a panel (or added next to the others with "Add Panel").
 
-![image: Activation of the segmentation panel in eScriptorium](img/segment/segmentation_panel.gif "The 3rd panel is used to manually edit the segmentation")
+![image: Activation of the segmentation panel in eScriptorium](img/segment/segmentation_panel.gif "The segmentation panel is used to manually edit the segmentation")
 
 ## Forewords on segmentation
 
@@ -152,6 +152,12 @@ eScriptorium asynchronously calculates the mask associated with each segment. Wh
 
 !!! warning "Don't fix the masks"
     Unless you have a good reason to, it is not recommended to manually modify the masks: it would be a tedious task and the risk of the modifications being overwritten by an automatic mask calculation is too high.
+
+## Overview panel
+
+The "Overview" panel (chosen from the "Change Panel" menu) lists every line and region of the current document part in a table, which is handy to check a segmentation or a transcription at a glance. The buttons at the top of the panel switch between regions and lines, show or hide the transcription and the tags column, and a filter field lets you search by type, ID or transcription. The pencil icon at the end of a row opens that line or region for editing.
+
+![image: The Overview panel next to the segmentation panel](img/segment/overview_panel.png "The Overview panel lists the lines and regions of the current element, with their type and transcription.")
 
 ## Reordering lines
 

@@ -32,11 +32,9 @@ Typical URL: `base_url/document/{doc_id}/part/{doc_part}/edit/`.
 
 - ++control+arrow-right++ OR ++page-down++: go to the next element (or document-part)
 - ++control+arrow-left++ OR ++page-up++: go to the previous element
-- ++control+1++: toggle on/off the Metadata panel
-- ++control+2++: toggle on/off the Source image panel
-- ++control+3++: toggle on/off the Segmentation panel
-- ++control+4++: toggle on/off the Transcription panel
-- ++control+5++: toggle on/off the Text panel
+
+!!! Note
+    Panels are chosen with the "Change Panel" and "Add Panel" buttons. The numbered shortcuts of older versions (++control+1++ to ++control+5++) are not documented for the new editor: hover over a button in the application to see its current shortcut.
 
 ??? Note "Mac keyboard variants"
 

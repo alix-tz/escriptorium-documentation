@@ -197,3 +197,11 @@ def search_document(page, cfg):
     a.click(page.get_by_text("Search Document"))
     a.wait(1000)
     page.mouse.move(1270, 710)
+
+
+def overview_panel(page, cfg):
+    a = _editor(page, cfg)
+    a.click(page.get_by_role("button", name="Change Panel").last)
+    a.click(page.get_by_text("Overview", exact=True).locator("visible=true").first)
+    a.wait(2000)
+    page.mouse.move(1270, 710)
