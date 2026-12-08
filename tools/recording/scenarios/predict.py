@@ -5,7 +5,7 @@ DOC = "/document/1/"
 
 
 def _open_quick_action(page, a, label):
-    a.wait(1200)
+    a.wait(300)
     a.click(page.get_by_text("Quick Actions"))
     a.click(page.get_by_text(label, exact=True))
     page.wait_for_selector(S.MODAL, state="visible")
@@ -55,7 +55,7 @@ def predict_transcription(page, cfg):
 
 def _tasks_menu(page, cfg, item):
     a = start(page, cfg, "/")
-    a.wait(1500)
+    a.wait(300)
     a.click(page.locator('button:has-text("Tasks")').first)
     a.click(page.get_by_text(item, exact=True))
     page.wait_for_load_state("networkidle")
@@ -72,7 +72,7 @@ def go_to_task_reports(page, cfg):
 
 # ---- single page, from the Images page card menu ----
 def _card_action(page, a, label, part_name="Page 3 -"):
-    a.wait(1200)
+    a.wait(300)
     card = page.locator(S.IMAGE_CARD).filter(has_text=part_name).first
     a.move_to(card)
     a.click(card.locator(S.CARD_MENU_BUTTON))

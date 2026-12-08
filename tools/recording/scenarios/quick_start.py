@@ -1,3 +1,5 @@
+import time
+
 from .. import selectors as S
 from ..human import Actor
 
@@ -8,6 +10,8 @@ def login(page, cfg):
     page.evaluate("""() => localStorage.setItem('escriptorium.userProfile',
         JSON.stringify({settings: {'cookie-consent': true}}))""")
     page.reload()
+    page.wait_for_load_state("networkidle")
+    cfg["_ready"] = time.monotonic()
     a.wait(1500)
     a.click("a[href='/login/']")
     a.type(S.LOGIN_USER, cfg["username"])

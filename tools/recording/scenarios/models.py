@@ -1,12 +1,13 @@
 import os
 from pathlib import Path
 
-from ..session import start
+from ..session import delete_models, start
 
 
 def _upload(page, cfg, filename, name):
+    delete_models(page, cfg, {name})
     a = start(page, cfg, "/models/")
-    a.wait(1000)
+    a.wait(300)
     a.click(page.get_by_text("Upload a model"))
     page.wait_for_selector("input[type=file]")
     a.wait(600)
@@ -20,7 +21,7 @@ def _upload(page, cfg, filename, name):
     a.wait(500)
     a.click(page.get_by_role("button", name="Upload"))
     page.wait_for_load_state("networkidle")
-    a.wait(2500)
+    a.wait(1500)
 
 
 def import_recognition(page, cfg):

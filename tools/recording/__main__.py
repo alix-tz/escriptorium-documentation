@@ -9,6 +9,7 @@ Usage (from the repo root):
 """
 import argparse
 import os
+import time
 import importlib
 import shutil
 import subprocess
@@ -46,12 +47,12 @@ CURSOR_JS = """
 """
 
 
-def to_gif(video, out, fps, width):
+def to_gif(video, out, fps, width, trim=0.0):
     palette = Path(video).with_suffix(".png")
     flt = f"fps={fps},scale={width}:-1:flags=lanczos"
     run = lambda *a: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
-    run("-i", str(video), "-vf", f"{flt},palettegen=stats_mode=diff:max_colors=96", str(palette))
-    run("-i", str(video), "-i", str(palette), "-lavfi", f"{flt}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", str(out))
+    run("-ss", f"{trim:.2f}", "-i", str(video), "-vf", f"{flt},palettegen=stats_mode=diff:max_colors=96", str(palette))
+    run("-ss", f"{trim:.2f}", "-i", str(video), "-i", str(palette), "-lavfi", f"{flt}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", str(out))
 
 
 def logged_in_state(browser, cfg):
@@ -127,6 +128,7 @@ def main():
             )
             ctx.add_init_script(CURSOR_JS)
             page = ctx.new_page()
+            cfg["_t0"], cfg["_ready"] = time.monotonic(), None
             try:
                 scenario(page, cfg)
                 if not is_gif and not args.check:
@@ -141,7 +143,10 @@ def main():
             if is_gif and rel not in failures and not args.check:
                 dest = out_root / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                to_gif(video, dest, cfg["gif"]["fps"], cfg["gif"]["width"])
+                # cut the page-load lead-in: keep only a short lead before the first ready page
+                lead = cfg.get("lead_in", 0.4)
+                trim = max(0.0, cfg["_ready"] - cfg["_t0"] - lead) if cfg.get("_ready") else 0.0
+                to_gif(video, dest, cfg["gif"]["fps"], cfg["gif"]["width"], trim)
                 if dest.stat().st_size > cfg["gif"]["max_bytes"]:
                     print(f"warn  {rel} is {dest.stat().st_size // 1024} kB")
         browser.close()
