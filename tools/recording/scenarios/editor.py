@@ -170,8 +170,7 @@ def adding_point_baseline(page, cfg):
     _zoom(page, a)
     _tap(page, a, 330, 573)                    # make the line active
     a.wait(1000)
-    a.move_to_xy(350, 610)
-    page.mouse.dblclick(350, 610)              # double-click on the line adds a point
+    a.dblclick_xy(350, 610)                    # double-click on the line adds a point
     a.wait(1200)
     _draw(page, a, [(350, 610), (350, 602)])   # and the new point can be moved
     a.wait(1800)
@@ -191,7 +190,7 @@ def delete_point_baseline(page, cfg):
     _zoom(page, a)
     _tap(page, a, 330, 573)
     a.wait(800)
-    page.mouse.dblclick(350, 610)              # add a point first
+    a.dblclick_xy(350, 610)                    # add a point first
     a.wait(1200)
     _tap(page, a, 350, 610)                    # click it to activate it
     a.wait(1000)
@@ -589,9 +588,7 @@ def correct_text_panel(page, cfg):
     a = _fixture(page, cfg)
     a.wait(600)
     _text_panel(page, a)
-    a.move_to_xy(975, 311)                                 # the word with the recognition mistake ("gokd")
-    a.wait(500)
-    page.mouse.dblclick(975, 311)
+    a.dblclick_xy(975, 311)                                # the word with the recognition mistake ("gokd")
     a.wait(600)
     page.keyboard.type("gold", delay=90 * cfg.get("pace", 1.0))
     a.wait(800)
@@ -617,3 +614,40 @@ def copy_layer(page, cfg):
     code = ("from core.models import Transcription\n"
             "Transcription.objects.filter(name='pp-ocr medium (corrected)').delete()\n")
     subprocess.run(shlex.split(cfg["shell_cmd"]) + [code], check=True, capture_output=True)
+
+
+# ---------------- custom fonts (transcribe.md) ----------------
+def _reset_doc_font(cfg):
+    import shlex
+    import subprocess
+    code = ("from core.models import Document\n"
+            "Document.objects.filter(name='Editor demo').update(transcription_font=None)\n")
+    subprocess.run(shlex.split(cfg["shell_cmd"]) + [code], check=True, capture_output=True)
+
+
+def choose_document_font(page, cfg):
+    """A user picks the font Junicode (uploaded by an administrator) for a document, then sees it in the editor."""
+    from ..fixtures import reset_editor_doc
+    from ..widgets import choose
+    d, p = reset_editor_doc(cfg)
+    a = start(page, cfg, f"/document/{d}/")
+    a.wait(1200)
+    a.click_xy(690, 84)                                   # the "⋮" menu of the document card
+    a.click_xy(590, 140)                                  # Edit
+    page.wait_for_selector("text=Transcription Font")
+    a.wait(800)
+    sel = page.locator("select").filter(has=page.locator("option", has_text="Junicode")).first
+    sel.scroll_into_view_if_needed()
+    a.wait(500)
+    choose(page, a, sel, "Junicode")
+    a.wait(800)
+    a.click(page.get_by_role("button", name="Save"))
+    a.wait(1500)
+    page.goto(f"{cfg['base_url']}/document/{d}/part/{p}/edit/")
+    page.wait_for_timeout(2500)
+    _text_panel(page, a)
+    a.wait(2500)
+    _reset_doc_font(cfg)
+
+
+choose_document_font.prepare = _reset_doc_font

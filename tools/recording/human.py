@@ -53,6 +53,24 @@ class Actor:
         self.wait(900)
         self.page.evaluate("() => { const b = document.getElementById('__keys'); if (b) b.remove(); }")
 
+    def dblclick_xy(self, x, y):
+        """Double click, announced on screen like a shortcut (a "Double click" cap and a ripple at the pointer)."""
+        self.move_to_xy(x, y)
+        self.page.evaluate(self._KEYS_JS, ["🖱 Double click"])
+        self.page.evaluate("""([x, y]) => {
+          const r = document.createElement('div'); r.id = '__ripple';
+          r.style.cssText = `position:fixed;z-index:2147483646;left:${x - 22}px;top:${y - 22}px;width:44px;height:44px;border-radius:50%;
+            border:3px solid #e8590c;pointer-events:none;animation:__rp .6s ease-out 2`;
+          const st = document.createElement('style'); st.id = '__ripple_css';
+          st.textContent = '@keyframes __rp{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}';
+          document.head.appendChild(st); document.body.appendChild(r);
+        }""", [x, y])
+        self.wait(600)
+        self.page.mouse.dblclick(x, y)
+        self.wait(900)
+        self.page.evaluate("""() => { for (const id of ['__keys', '__ripple', '__ripple_css']) { const e = document.getElementById(id); if (e) e.remove(); } }""")
+        self.wait(300)
+
     def move_to(self, target, steps=35):
         box = target.bounding_box() if hasattr(target, "bounding_box") else None
         if box is None:

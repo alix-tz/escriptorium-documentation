@@ -74,6 +74,10 @@ The font used to display the transcription in the editor can be customized, whic
 
 Leave the field on "Default" to inherit the font from the next level (project, user or the built-in font).
 
+Fonts are uploaded by the administrator of the instance in the back-end (under "Fonts" in the Django admin: give the font a name, upload a `ttf`, `otf`, `woff` or `woff2` file and, if needed, adjust its size and line metrics). In the example below, the font Junicode, designed for medieval texts, was added by an administrator and a user selects it for their document: the transcription is then displayed with it in the editor.
+
+![image: Choosing a custom font for a document](img/transcribe/choose_font.gif "Selecting the font Junicode in the 'Edit Document' dialog changes the font of the transcription in the editor")
+
 ## Sorting lines
 
 Line ordering is automatically calculated during [segmentation](segment.md).  
