@@ -181,8 +181,14 @@ def move_point_baseline(page, cfg):
     _zoom(page, a)
     _tap(page, a, 330, 573)
     a.wait(1000)
-    _draw(page, a, [(125, 610), (125, 601)])   # drags the closest point (the left end)
-    a.wait(2000)
+    a.move_to_xy(116, 612)                     # on the left end of the baseline (the closest point)
+    a.wait(900)
+    page.mouse.down()
+    a.wait(500)
+    page.mouse.move(100, 590, steps=int(45 * a.pace))   # a slow, visible drag
+    a.wait(700)
+    page.mouse.up()
+    a.wait(2200)
 
 
 def delete_point_baseline(page, cfg):
