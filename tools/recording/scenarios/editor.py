@@ -25,9 +25,9 @@ def view_segmentation_results(page, cfg):
 
 
 # ---------- editing on the "Editor demo" fixture (restored off-camera before each run) ----------
-def _fixture(page, cfg, drop_regions=None, skew_line=None, drop_lines=()):
+def _fixture(page, cfg, drop_regions=None, skew_line=None, drop_lines=(), manual_text=False):
     from ..fixtures import reset_editor_doc
-    d, p = reset_editor_doc(cfg, drop_regions, skew_line, drop_lines)
+    d, p = reset_editor_doc(cfg, drop_regions, skew_line, drop_lines, manual_text)
     a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
     page.wait_for_timeout(2000)
     return a
@@ -227,3 +227,79 @@ def resizing_text_region(page, cfg):
     # (the selection toolbar row shifts the page by 37 px; the bottom-right corner is then at (523, 669))
     _draw(page, a, [(500, 650), (535, 690)])
     a.wait(2000)
+
+
+# ---------------- transcribe.md ----------------
+LAYER_SELECT = "select:has(option:text-is('manual'))"
+
+
+def transcription_version(page, cfg):
+    from ..widgets import choose
+    a = _fixture(page, cfg)
+    a.wait(800)
+    sel = page.locator(LAYER_SELECT).first
+    choose(page, a, sel, "manual")             # an empty layer
+    a.wait(1200)
+    choose(page, a, sel, "pp-ocr medium")
+    a.wait(1200)
+
+
+def delete_version(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    a.click(page.get_by_role("button", name="Manage Transcriptions"))
+    a.wait(1000)
+    row = page.get_by_text("manual", exact=True).locator("visible=true").last
+    a.move_to(row)                             # hovering a row shows its edit / delete icons
+    a.wait(800)
+    a.click(page.get_by_role("button", name="Delete transcription").last)
+    a.wait(1500)
+    confirm = page.get_by_role("button", name="Delete", exact=True)
+    if confirm.count():
+        a.click(confirm.last)
+    a.wait(2000)
+
+
+def by_hand(page, cfg):
+    from ..widgets import choose
+    a = _fixture(page, cfg)
+    a.wait(600)
+    choose(page, a, page.locator(LAYER_SELECT).first, "manual")   # work in an empty layer
+    a.wait(1000)
+    a.click_xy(900, 521)                        # first empty line
+    page.wait_for_selector("input.display-virtual-keyboard", state="visible")
+    a.wait(1000)
+    page.keyboard.type("The front and side hair cropped, and combed into small curls; the hind",
+                       delay=30 * cfg.get("pace", 1.0))
+    a.wait(800)
+    a.press("Enter")                            # next line
+    a.wait(600)
+    page.keyboard.type("hair turned up plain. Bonnet of purple striped velvet;",
+                       delay=30 * cfg.get("pace", 1.0))
+    a.wait(1000)
+    a.press("Enter")
+    a.wait(1000)
+
+
+def toggle_history(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    a.click_xy(900, 553)
+    page.wait_for_selector("input.display-virtual-keyboard", state="visible")
+    a.wait(1000)
+    a.click(page.get_by_text("Transcription history"))
+    a.wait(2500)
+
+
+def transcription_comparison(page, cfg):
+    a = _fixture(page, cfg, manual_text=True)
+    a.wait(600)
+    a.click_xy(900, 553)
+    page.wait_for_selector("input.display-virtual-keyboard", state="visible")
+    a.wait(1000)
+    a.click(page.get_by_text("Transcription comparison"))
+    a.wait(1000)
+    a.click(".escr-compare-dropdown")           # a custom dropdown (its menu is recorded as is)
+    a.wait(800)
+    a.click(page.locator(".v-popper__popper").get_by_text("manual", exact=True).locator("visible=true").first)
+    a.wait(3000)

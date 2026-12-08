@@ -21,7 +21,7 @@ _POPUP_JS = """([el, labels]) => {
 def choose(page, a, select, label):
     """Native <select> popups are not captured by the screen recorder, so we draw an equivalent list of
     options under the field, move the pointer to the wanted one, then apply the value."""
-    labels = [t.strip() for t in select.locator("option").all_inner_texts()]
+    labels = select.evaluate("e => [...e.options].map(o => o.textContent.trim())")
     a.click(select)                                    # pointer on the field, as for a real click
     page.keyboard.press("Escape")                      # close the (invisible) native popup
     page.evaluate(_POPUP_JS, [select.element_handle(), labels])

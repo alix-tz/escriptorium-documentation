@@ -18,8 +18,9 @@ def _session(cfg):
                        os.environ.get("ESCRIPTORIUM_PASSWORD", cfg["password"]))
 
 
-def reset_editor_doc(cfg, drop_regions=None, skew_line=None, drop_lines=()):
+def reset_editor_doc(cfg, drop_regions=None, skew_line=None, drop_lines=(), manual_text=False):
     """Return (document pk, part pk) of a freshly restored editor fixture.
+    manual_text: also fill the "manual" layer with the correct text (for the comparison GIF).
     skew_line: order of a line whose baseline end point is moved down by 40 px (for the "fix baseline" GIF).
     drop_regions: None (keep all), "fig" (remove the figure caption region) or "all" (no regions, lines kept)."""
     base, s = _session(cfg)
@@ -74,6 +75,12 @@ def reset_editor_doc(cfg, drop_regions=None, skew_line=None, drop_lines=()):
             api(s, base, "post", f"documents/{d}/parts/{pp}/transcriptions/", json={
                 "line": lmap[t["line"]], "transcription": layers[src_layers[t["transcription"]]],
                 "content": _typo(t["content"]), "graphs": None if _typo(t["content"]) != t["content"] else t.get("graphs")})
+    if manual_text:
+        manual = layers["manual"]
+        for t in trs:
+            if t["line"] in lmap:
+                api(s, base, "post", f"documents/{d}/parts/{pp}/transcriptions/", json={
+                    "line": lmap[t["line"]], "transcription": manual, "content": t["content"]})
     return d, pp
 
 

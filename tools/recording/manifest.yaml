@@ -41,3 +41,9 @@ segment/delete_point_baseline.gif: editor:delete_point_baseline
 segment/scissors.gif: editor:scissors
 segment/segmentation_panel.gif: editor:segmentation_panel
 segment/resizing_text_region.gif: editor:resizing_text_region
+transcribe/transcription_version.gif: editor:transcription_version
+transcribe/delete_version.gif: editor:delete_version
+transcribe/by_hand.gif: editor:by_hand
+transcribe/toggle_history.gif: editor:toggle_history
+transcribe/transcription_comparison.gif: editor:transcription_comparison
+transcribe/correction.gif: editor:fix_transcription
