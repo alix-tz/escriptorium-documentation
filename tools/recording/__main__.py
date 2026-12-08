@@ -4,7 +4,8 @@ Usage (from the repo root):
     python -m tools.recording --list
     python -m tools.recording --page quick_start
     python -m tools.recording --gif quick_start/browsing_homepage_and_login.gif
-    python -m tools.recording --check          # run scenarios, write nothing
+    python -m tools.recording --check          # run scenarios, write no files (NOTE: actions still
+                                               # execute on the instance, e.g. start tasks)
 """
 import argparse
 import os
@@ -49,8 +50,8 @@ def to_gif(video, out, fps, width):
     palette = Path(video).with_suffix(".png")
     flt = f"fps={fps},scale={width}:-1:flags=lanczos"
     run = lambda *a: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
-    run("-i", str(video), "-vf", f"{flt},palettegen", str(palette))
-    run("-i", str(video), "-i", str(palette), "-lavfi", f"{flt}[x];[x][1:v]paletteuse", str(out))
+    run("-i", str(video), "-vf", f"{flt},palettegen=stats_mode=diff:max_colors=96", str(palette))
+    run("-i", str(video), "-i", str(palette), "-lavfi", f"{flt}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", str(out))
 
 
 def logged_in_state(browser, cfg):

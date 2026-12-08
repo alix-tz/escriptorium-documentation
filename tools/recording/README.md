@@ -1,0 +1,45 @@
+# Documentation GIF recorder
+
+Regenerates the GIFs/PNGs in `docs/img/` by driving a running eScriptorium instance with
+Playwright and converting the video with ffmpeg. Re-run it after each release.
+
+## 1. Start a throwaway demo instance (never your own data)
+
+From an eScriptorium checkout, using the **released image** (not the dev override, which
+bind-mounts source code):
+
+```sh
+docker pull registry.gitlab.com/scripta/escriptorium:v26.10        # the release to document
+docker tag  registry.gitlab.com/scripta/escriptorium:v26.10 registry.gitlab.com/scripta/escriptorium:latest
+docker compose -p escdocs -f docker-compose.yml up -d              # separate project = separate volumes
+docker compose -p escdocs exec -T web python manage.py shell < tools/recording/seed_user.py
+```
+
+Then seed data and models:
+
+```sh
+python -m tools.recording.seed                 # project + document with the demo images
+# models: htrmopo get <doi> inside the web container, copy the .safetensors to ~/escriptorium-demo-models/
+#   ppocrv6_medium.safetensors, dfine_ladas_medium.safetensors   (see scenarios/models.py)
+```
+
+## 2. Record
+
+```sh
+pip install -r tools/recording/requirements.txt && playwright install chromium   # ffmpeg is also required
+python -m tools.recording --list
+python -m tools.recording --gif predict/predict_segmentation.gif
+python -m tools.recording --page predict
+python -m tools.recording --check              # find scenarios broken by UI changes
+```
+
+`--check` writes no files but **actions still run** (they start real tasks). Scenarios that depend on
+each other run in manifest order (segment -> regions -> transcribe).
+
+## Extending
+
+- Add the output path and `module:function` to `manifest.yaml`.
+- Write the scenario in `scenarios/<module>.py`; use `session.start()` and the `Actor` helpers in
+  `human.py` (`click`, `type`, `drag`, `move_to`, `wait`) so recordings are paced and show the cursor.
+- Put selectors in `selectors.py`. Pace/size/fps are in `config.yaml`.
+- Recordings start already logged in with cookie consent accepted; set `fn.anonymous = True` to opt out.

@@ -3,3 +3,8 @@
 quick_start/browsing_homepage_and_login.gif: quick_start:login
 import/import_models.gif: models:import_recognition
 quick_start/import_model.gif: models:import_segmentation
+predict/predict_segmentation.gif: predict:predict_segmentation
+predict/predict_transcription.gif: predict:predict_transcription
+predict/predict_regions_dfine.gif: predict:predict_regions
+predict/go_to_task_monitoring.gif: predict:go_to_task_monitoring
+predict/go_to_task_reports.gif: predict:go_to_task_reports
