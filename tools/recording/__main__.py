@@ -83,7 +83,21 @@ CURSOR_JS = """
     ring.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale(1.3)',opacity:0}],
       {duration:450});
   }, true);
-  addEventListener('mouseup', () => { down = false; }, true);
+  // A "Hold click" cap (same look as the keycaps) while the button stays down: shown for drags, not for quick clicks.
+  let holdTimer = null;
+  const hideHold = () => { clearTimeout(holdTimer); const h = document.getElementById('__hold'); if (h) h.remove(); };
+  addEventListener('mousedown', () => {
+    hideHold();
+    holdTimer = setTimeout(() => {
+      if (!down || document.getElementById('__keys')) return;
+      const h = document.createElement('div'); h.id = '__hold';
+      h.style.cssText = 'position:fixed;z-index:2147483647;left:50%;bottom:90px;transform:translateX(-50%);pointer-events:none';
+      const k = document.createElement('kbd'); k.textContent = '🖱 Hold click';
+      k.style.cssText = 'padding:10px 16px;border-radius:8px;background:linear-gradient(#fafafa,#d8d8d8);border:1px solid #888;border-bottom-width:4px;box-shadow:0 4px 12px rgba(0,0,0,.45);font:600 20px/1 system-ui,sans-serif;color:#222';
+      h.appendChild(k); document.documentElement.append(h);
+    }, 220);
+  }, true);
+  addEventListener('mouseup', () => { down = false; hideHold(); }, true);
   const loop = () => { if (d.isConnected) show(cursorAt()); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 })();
