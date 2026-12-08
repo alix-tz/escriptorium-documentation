@@ -20,15 +20,17 @@ It:
    (`demo-stack.override.yml`);
 5. creates the demo accounts (`seed_user.py`), the Junicode font (`seed_font.py`, downloaded from GitHub) and the demo
    project/images (`seed.py`);
-6. reports missing model files (see below);
+6. downloads the two models (see below);
 7. rebuilds the search index and checks that the recorder loads.
 
 Variables: `ESCRIPTORIUM_DIR`, `ESCRIPTORIUM_TAG`, `COMPOSE_PROJECT`, `BASE_URL`, `ESCRIPTORIUM_MODELS_DIR`,
-`ESCRIPTORIUM_FONTS_DIR`, `JUNICODE_URL`.
+`ESCRIPTORIUM_FONTS_DIR`, `JUNICODE_URL`, `PPOCR_DOI`, `DFINE_DOI`.
 
-**Models are the one manual step.** The script cannot fetch them for you: download `ppocrv6_medium.safetensors` and
-`dfine_ladas_medium.safetensors` with `htrmopo get <doi>` inside the web container and copy them to
-`~/escriptorium-demo-models/`. Only the model, predict and train GIFs need them.
+Models are downloaded by the script with `htrmopo get` (inside the web container) and stored in
+`~/escriptorium-demo-models/`: PP-OCRv6 medium ([10.5281/zenodo.21788410](https://doi.org/10.5281/zenodo.21788410),
+saved as `ppocrv6_medium.safetensors`) and D-FINE LADaS medium
+([10.5281/zenodo.18715373](https://doi.org/10.5281/zenodo.18715373), saved as `dfine_ladas_medium.safetensors`).
+Override the DOIs with `PPOCR_DOI` / `DFINE_DOI`. Only the model, predict and train GIFs need them.
 
 Then record with the venv: `source tools/recording/.venv/bin/activate && python -m tools.recording --list`.
 The full run takes about 30 minutes. Stop the stack with
@@ -57,8 +59,9 @@ Then seed data and models:
 
 ```sh
 python -m tools.recording.seed                 # project + document with the demo images
-# models: htrmopo get <doi> inside the web container, copy the .safetensors to ~/escriptorium-demo-models/
-#   ppocrv6_medium.safetensors, dfine_ladas_medium.safetensors   (see scenarios/models.py)
+# models: `htrmopo get -o DIR 10.5281/zenodo.21788410` (PP-OCRv6 medium) and `... 10.5281/zenodo.18715373`
+#   (D-FINE LADaS medium) inside the web container; copy medium.safetensors -> ~/escriptorium-demo-models/ppocrv6_medium.safetensors
+#   and ladas_m.safetensors -> dfine_ladas_medium.safetensors   (see scenarios/models.py; setup.sh does it)
 ```
 
 Optional extras used by some scenarios:

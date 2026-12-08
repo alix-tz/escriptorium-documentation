@@ -6,7 +6,7 @@
 #
 # What it does: checks the tools, creates a Python venv (tools/recording/.venv) with Playwright + Chromium,
 # starts a throwaway eScriptorium stack (docker project "escdocs", http://localhost:8080) with Elasticsearch,
-# creates the demo accounts, seeds the demo project/images and the Junicode font, and checks for model files.
+# creates the demo accounts, seeds the demo project/images and the Junicode font, and downloads the two models.
 # It never touches other docker projects or your own eScriptorium data.
 set -euo pipefail
 
@@ -83,22 +83,19 @@ else
 fi
 (cd "$ROOT" && "$VENV/bin/python" -m tools.recording.seed --base-url "$BASE_URL")
 
-say "6/7 Models"
+say "6/7 Models (downloaded with htrmopo from Zenodo)"
 mkdir -p "$MODELS_DIR"
-missing=0
-for m in ppocrv6_medium.safetensors dfine_ladas_medium.safetensors; do
-  [ -f "$MODELS_DIR/$m" ] || { echo "MISSING $MODELS_DIR/$m"; missing=1; }
-done
-if [ "$missing" = 1 ]; then
-  cat <<EOM
-Download the models with htrmopo inside the web container, then copy them out, e.g.:
-  docker compose -p $PROJECT exec web pip install htrmopo
-  docker compose -p $PROJECT exec web htrmopo get <DOI of the model>
-  docker cp ${PROJECT}-web-1:<path to the .safetensors> $MODELS_DIR/
-Expected files: ppocrv6_medium.safetensors (PP-OCRv6 medium) and dfine_ladas_medium.safetensors (D-FINE LADaS medium).
-Only the model/predict/train GIFs need them.
-EOM
-fi
+# file name expected by the scenarios | DOI | file produced by `htrmopo get`
+fetch_model() {
+  local name="$1" doi="$2" src="$3"
+  [ -f "$MODELS_DIR/$name" ] && { echo "have $name"; return; }
+  echo "Fetching $name ($doi)"
+  dc exec -T web sh -c "rm -rf /tmp/htrmopo_dl && mkdir /tmp/htrmopo_dl && htrmopo get -o /tmp/htrmopo_dl $doi >/dev/null"
+  docker cp "${PROJECT}-web-1:/tmp/htrmopo_dl/$src" "$MODELS_DIR/$name"
+  dc exec -T web rm -rf /tmp/htrmopo_dl
+}
+fetch_model ppocrv6_medium.safetensors   "${PPOCR_DOI:-10.5281/zenodo.21788410}" medium.safetensors      # PP-OCRv6 medium (recognition)
+fetch_model dfine_ladas_medium.safetensors "${DFINE_DOI:-10.5281/zenodo.18715373}" ladas_m.safetensors   # D-FINE LADaS medium (regions)
 
 say "7/7 Search index and sanity check"
 dc exec -T web python manage.py index --drop >/dev/null 2>&1 || echo "(search index not built yet; the search scenarios rebuild it themselves)"
