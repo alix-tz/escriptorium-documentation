@@ -64,6 +64,16 @@ You can also modify an existing transcription. The technique is the same as for 
 
 ![image: Correction of the transcription in the Text panel.](img/transcribe/correction_2.gif "Correction of the transcription in the Text panel")
 
+## Fonts for the transcription
+
+The font used to display the transcription in the editor can be customized, which is useful for scripts or characters that the default font does not render well. A font can be chosen at three levels, from the most specific to the most general:
+
+- for a document, in the "Transcription Font" field of the "Edit Document" dialog (document dashboard, "⋮" menu, then "Edit");
+- for a project, in the project's edit form;
+- for yourself, in the font field of your [profile settings](users.md#review-and-edit-your-profile).
+
+Leave the field on "Default" to inherit the font from the next level (project, user or the built-in font).
+
 ## Sorting lines
 
 Line ordering is automatically calculated during [segmentation](segment.md).  
