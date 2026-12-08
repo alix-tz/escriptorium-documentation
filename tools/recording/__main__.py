@@ -28,23 +28,64 @@ ROOT = HERE.parent.parent
 # Injected so clicks and the pointer are visible in recordings.
 CURSOR_JS = """
 (() => {
+  // A drawn pointer that follows the mouse and takes the shape the page asks for (CSS `cursor`): arrow, hand,
+  // text bar, grab/grabbing, move, crosshair, resize... so recordings show the cursor a user would really see.
+  const S = (inner) => '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">' + inner + '</svg>';
+  const W = (d, extra='') => '<path d="' + d + '" stroke="#fff" stroke-width="4.2" ' + extra + '/><path d="' + d + '" stroke="#111" stroke-width="1.8" ' + extra + '/>';
+  const arrow = '<path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/>';
+  const hand = '<path d="M9 11V5a1.5 1.5 0 013 0v5m0 0V4a1.5 1.5 0 013 0v6m0 0V5.5a1.5 1.5 0 013 0V15c0 4-2 6-6 6-3 0-4.5-1-6-3.5L4 13c-.6-1 .6-2 1.6-1.4L9 14" fill="#fff" stroke="#111" stroke-width="1.5"/>';
+  const grab = '<path d="M6 12V9a1.4 1.4 0 012.8 0v-1.5a1.4 1.4 0 012.8 0V7a1.4 1.4 0 012.8 0v1a1.4 1.4 0 012.8 0v6c0 4-2 6-6 6-3 0-4.2-1.2-5.600-3.200L3.500 13c-.5-1 .6-1.800 1.600-1.200z" fill="#fff" stroke="#111" stroke-width="1.5"/>';
+  const grabbing = '<path d="M6 13v-2a1.4 1.4 0 012.8 0 1.4 1.4 0 012.8 0 1.4 1.4 0 012.8 0 1.4 1.4 0 012.8 0v4c0 3.500-2 5.500-6 5.500-3 0-4.200-1-5.600-3L3.500 14c-.5-1 .6-1.800 1.600-1.200z" fill="#fff" stroke="#111" stroke-width="1.5"/>';
+  const text = W('M9 4h6M9 20h6M12 4v16');
+  const cross = W('M12 3v18M3 12h18');
+  const move = W('M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3');
+  const rs = (rot) => '<g transform="rotate(' + rot + ' 12 12)">' + W('M4 12h16M4 12l3-3M4 12l3 3M20 12l-3-3M20 12l-3 3') + '</g>';
+  const no = W('M5.500 5.500l13 13M12 3a9 9 0 100 18 9 9 0 000-18z');
+  const ICONS = { default: [arrow, -3, -4], pointer: [hand, -9, -3], text: [text, -16, -16], crosshair: [cross, -16, -16],
+    grab: [grab, -16, -16], grabbing: [grabbing, -16, -16], move: [move, -16, -16], 'not-allowed': [no, -16, -16],
+    ew: [rs(0), -16, -16], ns: [rs(90), -16, -16], nesw: [rs(-45), -16, -16], nwse: [rs(45), -16, -16] };
+  const alias = { auto: 'default', 'e-resize': 'ew', 'w-resize': 'ew', 'ew-resize': 'ew', 'col-resize': 'ew',
+    'n-resize': 'ns', 's-resize': 'ns', 'ns-resize': 'ns', 'row-resize': 'ns', 'ne-resize': 'nesw', 'sw-resize': 'nesw',
+    'nesw-resize': 'nesw', 'nw-resize': 'nwse', 'se-resize': 'nwse', 'nwse-resize': 'nwse', 'all-scroll': 'move',
+    'vertical-text': 'text', cell: 'crosshair', copy: 'pointer', alias: 'pointer', 'zoom-in': 'crosshair', 'zoom-out': 'crosshair',
+    'context-menu': 'default', help: 'default', wait: 'default', progress: 'default', 'no-drop': 'not-allowed' };
+
   const d = document.createElement('div');
-  d.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-  d.style.cssText = 'position:fixed;left:640px;top:360px;z-index:2147483647;pointer-events:none;margin:-3px 0 0 -4px;'
-    + 'filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))';
+  d.style.cssText = 'position:fixed;left:640px;top:360px;z-index:2147483647;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))';
   const ring = document.createElement('div');
   ring.style.cssText = 'position:fixed;z-index:2147483646;width:34px;height:34px;border-radius:50%;pointer-events:none;'
     + 'border:3px solid rgba(255,60,60,.9);transform:translate(-50%,-50%) scale(0);opacity:0;left:640px;top:360px';
-  const add = () => { document.documentElement.append(ring, d); };
+  let x = 640, y = 360, shape = '', down = false;
+  const show = (name) => {
+    if (name === shape) return;
+    shape = name;
+    const [svg, mx, my] = ICONS[name];
+    d.innerHTML = S(svg); d.style.margin = my + 'px 0 0 ' + mx + 'px';
+  };
+  const cursorAt = () => {
+    const el = document.elementFromPoint(x, y);
+    if (!el) return 'default';
+    let c = getComputedStyle(el).cursor;
+    if (c === 'auto') {
+      const editable = el.closest && el.closest('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,[contenteditable=""],[contenteditable=true]');
+      c = editable ? 'text' : 'default';
+    }
+    c = alias[c] || c;
+    if (down && (c === 'grab')) c = 'grabbing';
+    return ICONS[c] ? c : 'default';
+  };
+  const add = () => { document.documentElement.append(ring, d); show('default'); };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
-  addEventListener('mousemove', e => {
-    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
-    ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
-  }, true);
+  const place = () => { d.style.left = x + 'px'; d.style.top = y + 'px'; ring.style.left = x + 'px'; ring.style.top = y + 'px'; };
+  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; place(); }, true);
   addEventListener('mousedown', () => {
+    down = true;
     ring.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale(1.3)',opacity:0}],
       {duration:450});
   }, true);
+  addEventListener('mouseup', () => { down = false; }, true);
+  const loop = () => { if (d.isConnected) show(cursorAt()); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
 })();
 """
 
