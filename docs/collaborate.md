@@ -45,7 +45,7 @@ You can share projects and documents with others users of the same eScriptorium 
 
 ### Share a project
 
-You can share a project you own by clicking on the "Share this project" button, located in the project dashboard at `{base_url}/project/{project_slug}/documents/`. **Only the owner of a project can share it.** It will then open a pop-up box where you have two elements:
+You can share a project you own by clicking on the "Share" button (the arrow icon next to "Create new Document"), located in the project dashboard at `{base_url}/project/{project_slug}/documents/`. **Only the owner of a project can share it.** It will then open a pop-up box where you have two elements:
 
 1. A "Username" field in which you can enter a username existing on your eScriptorium instance. Suggestions are displayed while you type.
 2. A succession of tick boxes associated to the usernames of the members of your teams. **Tick the box of each user you want to share the project with.**
