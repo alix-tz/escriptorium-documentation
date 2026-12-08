@@ -14,25 +14,24 @@ By default, search is deactivated on eScriptorium. This is because the feature r
 
 If you run eScriptorium on your own machine and want to activate the search feature, you can take a look at the corresponding [developer documentation](https://gitlab.com/scripta/escriptorium/-/wikis/Environment-variables#search-with-elasticsearch-).
 
-When search is activated, it appears as a search bar in the middle of the navigation bar, at the top of the page. The search bar includes different options depending on the page.  
+When search is activated, a "Search" entry appears in the sidebar. Clicking on it opens a small menu with two entries:
+
+- "Search": to look for text in your transcriptions (described below);
+- "Find and Replace": to look for a word or an expression and replace it (see [Find and replace](#find-and-replace)).
+
+Inside a document, the "Search Document" button of the right-hand sidebar opens a search form restricted to that document.
+
+![image: The Search entry of the sidebar and its menu](img/search/search_homepage.png "The Search entry of the sidebar gives access to the search page and to Find and Replace.")
 
 ## Search scope
 
-A search query can be performed in all the projects at once, or inside only one project, or, within a document, on a specific [transcription version](transcribe.md#transcription-versions).
+A search query can be performed in all the projects at once, in only one project, or, from a document's dashboard, in that document only. On the search page, the drop-down menu on the left of the query field lets you choose the project.
 
-On the home page and on the "My Project", the scope of the search will be, by default, set to "all projects", as mentioned in the search hint.
+![image: Choosing the scope of a search](img/search/search_document_tlevels.gif "On the search page, you can select the project in which the query will be performed.")
 
-![image: Screenshot of the search bar on the homepage](img/search/search_homepage.png "When you are on the homepage, the scope of the search is all the projects.")
+Inside a document, "Search Document" narrows the query down to the current document. You can surround one or more terms with quotation marks to deactivate fuzziness.
 
-![image: Screenshot of the search bar on the projects page](img/search/search_myprojects.png "When you are on the projects page, the scope of the search is all the projects.")
-
-On a project's dashboard, the scope of the search will be, by default, set to the current project, as mentioned in the search hint.
-
-![image: Screenshot of the search bar on the projects page](img/search/search_project2.png "When you are on a project dashboard, the scope of the search is the current project.")
-
-On a document's dashboard, a selection menu allows you to narrow the search down to a specific [transcription version](transcribe.md#transcription-versions), or, as set by default, to apply it to all the transcription versions available for the current document.
-
-![image: Screenshot of the search bar on the projects page](img/search/search_document_tlevels.gif "When you are on a project dashboard, you can select the scope of the query as far as the transcription level is concerned.")
+![image: The Search Document panel of a document](img/search/search_document.png "The search panel of a document.")
 
 The results of the query will be displayed as a list of text extracts along with the corresponding line of text.  
 
@@ -40,28 +39,33 @@ The results of the query will be displayed as a list of text extracts along with
 
 ## Using search
 
-To use the search feature, type your query in the search bar and click on the magnifying glass. You will be taken to a new page displaying the results as a table:
+To use the search feature, type your query in the query field of the search page and click on "Search". The page displays the results as a table:
 
 - the first column shows the text contained in the matched line (the exact match is highlighted), as well as some context: the document, the transcription version, the document part and the line number. In some case, this column also shows the content of the previous line;
 - the image corresponding to the line that matched the query;
 - a button to go to the document part that contained the line matching the query.
 
-![image: Starting a query from eScriptorium homepage, using the search bar](img/search/query_from_search_bar.gif "Search can be started from anywhere on the application. The results show the text of the line, the image of the line, the section of the text that matched the query and the corresponding document and transcription version. You can go to the corresponding document from the result page.")
+![image: Starting a query from eScriptorium homepage, using the search bar](img/search/query_from_search_bar.gif "The results show the text of the line, the image of the line, the section of the text that matched the query and the corresponding document and transcription version. You can go to the corresponding document from the result page.")
 
-It is possible to filter the results by projects using the drop down menu at the top of the page. You can also modify the query by changing the text in the search bar. To apply the filter or update the query string, simply click on the "search" button.
+It is possible to filter the results by projects using the drop down menu at the top of the page. You can also modify the query by changing the text in the query field. To apply the filter or update the query string, simply click on the "search" button.
 
 ## Fuzzy matches
 
-Results will contain exact matches (1), fuzzy matches (2) or contextual matches (3).  
+Results will contain exact matches, fuzzy matches or contextual matches.  
 
 Fuzzy matches include different cases, but also textual variations ("testaments" is a match to the "testament" query). Currently, it is not possible to tune how strict the fuzzy matching should be.  
 
 Contextual matches are lines whose context (previous or next line) contain the query.  
 
-![image: Illustration of the different types of results](img/search/search_results_anot.png "The query return exact matches (1), fuzzy matches (2) and contextual matches (3).")
-
 !!! Tips
     Using `"` allows you to search for an exact expression. `Royal canin` will return all the lines matching "royal" or "canin", whereas `"Royal canin"` will return the lines matching the expression.
+
+## Find and replace
+
+The "Find and Replace" page (`{base_url}/find-replace/`) lets you look for a word or an expression in your transcriptions and replace it with another text. Choose the project, the matching mode ("Word by word" or other modes), fill the "Text to find" and "Text to replace" fields and click on "Find".
+
+!!! Warning
+    Replacing text modifies your transcriptions. Check the list of matches before applying a replacement, and keep in mind that modifications are saved in the [history](transcribe.md#transcription-history) of the transcription.
 
 ## Indexation delays
 

@@ -69,7 +69,6 @@ search/query_from_search_bar.gif: search:query_from_search_bar
 search/search_document_tlevels.gif: search:search_scope
 train/train_recognizer.gif: train:train_recognizer
 train/train_segmenter.gif: train:train_segmenter
-train/monitor_models_list.gif: train:monitor_models_list
 collaborate/escriptorium_collaborate_share_project.gif: collaborate:share_project
 collaborate/escriptorium_collaborate_share_model.gif: collaborate:share_model
 collaborate/escriptorium_collaborate_share_document.gif: collaborate:share_document
@@ -100,3 +99,4 @@ train/train_rights_yes.png: shots:train_button
 quick_start/document_description.png: shots:document_description
 search/search_homepage.png: shots:search_homepage
 search/search_document.png: shots:search_document
+train/models_list.png: shots:models_list

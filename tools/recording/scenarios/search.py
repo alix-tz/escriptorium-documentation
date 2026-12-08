@@ -34,3 +34,4 @@ def search_scope(page, cfg):
     a.click(page.locator("input[type=submit], button[type=submit], form button").locator("visible=true").last)
     page.wait_for_selector("text=Results")
     a.wait(3000)
+

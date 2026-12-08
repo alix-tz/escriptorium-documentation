@@ -46,19 +46,3 @@ def train_segmenter(page, cfg):
     _stage(page, a)
     _train(page, a, cfg, "Fashion segmenter", segmentation=True)
 
-
-def monitor_models_list(page, cfg):
-    import subprocess
-    import sys
-    reset_training(cfg)
-    subprocess.run([sys.executable, "-m", "tools.recording.launch_training", "Fashion segmenter", "segmentation"],
-                   check=True, capture_output=True)
-    a = start(page, cfg, "/models/")
-    a.wait(2500)
-    label = page.get_by_text("Fashion segmenter").locator("visible=true").first
-    label.wait_for()
-    row = label.locator("xpath=ancestor::*[.//button][1]")
-    a.move_to(row)
-    a.wait(1500)
-    a.click(row.locator("button").first)                 # cancel the running training
-    a.wait(3000)

@@ -10,54 +10,57 @@ date: 2023-03-09
 
 ## Training rights
 
-Training models starts from the "Images" tab (also accessible at `base_url/document/{doc_id}/images`). By default, not every user have the right to train models.
+By default, not every user has the right to train models.
 
-- If you do, a "Train" button will be displayed on a document's dashboard.
+- If you do, a "Training" entry is available in the sidebar (also accessible at `{base_url}/training/`), and a "Train Model" button appears in the action bar of a document's "Images" page as soon as you select some images.
 
-![image: the train button is visible when the user has the right to train](img/train/train_rights_yes.png "The train button is visible when the user has the right to train models")
+![image: the Train Model button is visible when the user has the right to train](img/train/train_rights_yes.png "The Train Model button is visible in the action bar when the user has the right to train models")
 
-- If you don't, the button won't be visible and you will not be able to start a training task through the [API](api.md)
-
-![image: the train button is not visible when the user doesn't have the right to train](img/train/train_rights_no.png "The train button is not visible when the user doesn't have the right to train models")
+- If you don't, the button won't be visible and you will not be able to start a training task through the [API](api.md).
 
 If you are the administrator of your application you can activate this right in the [back-end](administrators.md#back-end). Otherwise, you should simply get in touch with the administrator of the server you are using.
 
+## The training page and collections
+
+Training is prepared from the "Training" page of the sidebar. Instead of being limited to the pages of one document, the page lets you gather the training data from several projects and documents into a **collection**:
+
+- Click on a project, then on a document of that project, and use "Select All" (or tick specific pages) to add its pages to the collection. You can repeat the operation with as many documents as you want.
+- For each document, choose the [transcription layer](transcribe.md#transcription-versions) that holds the ground truth and click on "Apply to selected".
+- Click on "Save Collection" to keep this selection: a saved collection can be reused later (for instance to retrain a model with more data) without selecting the pages again.
+
+Once the collection is ready, choose the type of model to train (a recognizer by default, or a segmenter), give a name to your new model in "Name your new model..." and click on "Start Training".
+
 ## Train a transcription model
 
-To train a transcription model in eScriptorium, you need to possess transcriptions ([ground truth](#ground-truth)). All the mobilized images/transcriptions must be in the same document.
+To train a transcription model in eScriptorium, you need to possess transcriptions ([ground truth](#ground-truth)).
 
-From the "Images" tab:
-
-- Select the document parts you want to use to train the model,
-- Click on "Train", then select "Recognizer",
-- In the form, select the [transcription version](transcribe.md#transcription-versions), give an explicit name to your new model and/or select an existing model to perform [fine tuning](#fine-tuning),
-- Once the form is filled, click on "Train".
+- Prepare a collection as explained above, selecting the transcription layer to learn from,
+- Give an explicit name to your new model and/or select an existing model to perform [fine tuning](#fine-tuning),
+- Click on "Start Training".
 
 The training task is now placed in a queue and will start soon. When training is finished, you will receive a notification.  
 
 !!! Warning
     We do not recommend checking the "Overwrite the existing model file" since it will erase the original model.
 
-![image: starting a training task for a text recognizer in eScriptorium](img/train/train_recognizer.gif "Train a text recognizer in eScriptorium before cancelling the task.")
+![image: starting a training task for a text recognizer in eScriptorium](img/train/train_recognizer.gif "Train a text recognizer in eScriptorium from a collection of pages.")
 
 ## Train a segmentation model
 
-To train a segmentation model in eScriptorium, the process is the same as previously described. You need [training data](segment.md) to train a segmentation model. All the mobilized images/segment annotations must be in the same document.  
+To train a segmentation model in eScriptorium, the process is the same as previously described. You need [training data](segment.md) (lines and regions) to train a segmentation model.
 
-From the "Images" tab:
-
-- Select the document parts you want to use to train the model,
-- Click on "Train", then select "Segmenter",
-- In the form, give an explicit name to your new model and/or select an existing model to perform [fine tuning](#fine-tuning),
-- Click on "Train"
+- Prepare a collection as explained above,
+- Select "Segmentation" as the type of model,
+- Give an explicit name to your new model and/or select an existing model to perform [fine tuning](#fine-tuning),
+- Click on "Start Training".
 
 !!! Tip
-    Fine tuning [blla.mlmodel](https://github.com/mittagessen/kraken/blob/master/kraken/blla.mlmodel), Kraken's default segmentation model, works better than training a segmentation model from scratch.  
+    Fine tuning the default segmentation model works better than training a segmentation model from scratch.  
 
 !!! Warning
     We do not recommend checking the "Overwrite the existing model file" since it will erase the original model.
 
-![image: starting a training task in eScriptorium to create a segmenter](img/train/train_segmenter.gif "Start training a segmenter in eScriptorium and cancel the task.")
+![image: starting a training task in eScriptorium to create a segmenter](img/train/train_segmenter.gif "Start training a segmenter in eScriptorium from a collection of pages.")
 
 ## Training parameters
 
@@ -78,11 +81,11 @@ There are two ways to access a list of models:
 
 In both of these display, you can see the "Training Status" of a model: either currently training or "done".  
 
-When a model is trained on eScriptorium, you can see the models resulting from each [epoch](#epoch) by clicking on the "Toggle Versions" button. It will display a list of all the epochs along with their [accuracy](#accuracy-and-errors) (and corresponding error count). It is then possible to download each model as an individual file.
+When a model is trained on eScriptorium, you can see the models resulting from each [epoch](#epoch) by clicking on the list icon at the beginning of the model's action buttons ("Toggle Versions"). It will display a list of all the epochs along with their [accuracy](#accuracy-and-errors) (and corresponding error count). It is then possible to download each model as an individual file.
 
 eScriptorium follows Kraken's behavior when selecting the best model. It is not always the model with the highest score since the selection is designed to minimize [overfitting](#overfitting).
 
-![image: monitor training tasks from the list of models](img/train/monitor_models_list.gif "You can use the 'Models' tab to cancel a training, or monitor its progression thanks to the 'toggle versions' feature")
+![image: the list of models](img/train/models_list.png "The 'Models' page lists your models, their training status and accuracy.")
 
 ### Using task reports
 
@@ -90,7 +93,7 @@ eScriptorium follows Kraken's behavior when selecting the best model. It is not 
 
 It displays information about the status of the task (queued, running, finished, crashed, canceled), its execution time and the resources used to complete it (CPU/GPU). You can click on "Details" to get more information on the task.  
 
-![image: Control training task from the task reports](img/train/task_reports.png "There are three training tasks displayed: one if finished, one was canceled and one is running.")
+![image: Control training task from the task reports](img/predict/task_reports.png "The task reports list the training tasks with their state, duration and resource usage.")
 
 ---
 
