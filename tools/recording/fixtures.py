@@ -18,8 +18,9 @@ def _session(cfg):
                        os.environ.get("ESCRIPTORIUM_PASSWORD", cfg["password"]))
 
 
-def reset_editor_doc(cfg, drop_regions=None, skew_line=None, drop_lines=(), manual_text=False):
+def reset_editor_doc(cfg, drop_regions=None, skew_line=None, drop_lines=(), manual_text=False, annotations=False):
     """Return (document pk, part pk) of a freshly restored editor fixture.
+    annotations: create the "Fingerprints" (image, rectangle) and "Names" (text, background colour) categories.
     manual_text: also fill the "manual" layer with the correct text (for the comparison GIF).
     skew_line: order of a line whose baseline end point is moved down by 40 px (for the "fix baseline" GIF).
     drop_regions: None (keep all), "fig" (remove the figure caption region) or "all" (no regions, lines kept)."""
@@ -83,6 +84,23 @@ def reset_editor_doc(cfg, drop_regions=None, skew_line=None, drop_lines=(), manu
             if t["line"] in lmap:
                 api(s, base, "post", f"documents/{d}/parts/{pp}/transcriptions/", json={
                     "line": lmap[t["line"]], "transcription": manual, "content": t["content"]})
+    if annotations:
+        cats = {}
+        for body in ({"name": "Fingerprints", "abbreviation": "Fgp", "marker_type": "Rectangle", "marker_detail": "#E63946",
+                      "has_comments": True, "typology": {"name": "Image"}},
+                     {"name": "Stamps", "abbreviation": "Stp", "marker_type": "Polygon", "marker_detail": "#2A9D8F",
+                      "has_comments": False, "typology": {"name": "Image"}},
+                     {"name": "Names", "abbreviation": "Nam", "marker_type": "Background Color", "marker_detail": "#FFD166",
+                      "has_comments": False, "typology": {"name": "Text"}}):
+            cats[body["name"]] = api(s, base, "post", f"documents/{d}/taxonomies/annotations/", json=body)["pk"]
+        if annotations == "annotated":
+            api(s, base, "post", f"documents/{d}/parts/{pp}/annotations/image/", json={
+                "part": pp, "taxonomy": cats["Fingerprints"], "components": [], "comments": [],
+                "coordinates": [[700, 905], [1000, 905], [1000, 1000], [700, 1000]]})
+            first = sorted((l for l in lines if l["order"] not in drop_lines), key=lambda x: x["order"])[2]
+            api(s, base, "post", f"documents/{d}/parts/{pp}/annotations/text/", json={
+                "part": pp, "taxonomy": cats["Names"], "components": [], "comments": [], "transcription": layers[LAYER],
+                "start_line": lmap[first["pk"]], "start_offset": 4, "end_line": lmap[first["pk"]], "end_offset": 9})
     return d, pp
 
 

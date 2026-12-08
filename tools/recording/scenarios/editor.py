@@ -25,9 +25,9 @@ def view_segmentation_results(page, cfg):
 
 
 # ---------- editing on the "Editor demo" fixture (restored off-camera before each run) ----------
-def _fixture(page, cfg, drop_regions=None, skew_line=None, drop_lines=(), manual_text=False):
+def _fixture(page, cfg, drop_regions=None, skew_line=None, drop_lines=(), manual_text=False, annotations=False):
     from ..fixtures import reset_editor_doc
-    d, p = reset_editor_doc(cfg, drop_regions, skew_line, drop_lines, manual_text)
+    d, p = reset_editor_doc(cfg, drop_regions, skew_line, drop_lines, manual_text, annotations)
     a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
     page.wait_for_timeout(2000)
     return a
@@ -384,3 +384,118 @@ def line_order(page, cfg):
 
 def bounding_boxes_drawing(page, cfg):
     draw_all_regions(page, cfg)
+
+
+# ---------------- annotate.md ----------------
+def _annotation_panel(page, a):
+    a.click(page.get_by_role("button", name="Change Panel").last)
+    a.click(page.get_by_text("Image Annotation", exact=True))
+    a.wait(1500)
+
+
+def create_image_annotation(page, cfg):
+    from ..widgets import choose
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _open_ontology(page, a)
+    a.click(page.locator(".escr-edit-ontology").get_by_text("Image Annotations", exact=True))
+    a.wait(1000)
+    a.click(page.get_by_role("button", name="Add New"))
+    a.wait(1000)
+    modal = page.locator(".escr-edit-ontology")
+    texts = modal.locator("input[type=text]")
+    n = texts.count()
+    for field, value in ((texts.nth(n - 3), "Fingerprints"), (texts.nth(n - 2), "Fgp"), (texts.nth(n - 1), "Image")):
+        a.click(field)
+        page.keyboard.type(value, delay=60 * cfg.get("pace", 1.0))
+        a.wait(400)
+    choose(page, a, modal.locator("select").last, "Rectangle")
+    a.wait(600)
+    a.click(modal.get_by_role("button", name="Save"))
+    a.wait(2500)
+
+
+def delete_image_annotation(page, cfg):
+    a = _fixture(page, cfg, annotations="cats")
+    a.wait(600)
+    _open_ontology(page, a)
+    a.click(page.locator(".escr-edit-ontology").get_by_text("Image Annotations", exact=True))
+    a.wait(1200)
+    a.click_xy(1148, 277)                       # the x at the end of the "Fingerprints" row
+    a.wait(1200)
+    a.click(page.locator(".escr-edit-ontology").get_by_role("button", name="Save"))
+    a.wait(2500)
+
+
+def use_image_annotation(page, cfg):
+    a = _fixture(page, cfg, annotations="cats")
+    a.wait(600)
+    _annotation_panel(page, a)
+    a.click(page.get_by_text("Fgp", exact=True))          # choose the category
+    a.wait(800)
+    _draw(page, a, [(905, 520), (1010, 550)])             # rectangles are drawn by sliding from corner to corner
+    a.wait(1000)
+    a.click(page.get_by_placeholder("Add a comment..."))
+    page.keyboard.type("Caption of the figure", delay=40 * cfg.get("pace", 1.0))
+    a.wait(600)
+    a.click(page.get_by_role("button", name="Ok", exact=True))
+    a.wait(2200)
+
+
+def use_image_annotation_polygon(page, cfg):
+    a = _fixture(page, cfg, annotations="cats")
+    a.wait(600)
+    _annotation_panel(page, a)
+    a.click(page.get_by_text("Stp", exact=True))
+    a.wait(800)
+    pts = [(895, 520), (955, 512), (1015, 522), (1010, 548), (950, 552), (898, 546)]
+    for p1, p2 in zip(pts, pts[1:] + pts[:1]):            # one press-and-slide per side of the polygon
+        _draw(page, a, [p1, p2])
+    a.wait(2500)
+
+
+def remove_image_annotation(page, cfg):
+    a = _fixture(page, cfg, annotations="annotated")
+    a.wait(600)
+    _annotation_panel(page, a)
+    a.click_xy(955, 532)                                  # select the existing annotation
+    a.wait(1500)
+    box = page.get_by_placeholder("Add a comment...").locator("xpath=ancestor::*[.//button][1]")
+    a.click(box.locator("button").first)                  # the trash-can icon of the annotation's comment box
+    a.wait(2200)
+
+
+def _text_panel(page, a):
+    a.click(page.get_by_role("button", name="Change Panel").last)
+    a.click(page.get_by_text("Text / Line Ordering", exact=True))
+    a.wait(1500)
+
+
+def use_text_annotation(page, cfg):
+    a = _fixture(page, cfg, annotations="cats")
+    a.wait(600)
+    _text_panel(page, a)
+    a.click(page.get_by_text("Nam", exact=True))          # choose the category
+    a.wait(800)
+    _draw(page, a, [(743, 318), (860, 318)])              # select a portion of text
+    a.wait(1200)
+    ok = page.get_by_role("button", name="Ok", exact=True)
+    if ok.count():
+        a.click(ok.first)
+    a.wait(2200)
+
+
+def remove_text_annotation(page, cfg):
+    a = _fixture(page, cfg, annotations="cats")
+    a.wait(600)
+    _text_panel(page, a)
+    a.click(page.get_by_text("Nam", exact=True))
+    a.wait(500)
+    _draw(page, a, [(743, 318), (860, 318)])              # first create an annotation...
+    a.wait(800)
+    a.click(page.get_by_role("button", name="Ok", exact=True).first)
+    a.wait(1500)
+    a.click_xy(800, 318)                                  # ...then click it to remove it
+    a.wait(1500)
+    a.click_xy(754, 380)                                  # the trash-can icon
+    a.wait(2200)

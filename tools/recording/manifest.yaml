@@ -53,3 +53,10 @@ segment/labeling_text_regions.gif: editor:labeling_text_regions
 transcribe/line_order.gif: editor:line_order
 segment/line_order.gif: editor:line_order
 segment/bounding_boxes_drawing.gif: editor:bounding_boxes_drawing
+annotate/create_image_annotation.gif: editor:create_image_annotation
+annotate/delete_image_annotation.gif: editor:delete_image_annotation
+annotate/use_image_annotation.gif: editor:use_image_annotation
+annotate/use_image_annotation_polygon.gif: editor:use_image_annotation_polygon
+annotate/remove_image_annotation.gif: editor:remove_image_annotation
+annotate/use_text_annotation.gif: editor:use_text_annotation
+annotate/remove_text_annotation.gif: editor:remove_text_annotation
