@@ -18,7 +18,7 @@ def _session(cfg):
                        os.environ.get("ESCRIPTORIUM_PASSWORD", cfg["password"]))
 
 
-def reset_editor_doc(cfg, drop_regions=None, skew_line=None):
+def reset_editor_doc(cfg, drop_regions=None, skew_line=None, drop_lines=()):
     """Return (document pk, part pk) of a freshly restored editor fixture.
     skew_line: order of a line whose baseline end point is moved down by 40 px (for the "fix baseline" GIF).
     drop_regions: None (keep all), "fig" (remove the figure caption region) or "all" (no regions, lines kept)."""
@@ -60,6 +60,8 @@ def reset_editor_doc(cfg, drop_regions=None, skew_line=None):
         bmap[b["pk"]] = nb["pk"]
     lmap = {}
     for l in sorted(lines, key=lambda x: x["order"]):
+        if l["order"] in drop_lines:
+            continue
         baseline = [list(pt) for pt in l["baseline"]]
         if skew_line is not None and l["order"] == skew_line:
             baseline[-1][1] += 40

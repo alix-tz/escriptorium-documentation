@@ -26,6 +26,33 @@ class Actor:
         self.page.mouse.up()
         self.wait(400)
 
+    _KEYS_JS = """(labels) => {
+      let box = document.getElementById('__keys');
+      if (!box) {
+        box = document.createElement('div'); box.id = '__keys';
+        box.style.cssText = 'position:fixed;z-index:2147483647;left:50%;bottom:90px;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none';
+        document.body.appendChild(box);
+      }
+      box.innerHTML = '';
+      labels.forEach((t, i) => {
+        if (i) { const p = document.createElement('span'); p.textContent = '+'; p.style.cssText = 'color:#fff;font:700 20px sans-serif;align-self:center;text-shadow:0 1px 3px #000'; box.appendChild(p); }
+        const k = document.createElement('kbd'); k.textContent = t;
+        k.style.cssText = 'min-width:46px;padding:10px 16px;border-radius:8px;background:linear-gradient(#fafafa,#d8d8d8);border:1px solid #888;border-bottom-width:4px;box-shadow:0 4px 12px rgba(0,0,0,.45);font:600 20px/1 system-ui,sans-serif;color:#222;text-align:center';
+        box.appendChild(k);
+      });
+    }"""
+    _NAMES = {"Control": "Ctrl", "Delete": "Del", "Escape": "Esc", "ArrowLeft": "←", "ArrowRight": "→",
+              "ArrowUp": "↑", "ArrowDown": "↓", "Enter": "Enter", "Backspace": "⌫", "Shift": "Shift", "Alt": "Alt"}
+
+    def press(self, combo):
+        """Press a shortcut and show it on screen as keycaps (for shortcuts only, never for typed text)."""
+        labels = [self._NAMES.get(k, k.upper() if len(k) == 1 else k) for k in combo.split("+")]
+        self.page.evaluate(self._KEYS_JS, labels)
+        self.wait(600)
+        self.page.keyboard.press(combo)
+        self.wait(900)
+        self.page.evaluate("() => { const b = document.getElementById('__keys'); if (b) b.remove(); }")
+
     def move_to(self, target, steps=35):
         box = target.bounding_box() if hasattr(target, "bounding_box") else None
         if box is None:

@@ -25,9 +25,9 @@ def view_segmentation_results(page, cfg):
 
 
 # ---------- editing on the "Editor demo" fixture (restored off-camera before each run) ----------
-def _fixture(page, cfg, drop_regions=None, skew_line=None):
+def _fixture(page, cfg, drop_regions=None, skew_line=None, drop_lines=()):
     from ..fixtures import reset_editor_doc
-    d, p = reset_editor_doc(cfg, drop_regions, skew_line)
+    d, p = reset_editor_doc(cfg, drop_regions, skew_line, drop_lines)
     a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
     page.wait_for_timeout(2000)
     return a
@@ -65,11 +65,12 @@ def fix_baseline_by_redrawing(page, cfg):
     # the line "ends falling down..." sits at y=573 after zooming
     _tap(page, a, 330, 573)                    # select its baseline
     a.wait(800)
-    page.keyboard.press("Delete")
+    a.press("Delete")
     a.wait(1500)
     a.click(S.ADD_LINES)                       # line drawing tool
     a.wait(500)
-    _draw(page, a, [(118, 573), (350, 572), (582, 572)])
+    a.click_xy(118, 573)                       # two clicks: start and end of the line
+    a.click_xy(582, 573)
     a.wait(1800)
 
 
@@ -84,7 +85,7 @@ def fix_transcription(page, cfg):
     page.keyboard.type("of the crown and fixed with a gold cord and tassels, tied into a bow, the",
                        delay=30 * cfg.get("pace", 1.0))
     a.wait(1200)
-    page.keyboard.press("Enter")
+    a.press("Enter")
     a.wait(1500)
     a.click_xy(1247, 105)                      # close the line modal
     a.wait(1500)
@@ -113,7 +114,7 @@ def draw_all_regions(page, cfg):
                     [(166, 510), (527, 636)]):
         _draw(page, a, corners)
         a.wait(900)
-        page.keyboard.press("Escape")           # finish this region before starting the next
+        a.press("Escape")                       # finish this region before starting the next
         a.wait(700)
     a.wait(1500)
 
@@ -131,4 +132,98 @@ def fix_baseline(page, cfg):
     _tap(page, a, 330, 580)                    # select the baseline: its points show as handles
     a.wait(1200)
     _draw(page, a, [(582, 628), (582, 610)])   # selecting adds a 2nd toolbar row (+37 px): drag the end point back onto the text
+    a.wait(2000)
+
+
+# ---------------- segment.md ----------------
+def baseline_straight(page, cfg):
+    a = _fixture(page, cfg, drop_lines=(5,))
+    _zoom(page, a)
+    a.click(S.ADD_LINES)
+    a.wait(500)
+    a.click_xy(118, 573)                       # click where the line starts...
+    a.click_xy(582, 573)                       # ...and where it stops
+    a.wait(2500)
+
+
+def calculate_masks(page, cfg):
+    """An empty page of an empty document: masks are not computed automatically until you ask for it."""
+    a = _fixture(page, cfg, drop_regions="all", drop_lines=tuple(range(30)))
+    a.wait(800)
+    a.click(S.ADD_LINES)
+    a.wait(500)
+    for y in (521, 538, 554):                  # three baselines, two clicks each
+        a.click_xy(172, y)
+        a.click_xy(520, y)
+        a.press("Escape")
+    a.wait(800)
+    a.click('button[aria-label="calculate masks"]')
+    a.wait(2500)
+    a.click(S.VIEW_MASKS)
+    a.wait(2500)
+
+
+def adding_point_baseline(page, cfg):
+    a = _fixture(page, cfg)
+    _zoom(page, a)
+    _tap(page, a, 330, 573)                    # make the line active
+    a.wait(1000)
+    a.move_to_xy(350, 610)
+    page.mouse.dblclick(350, 610)              # double-click on the line adds a point
+    a.wait(1200)
+    _draw(page, a, [(350, 610), (350, 602)])   # and the new point can be moved
+    a.wait(1800)
+
+
+def move_point_baseline(page, cfg):
+    a = _fixture(page, cfg)
+    _zoom(page, a)
+    _tap(page, a, 330, 573)
+    a.wait(1000)
+    _draw(page, a, [(125, 610), (125, 601)])   # drags the closest point (the left end)
+    a.wait(2000)
+
+
+def delete_point_baseline(page, cfg):
+    a = _fixture(page, cfg)
+    _zoom(page, a)
+    _tap(page, a, 330, 573)
+    a.wait(800)
+    page.mouse.dblclick(350, 610)              # add a point first
+    a.wait(1200)
+    _tap(page, a, 350, 610)                    # click it to activate it
+    a.wait(1000)
+    a.press("Control+Delete")              # delete the point, not the line
+    a.wait(2000)
+
+
+def scissors(page, cfg):
+    a = _fixture(page, cfg)
+    _zoom(page, a)
+    a.click("label:has(svg path[d*='M']) >> nth=0") if False else None
+    a.press("c")                           # scissors tool (C)
+    a.wait(1200)
+    _draw(page, a, [(345, 560), (365, 586)])   # a rectangle through the line to cut it
+    a.wait(2500)
+
+
+def segmentation_panel(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(800)
+    for sel in (S.VIEW_LINES, S.VIEW_MASKS, S.VIEW_REGIONS, S.LINE_NUMBERS, S.AUTO_ORDER, S.ADD_LINES):
+        a.move_to(page.locator(sel).first)
+        a.wait(1500)                           # tooltips show the name and shortcut of each tool
+    a.wait(800)
+
+
+def resizing_text_region(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    a.click(S.VIEW_REGIONS)
+    a.wait(800)
+    _tap(page, a, 350, 520)                    # select the paragraph region
+    a.wait(1200)
+    # press INSIDE the polygon, close to a corner: the closest point is the one that moves
+    # (the selection toolbar row shifts the page by 37 px; the bottom-right corner is then at (523, 669))
+    _draw(page, a, [(500, 650), (535, 690)])
     a.wait(2000)

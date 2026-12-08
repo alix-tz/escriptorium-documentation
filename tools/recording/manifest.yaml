@@ -33,3 +33,11 @@ quick_start/add_region.gif: editor:add_region
 quick_start/draw_all_regions.gif: editor:draw_all_regions
 quick_start/check_line_order.gif: editor:check_line_order
 quick_start/fix_baseline.gif: editor:fix_baseline
+segment/baseline_straight.gif: editor:baseline_straight
+segment/calculate_masks.gif: editor:calculate_masks
+segment/adding_point_baseline.gif: editor:adding_point_baseline
+segment/move_point_baseline.gif: editor:move_point_baseline
+segment/delete_point_baseline.gif: editor:delete_point_baseline
+segment/scissors.gif: editor:scissors
+segment/segmentation_panel.gif: editor:segmentation_panel
+segment/resizing_text_region.gif: editor:resizing_text_region
