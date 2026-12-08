@@ -18,8 +18,9 @@ def _session(cfg):
                        os.environ.get("ESCRIPTORIUM_PASSWORD", cfg["password"]))
 
 
-def reset_editor_doc(cfg, drop_regions=None):
+def reset_editor_doc(cfg, drop_regions=None, skew_line=None):
     """Return (document pk, part pk) of a freshly restored editor fixture.
+    skew_line: order of a line whose baseline end point is moved down by 40 px (for the "fix baseline" GIF).
     drop_regions: None (keep all), "fig" (remove the figure caption region) or "all" (no regions, lines kept)."""
     base, s = _session(cfg)
     docs = results(api(s, base, "get", "documents/?page_size=100"))
@@ -59,8 +60,11 @@ def reset_editor_doc(cfg, drop_regions=None):
         bmap[b["pk"]] = nb["pk"]
     lmap = {}
     for l in sorted(lines, key=lambda x: x["order"]):
+        baseline = [list(pt) for pt in l["baseline"]]
+        if skew_line is not None and l["order"] == skew_line:
+            baseline[-1][1] += 40
         nl = api(s, base, "post", f"documents/{d}/parts/{pp}/lines/", json={
-            "document_part": pp, "baseline": l["baseline"], "mask": l["mask"],
+            "document_part": pp, "baseline": baseline, "mask": l["mask"],
             "region": bmap.get(l["region"]), "typology": l.get("typology")})
         lmap[l["pk"]] = nl["pk"]
     for t in trs:

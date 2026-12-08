@@ -25,9 +25,9 @@ def view_segmentation_results(page, cfg):
 
 
 # ---------- editing on the "Editor demo" fixture (restored off-camera before each run) ----------
-def _fixture(page, cfg, drop_regions=None):
+def _fixture(page, cfg, drop_regions=None, skew_line=None):
     from ..fixtures import reset_editor_doc
-    d, p = reset_editor_doc(cfg, drop_regions)
+    d, p = reset_editor_doc(cfg, drop_regions, skew_line)
     a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
     page.wait_for_timeout(2000)
     return a
@@ -123,3 +123,12 @@ def check_line_order(page, cfg):
     a.wait(800)
     a.click(S.LINE_NUMBERS)                    # show the reading order on the page
     a.wait(3000)
+
+
+def fix_baseline(page, cfg):
+    a = _fixture(page, cfg, skew_line=5)       # the baseline of "ends falling down..." ends too low
+    _zoom(page, a)
+    _tap(page, a, 330, 580)                    # select the baseline: its points show as handles
+    a.wait(1200)
+    _draw(page, a, [(582, 628), (582, 610)])   # selecting adds a 2nd toolbar row (+37 px): drag the end point back onto the text
+    a.wait(2000)

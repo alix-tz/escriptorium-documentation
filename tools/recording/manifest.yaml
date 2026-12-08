@@ -32,3 +32,4 @@ quick_start/fix_transcription.gif: editor:fix_transcription
 quick_start/add_region.gif: editor:add_region
 quick_start/draw_all_regions.gif: editor:draw_all_regions
 quick_start/check_line_order.gif: editor:check_line_order
+quick_start/fix_baseline.gif: editor:fix_baseline
