@@ -9,6 +9,7 @@ User = get_user_model()
 u, created = User.objects.get_or_create(
     username="docs-demo", defaults={"email": "docs-demo@example.org", "is_staff": True, "is_superuser": True}
 )
+u.legacy_mode = False  # documentation is recorded on the modern UI
 u.set_password("docs-demo-password")  # throwaway demo instance only
 u.save()
 print("created" if created else "updated", u.username)

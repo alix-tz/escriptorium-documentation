@@ -65,6 +65,11 @@ def logged_in_state(browser, cfg):
     page.wait_for_load_state("networkidle")
     if "/login" in page.url:
         sys.exit("login failed: check ESCRIPTORIUM_USER / ESCRIPTORIUM_PASSWORD (see config.yaml)")
+    page.goto(cfg["base_url"] + "/")
+    page.wait_for_load_state("networkidle")
+    if not page.locator("#main.escr-vue-enabled").count():
+        sys.exit("This account uses the LEGACY interface. Untick 'legacy mode' in Profile Settings "
+                 "(or re-run tools/recording/seed_user.py) - docs must show the modern UI.")
     page.evaluate("""() => localStorage.setItem('escriptorium.userProfile',
         JSON.stringify({settings: {'cookie-consent': true}}))""")
     state = ctx.storage_state()
