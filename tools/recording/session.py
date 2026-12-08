@@ -1,5 +1,7 @@
 """Shared scenario plumbing. The runner hands scenarios a page that is already logged in
 (cookie consent accepted), so recordings start directly on the page of interest."""
+import shlex
+import subprocess
 import time
 
 from .human import Actor
@@ -33,11 +35,20 @@ def clear_document(page, cfg, document, kinds=("lines", "blocks")):
         clear_page(page, cfg, document, part["pk"], kinds)
 
 
+def flush_cache(cfg):
+    """The dashboard's character list is served by a page-cached endpoint (1 h) with no refresh switch.
+    If `flush_cache_cmd` is set in config.yaml, run it (clears Django's cache only, Redis db 1)."""
+    cmd = cfg.get("flush_cache_cmd")
+    if cmd:
+        subprocess.run(shlex.split(cmd), check=True, capture_output=True)
+
+
 def refresh_stats(page, cfg, document=1):
     """Dashboard statistics are cached for an hour per document; recompute them so the numbers
     shown in a recording match the data."""
     page.request.get(f"{cfg['base_url']}/api/documents/{document}/stats/?refresh=true",
                      headers=_csrf_headers(page, cfg))
+    flush_cache(cfg)
 
 
 def wait_tasks_done(page, cfg, timeout=300):
