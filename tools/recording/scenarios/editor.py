@@ -597,3 +597,23 @@ def correct_text_panel(page, cfg):
     a.wait(800)
     a.click_xy(500, 300)
     a.wait(1800)
+
+
+def copy_layer(page, cfg):
+    """Copy a transcription layer (this page only) under a new name."""
+    import shlex
+    import subprocess
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _text_panel(page, a)
+    a.click(page.get_by_role("button", name="Copy layer"))
+    page.wait_for_selector(S.MODAL, state="visible")
+    a.wait(800)
+    a.click(page.locator(S.MODAL).locator("input").last)
+    page.keyboard.type("pp-ocr medium (corrected)", delay=60 * cfg.get("pace", 1.0))
+    a.wait(800)
+    a.click(page.locator(S.MODAL).get_by_role("button", name="Copy", exact=True))
+    a.wait(2500)
+    code = ("from core.models import Transcription\n"
+            "Transcription.objects.filter(name='pp-ocr medium (corrected)').delete()\n")
+    subprocess.run(shlex.split(cfg["shell_cmd"]) + [code], check=True, capture_output=True)

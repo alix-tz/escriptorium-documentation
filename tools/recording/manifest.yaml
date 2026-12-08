@@ -104,3 +104,4 @@ segment/overview_panel.png: shots:overview_panel
 export/my_exports.png: shots:my_exports
 export/escriptorium_export_model.png: shots:models_list
 collaborate/escriptorium_collaborate_create_team.gif: collaborate:create_team
+transcribe/copy_layer.gif: editor:copy_layer

@@ -36,9 +36,9 @@ Two panels allow you to manually modify the transcription. Both are chosen from 
 
 The "Transcription" panel displays the text in a way that imitates the layout of the document.  
 
-![image: Transcription panel on eScriptorium (access button framed in red)](img/transcribe/transcription_panel.png "Transcription panel on eScriptorium (access button framed in red)")  
+![image: The Transcription panel](img/transcribe/transcription_panel.png "The Transcription panel")  
 
-To start transcribing, click on the line you want to edit (it will be highlighted in the "Image" panel). An input window will appear where you can type the text corresponding to the line image that is displayed.  
+To start transcribing, click on the line you want to edit (it will be highlighted in the image). A line modal opens, showing the image of the line and an input field where you can type the corresponding text. The modal can be enlarged, which is handy for long lines or for small scripts.  
 
 Pressing ++enter++ or ++arrow-down++ will record the text and move to the next line. You can also use ++arrow-up++ to go back to the previous line.
 
@@ -52,7 +52,7 @@ You can also modify an existing transcription. The technique is the same as for 
 
 This panel displays the transcription as a plain succession of text lines, according to the line order visible in the [segmentation](segment.md) panel. Hovering over a line in the "Text" panel will highlight it on the image if the "segmentation" panel is toggled.
 
-![image: Text panel on eScriptorium (access button framed in red)](img/transcribe/text_panel.png "Text panel on eScriptorium (access button framed in red)")
+![image: The Text panel](img/transcribe/text_panel.png "The Text panel")
 
 Transcribing with the text panel is similar to typing in a simple text editor: pressing ++enter++ will make you switch to the next line and you can use ++arrow-up++ and ++arrow-down++ to navigate between the lines.
 
@@ -90,23 +90,29 @@ A document can be associated simultaneously to several versions of transcription
 !!! Warning
     Contrary to transcription, there can only be one version of segmentation in a document (see [here](segment.md)).
 
-To display the list of available transcription versions, click on the drop-down menu in the top-right corner and choose the version you want to see.
+To display the list of available transcription versions (also called layers), use the layer drop-down menu in the header of the "Transcription" or "Text" panel and choose the version you want to see.
 
 ![image: Versions of transcription.](img/transcribe/transcription_version.gif "Versions of transcription")
 
-To delete a transcription version, click on the "Transcription management" button (blue button with the gear) in the top-right corner. The "Delete" button will delete the chosen version **irrevocably for ALL the images of the document**.
+To delete a transcription version, click on the "Manage Transcriptions" button at the top-right corner of the page. Hover over the version in the list and click on its trash button, then confirm: it will delete the chosen version **irrevocably for ALL the images of the document**.
 
 !!! Danger
     Even when a text recognition model is applied to one of the document's page, the new version will be created at document level. This means that, even if the display is at document-part level, the creation or **deletion** of a transcription version will impact all the images of the document.
 
 ![image: Deletion of transcription.](img/transcribe/delete_version.gif "Deletion of transcription")
 
+### Copy a transcription layer
+
+The "Copy layer" button, next to the layer drop-down menu of the "Text" panel, copies the displayed transcription layer into another layer **for the current page only**. In the "Copy transcription layer" dialog, pick an existing layer or type the name of a new one in "Copy to", then click on "Copy". A message tells how many lines were copied. This is useful to keep a safe copy of an automatic transcription before correcting it by hand, or to build a "ground truth" layer from a model's prediction.
+
+![image: Copying a transcription layer](img/transcribe/copy_layer.gif "Copying a transcription layer under a new name, for the current page")
+
 ## Transcription history
 
 !!! Note
     This is only available in the "Transcription" panel.
 
-It is possible to keep track of the changes made on a transcription line by line. To do so, you can click on one line from the transcription and select "+Toggle history" with which you can see the changes made.
+It is possible to keep track of the changes made on a transcription line by line. To do so, you can click on one line from the transcription and select "Toggle history" with which you can see the changes made.
 
 The "Toggle History" option is only visible when a line was modified more than once. You can only see the history of the modifications applied to one [transcription version](#transcription-versions) at a time.
 
@@ -122,9 +128,7 @@ The parts in red indicate the deleted characters, those in green indicate the ad
 It is possible to compare several versions of a transcription.  
 
 - First, choose the base version you want, i.e. the one version others will be compared to. To do so, select it as the displayed version in the Transcription panel.  
-- Then, click on the "Transcription management" button in the top-right corner. Choose the versions you want to compare by ticking the checkboxes under "Compare".
-- Close the pop-up box, by clicking on the cross or simply by clicking somewhere else on the page.  
-- Then, select any line in the "Transcription" pane and click on "+Toggle transcription comparison" to see the difference.  
+- Then, select any line in the "Transcription" panel: the line modal opens. Click on "Transcription comparison" and pick the version to compare with in the drop-down menu to see the difference.  
 
 The parts in red indicate the deleted characters, those in green indicate the added characters. A red character followed by a green character usually means that the former character was replaced with the latter.
 
