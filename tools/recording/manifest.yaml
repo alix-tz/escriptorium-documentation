@@ -1,0 +1,5 @@
+# output file (relative to output_root) -> scenario "module:function"
+# Add one line per GIF/PNG. Extension decides the output: .gif = video, .png = screenshot.
+quick_start/browsing_homepage_and_login.gif: quick_start:login
+import/import_models.gif: models:import_recognition
+quick_start/import_model.gif: models:import_segmentation

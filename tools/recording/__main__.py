@@ -1,0 +1,149 @@
+"""Regenerate documentation GIFs/PNGs from a running eScriptorium instance.
+
+Usage (from the repo root):
+    python -m tools.recording --list
+    python -m tools.recording --page quick_start
+    python -m tools.recording --gif quick_start/browsing_homepage_and_login.gif
+    python -m tools.recording --check          # run scenarios, write nothing
+"""
+import argparse
+import os
+import importlib
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).parent
+ROOT = HERE.parent.parent
+
+# Injected so clicks and the pointer are visible in recordings.
+CURSOR_JS = """
+(() => {
+  const d = document.createElement('div');
+  d.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  d.style.cssText = 'position:fixed;left:640px;top:360px;z-index:2147483647;pointer-events:none;margin:-3px 0 0 -4px;'
+    + 'filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))';
+  const ring = document.createElement('div');
+  ring.style.cssText = 'position:fixed;z-index:2147483646;width:34px;height:34px;border-radius:50%;pointer-events:none;'
+    + 'border:3px solid rgba(255,60,60,.9);transform:translate(-50%,-50%) scale(0);opacity:0;left:640px;top:360px';
+  const add = () => { document.documentElement.append(ring, d); };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
+  addEventListener('mousemove', e => {
+    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
+  }, true);
+  addEventListener('mousedown', () => {
+    ring.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale(1.3)',opacity:0}],
+      {duration:450});
+  }, true);
+})();
+"""
+
+
+def to_gif(video, out, fps, width):
+    palette = Path(video).with_suffix(".png")
+    flt = f"fps={fps},scale={width}:-1:flags=lanczos"
+    run = lambda *a: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
+    run("-i", str(video), "-vf", f"{flt},palettegen", str(palette))
+    run("-i", str(video), "-i", str(palette), "-lavfi", f"{flt}[x];[x][1:v]paletteuse", str(out))
+
+
+def logged_in_state(browser, cfg):
+    """Log in once off-camera, accept cookies, and return the storage state for recordings."""
+    ctx = browser.new_context(viewport=cfg["viewport"])
+    page = ctx.new_page()
+    page.goto(cfg["base_url"] + "/login/")
+    page.fill("input[name=username]", cfg["username"])
+    page.fill("input[name=password]", cfg["password"])
+    page.click("[type=submit]")
+    page.wait_for_load_state("networkidle")
+    if "/login" in page.url:
+        sys.exit("login failed: check ESCRIPTORIUM_USER / ESCRIPTORIUM_PASSWORD (see config.yaml)")
+    page.evaluate("""() => localStorage.setItem('escriptorium.userProfile',
+        JSON.stringify({settings: {'cookie-consent': true}}))""")
+    state = ctx.storage_state()
+    ctx.close()
+    return state
+
+
+def load_scenario(spec):
+    module, func = spec.split(":")
+    return getattr(importlib.import_module(f"tools.recording.scenarios.{module}"), func)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", default=str(HERE / "config.yaml"))
+    ap.add_argument("--base-url")
+    ap.add_argument("--page", help="scenario module / output folder, e.g. segment")
+    ap.add_argument("--gif", help="one output path relative to output_root")
+    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--check", action="store_true", help="run scenarios only, report failures (UI drift)")
+    ap.add_argument("--headed", action="store_true")
+    args = ap.parse_args()
+
+    cfg = yaml.safe_load(open(args.config))
+    if args.base_url:
+        cfg["base_url"] = args.base_url.rstrip("/")
+    cfg["username"] = os.environ.get("ESCRIPTORIUM_USER", cfg["username"])
+    cfg["password"] = os.environ.get("ESCRIPTORIUM_PASSWORD", cfg["password"])
+    manifest = yaml.safe_load(open(HERE / "manifest.yaml")) or {}
+
+    targets = {
+        k: v for k, v in manifest.items()
+        if (not args.gif or k == args.gif) and (not args.page or k.split("/")[0] == args.page)
+    }
+    if args.list:
+        print("\n".join(f"{k}  <-  {v}" for k, v in targets.items()))
+        return
+    if not targets:
+        sys.exit("No matching entries in manifest.yaml")
+
+    out_root = ROOT / cfg["output_root"]
+    failures = []
+    with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
+        browser = pw.chromium.launch(headless=not args.headed)
+        state = logged_in_state(browser, cfg)
+        for rel, spec in targets.items():
+            is_gif = rel.endswith(".gif")
+            vp = cfg["viewport"]
+            scenario = load_scenario(spec)
+            ctx = browser.new_context(
+                storage_state=None if getattr(scenario, "anonymous", False) else state,
+                viewport=vp,
+                record_video_dir=tmp if is_gif else None,
+                record_video_size=vp if is_gif else None,
+            )
+            ctx.add_init_script(CURSOR_JS)
+            page = ctx.new_page()
+            try:
+                scenario(page, cfg)
+                if not is_gif and not args.check:
+                    (out_root / rel).parent.mkdir(parents=True, exist_ok=True)
+                    page.screenshot(path=str(out_root / rel))
+                print(f"ok    {rel}")
+            except Exception as e:  # noqa: BLE001 - report every drifting scenario
+                failures.append(rel)
+                print(f"FAIL  {rel}: {e}")
+            video = page.video.path() if is_gif else None
+            ctx.close()  # flushes the video
+            if is_gif and rel not in failures and not args.check:
+                dest = out_root / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                to_gif(video, dest, cfg["gif"]["fps"], cfg["gif"]["width"])
+                if dest.stat().st_size > cfg["gif"]["max_bytes"]:
+                    print(f"warn  {rel} is {dest.stat().st_size // 1024} kB")
+        browser.close()
+    if failures:
+        sys.exit(f"{len(failures)} scenario(s) failed")
+
+
+if __name__ == "__main__":
+    if not shutil.which("ffmpeg"):
+        sys.exit("ffmpeg is required")
+    main()
