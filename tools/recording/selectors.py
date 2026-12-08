@@ -6,3 +6,5 @@ LOGIN_SUBMIT = "[type=submit]"
 
 MODAL = ".escr-modal"
 AUTOCOMPLETE_OPTION = ".escr-autocomplete-option"
+IMAGE_CARD = ".escr-image-card"
+CARD_MENU_BUTTON = ".context-menu-button"

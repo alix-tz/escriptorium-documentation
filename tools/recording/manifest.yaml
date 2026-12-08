@@ -8,3 +8,5 @@ predict/predict_transcription.gif: predict:predict_transcription
 predict/predict_regions_dfine.gif: predict:predict_regions
 predict/go_to_task_monitoring.gif: predict:go_to_task_monitoring
 predict/go_to_task_reports.gif: predict:go_to_task_reports
+predict/predict_segmentation_page.gif: predict:predict_segmentation_page
+predict/predict_transcription_page.gif: predict:predict_transcription_page
