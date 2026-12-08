@@ -17,7 +17,7 @@ Prediction tasks fall within several categories:
 <!-- todo: when it is stable, include alignment -->
 <!-- todo: when it is available/stable, include detection of line order -->
 
-They are all started from the "Images" tab, inside a document's dashboard (generally under a URL such as `{base_url}/document/{document-id}/images/`).
+They are all started from the "Images" page, inside a document (generally under a URL such as `{base_url}/document/{document-id}/images/`), or from the "Quick Actions" of the document's dashboard to process the whole document at once.
 
 ## Obtaining a model
 
@@ -25,68 +25,64 @@ There are multiple ways to obtain a model:
 
 - [training a model](train.md) using the application;
 - have another user of the application [share](collaborate.md#share-a-model) a model with you;
-- [importing a model](import.md#import-models) in the application
+- [importing a model](import.md#import-models) in the application;
+- finding a published model with the "Find a model" button of the Models page, which searches the [HTRMoPo](https://htrmopo.github.io/) repository of models (you can also publish your own models with "Publish a model").
 
-On top of importing models after training via the command line and [kraken](https://kraken.re), you can find such models online (in particular in the the [Zenodo community](https://zenodo.org/communities/ocr_models/) dedicated to Kraken models), or have someone send it to you has a `.mlmodel` file.
+eScriptorium comes with a "Default Segmentation Model" for lines and regions. Models such as D-FINE (for detecting regions as bounding boxes) and PP-OCR (for recognizing text) are also supported, depending on what the administrator of your server has installed. You can also find models online (in particular in the the [Zenodo community](https://zenodo.org/communities/ocr_models/) dedicated to Kraken models), or have someone send them to you.
 
 ## Predict the segmentation
 
-In the "Images" tab, select the image(s) you would like to see segmented by ticking the checkbox(es) in the top-left corner of the image thumbnail. Then, click on the "Segment" button, at the right of the page. A pop-up box will appear, which will give you the possibility to configure the segmentation you want for your images, thanks to three dropdown menus:
+In the "Images" page, select the image(s) you would like to see segmented by ticking the round checkbox in the top-left corner of the image thumbnail. An action bar appears at the top of the page: click on "Segment". To segment a single page, you can also use the menu of its thumbnail (the "..." button) and select "Segment". To segment the whole document, use "Quick Actions" > "Segment Document" on the document's dashboard.
 
-- The first menu gives you the possibility to choose the segmentation model you want to use for your prediction.  
-- The second menu allows you to manage what level of segmentation is carried out:
-    - “Line and Regions” leads to the generation of zones, baselines and associated polygons.
-    - “Line Baselines and Masks” leads to the generation of baselines and associated polygons (no zone will be created).
-    - “Only line Masks” does not require loading a model; this option allows you to reset on the fly the calculation of the polygons associated with the baselines already present on the images.
-    - “Regions” leads to the generation of zones only. It makes it possible to keep intact the baselines and polygons already present on the images.
+A pop-up box appears, where you configure the segmentation:
 
-<!-- note: consider adding an illustration of what each mode mean -->
-
-- The third menu is used to indicate the reading direction of the lines:
-    - Horizontal l2r = read horizontally from left-to-right.
-    - Horizontal r2l = read horizontally from right-to-left.
-    - Vertical l2r = Vertical script texts read from left-to-right.
-    - Vertical r2l = Vertical script texts read from right-to-left.
-
-Finally, the "Override" checkbox is here in case the document has already been segmented and you apply a new prediction. By ticking the checkbox, you chose to erase the existing segmentation and, if it existed, the transcription already applied to the images. 
+- "Model": the segmentation model to use for the prediction.
+- "Include": what should be detected.
+    - "Lines" generates baselines and the associated polygons.
+    - "Regions" generates regions (zones). Combined with a bounding-box model such as D-FINE, it makes it possible to keep intact the baselines and polygons already present on the images.
+- "Text Direction": the reading direction of the lines (horizontal left-to-right or right-to-left, vertical left-to-right or right-to-left).
+- "Overwrite Existing Segmentation and Transcriptions": in case the document has already been segmented and you apply a new prediction. By ticking the checkbox, you chose to erase the existing segmentation and, if it existed, the transcription already applied to the images.
 
 !!! warning
-    By default, the checkbox is ticked, so be careful to uncheck it if you don't want to erase the existing segmentation.
+    Be careful with the "Overwrite" checkbox: if you tick it, the existing segmentation and the transcriptions bound to it will be erased.
 
-    On the other hand, if you deactivate it, you might end up with several layers of zones or lines identical to each other.
+    On the other hand, if you leave it unticked, you might end up with several layers of zones or lines identical to each other.
 
-After you finish setting the segmentation, click on "Segment". It will start the process, which is signaled by the blinking yellow buttons appearing on the image thumbnail. These buttons can be used to stop the prediction, image by image. When the prediction task is finished on an image, the yellow box disappears from the thumbnail and a pop-up message appears in the top-right corner.
+After you finish setting the segmentation, click on "Segment". The task starts and a progress indicator appears on the image thumbnail. When the prediction task is finished, a pop-up message ("Segmentation done!") appears at the bottom of the page.
 
-<!-- unnecessary precision + too focused on the current display
-!!! Note
-    As the segmentation is done page by page, the green message will appear as soon as the first image chosen is segmented. Then, if you have more than one image segmented, a number in parenthesis will appear next to the "Segmentation done!" message and every time a new segmentation is finished, the number will go up, until all of the selected images has been segmented.
--->
+![image: Prediction of the segmentation.](img/predict/predict_segmentation.gif "Prediction of the segmentation on the whole document")
 
-![image: Prediction of the segmentation.](img/predict/predict_segmentation.gif "Prediction of the segmentation")
+![image: Prediction of the segmentation of a page.](img/predict/predict_segmentation_page.gif "Prediction of the segmentation on a single page")
+
+### Detect regions with a bounding-box model
+
+Detecting regions with a model like D-FINE is done with the same form: select the model and tick only "Regions". The existing lines are kept.
+
+![image: Prediction of regions with D-FINE.](img/predict/predict_regions_dfine.gif "Prediction of the regions with a bounding-box model")
 
 ## Predict the transcription
 
-In the "Images" tab, select the image(s) you would like to transcribe by ticking the checkbox(es) in the top-left corner of the image thumbnail. Then, click on the "Transcribe" button. A pop-up box will appear, where you can choose the model to apply. 
+In the "Images" page, select the image(s) you would like to transcribe, then click on "Transcribe" in the action bar (or use the "Transcribe" entry of a thumbnail's menu, or "Quick Actions" > "Transcribe Document" to process the whole document). A pop-up box appears:
 
-Then, clicking on "Transcribe"  will start the transcription task. Its execution is signaled by the blinking yellow buttons appearing on the image thumbnail. These buttons can be used to stop the prediction, image by image. When the prediction task is finished on an image, the yellow box disappears from the thumbnail and a pop-up message appears in the top-right corner.
+- "Model": the model to apply;
+- "Layer Name": the [transcription layer](transcribe.md#transcription-versions) that will receive the result. Pick an existing layer or type a new name.
 
-<!-- unnecessary precision + too focused on the current display
-!!! Note
-    As the transcription is done page by page, the green message will appear as soon as the first image chosen is transcribed. Then, if you have more than one image transcribed, a number in parenthesis will appear next to the "Transcription done!" message and every time a new transcription is finished, the number will go up, until all of the selected images has been transcribed.
--->
+A reminder invites you to check the accuracy of the segmentation prior to transcribing. Then, clicking on "Transcribe" starts the transcription task, with a progress indicator on the image thumbnails and a pop-up message when it is over.
 
-![image: Prediction of the transcription.](img/predict/predict_transcription.gif "Prediction of the transcription")
+![image: Prediction of the transcription.](img/predict/predict_transcription.gif "Prediction of the transcription on the whole document")
+
+![image: Prediction of the transcription of a page.](img/predict/predict_transcription_page.gif "Prediction of the transcription on a single page")
 
 ## Task reports and task monitoring
 
 ### Task reports
 
 <!-- redundant with Task reports in walkthrough_users, might be difficult to maintain -->
-You can reach a page displaying reports on tasks execution by clicking on your username in the navbar and selecting "Task reports" (also reachable via `{base_url}/quotas`).
+You can reach a page displaying reports on tasks execution by clicking on "Tasks" in the sidebar and selecting "My Tasks" (also reachable via `{base_url}/quotas`).
 
-![image: How to go to task reports from the "Images" tab.](img/predict/go_to_task_reports.gif 'How to go to task reports from the "Images" tab')
+![image: How to go to My Tasks from the sidebar.](img/predict/go_to_task_reports.gif 'How to go to task reports from the "Images" tab')
 
-The "Task reports" page displays information on:
+The "My Tasks" page displays information on:
 
 - the disk, CPU and GPU usage of your account.
 - the tasks associated to your account (such as segmentation, transcription, training, etc.), including the dates and times of the start and end of the task, duration, state (finished, canceled, etc.), the CPU and GPU usage, as well as some extra "Details".
@@ -98,9 +94,9 @@ The "Task reports" page displays information on:
 ### Task monitoring
 
 <!-- redundant with Task monitoring in walkthrough_users, might be difficult to maintain -->
-You can reach a page displaying information on ongoing tasks by clicking on your username in the navbar and selecting "Task monitoring" (also reachable via `{base_url}/document/tasks`).
+You can reach a page displaying information on ongoing tasks by clicking on "Tasks" in the sidebar and selecting "Task Monitoring" (also reachable via `{base_url}/documents/tasks/`).
 
-![image: How to go to task monitoring from the "Images" tab.](img/predict/go_to_task_monitoring.gif 'How to go to task monitoring from the "Images" tab')
+![image: How to go to Task Monitoring from the sidebar.](img/predict/go_to_task_monitoring.gif 'How to go to task monitoring from the "Images" tab')
 
 The "Task monitoring" page allows you to observe all the tasks that were associated to your profile, with information on the name of the task, the user who started it, statistics about how much was done and in what state, a timeline of it and the possibility to do some action on it. It is also possible to filter the results by document or by the state of the task (All, Queued, Running, Crashed, Finished, Canceled).
 

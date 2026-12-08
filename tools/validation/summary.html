@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>GIF validation summary</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:30px auto;padding:0 18px;color:#1d2230}
+.cards{display:flex;gap:10px;flex-wrap:wrap}.card{flex:1;min-width:120px;border:1px solid #d6d9e0;border-radius:8px;padding:10px 14px;background:#fff}
+.card b{display:block;font-size:26px}.approved b{color:#2e9e5b}.needs b{color:#c58a0a}.rejected b{color:#d64545}
+#bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#e3e5eb;margin:14px 0}
+h2{font-size:16px;margin:22px 0 6px}code{background:#f0f1f4;padding:1px 4px;border-radius:3px}li{margin:2px 0}
+a.btn{display:inline-block;border:1px solid #bbc;border-radius:6px;padding:6px 12px;text-decoration:none;color:inherit;margin-right:6px}</style></head><body>
+<p><a class="btn" href="/">← Back to review</a><a class="btn" href="/summary.md" download="gif-validation-summary.md">Download as Markdown</a></p>
+<h1>GIF validation summary</h1><div id="out">Loading…</div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const list=(t,a,f=x=>`<code>${esc(x)}</code>`)=>a.length?`<h2>${t} (${a.length})</h2><ul>${a.map(x=>`<li>${f(x)}</li>`).join('')}</ul>`:'';
+fetch('/api/summary').then(r=>r.json()).then(s=>{const b=s.by_verdict,t=s.total||1;
+document.getElementById('out').innerHTML=`<p style="color:#667">Generated ${s.generated} · compared with <code>${esc(s.base)}</code></p>
+<div class="cards"><div class="card">Total<b>${s.total}</b>${s.total_mb} MB</div><div class="card approved">Approved<b>${b.approved}</b></div>
+<div class="card needs">Needs work<b>${b.needs_work}</b></div><div class="card rejected">Rejected<b>${b.rejected}</b></div><div class="card">Pending<b>${b.pending}</b></div></div>
+<div id="bar"><div style="width:${100*b.approved/t}%;background:#2e9e5b"></div><div style="width:${100*b.needs_work/t}%;background:#e8a317"></div><div style="width:${100*b.rejected/t}%;background:#d64545"></div></div>
+<p>${s.referenced} GIFs are used by the docs; ${s.regenerated} were produced by the recorder; ${s.still_old_ui.length} referenced GIFs still show the old UI; ${s.unreferenced.length} are unreferenced.</p>`
++list('To re-record',s.to_rerecord,x=>`<code>${esc(x.path)}</code> — ${x.verdict}${x.note?': '+esc(x.note):''}`)
++list('Regenerated, awaiting review',s.regenerated_pending)+list('Reviews outdated by a newer recording',s.stale_reviews)
++list('Over the size budget (3.5 MB)',s.oversize,x=>`<code>${esc(x.path)}</code> ${x.mb} MB`)
++list('Still showing the old UI',s.still_old_ui)+list('Unreferenced (deletion candidates)',s.unreferenced);});
+</script></body></html>

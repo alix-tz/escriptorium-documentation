@@ -1,0 +1,25 @@
+# Instance-independent recording settings. Override base_url/credentials with CLI flags or env vars.
+base_url: http://localhost:8080
+username: docs-demo
+password: docs-demo-password   # created by seed_user.py (demo instance only)
+viewport: {width: 1280, height: 720}
+gif:
+  fps: 12
+  width: 1280
+  trim_static: true      # cut moments where nothing moves; or a dict of options (see trim_static.py)
+  max_bytes: 9000000     # warn above this size
+output_root: docs/img
+pace: 1.6                # >1 = slower pointer, typing and pauses
+# Model files to upload in the import-model scenarios (override with ESCRIPTORIUM_MODELS_DIR).
+models_dir: ~/escriptorium-demo-models
+# Dashboard statistics are cached for an hour; this command clears Django's cache (Redis db 1 only) so
+# a recording's numbers match the data. Adjust the container name to your demo stack.
+flush_cache_cmd: docker exec escdocs-web-1 python manage.py shell -c "from django.core.cache import cache; cache.clear()"
+# IIIF Presentation 2 manifest for the IIIF import GIF. It must be reachable from the eScriptorium server,
+# expose an image service and be openly accessible (no user-agent tricks: Gallica blocks bots; eScriptorium
+# also refuses private addresses). Wellcome Collection: printed book, 36 pages (the GIF stops after 3).
+iiif_manifest: https://iiif.wellcomecollection.org/presentation/v2/b18035723
+# search needs Elasticsearch (see README); rebuilds the index so results match the demo data
+search_index_cmd: docker exec escdocs-web-1 python manage.py index --drop
+# Runs python code in the Django shell of the demo stack (used to reset sharing between recordings)
+shell_cmd: docker exec escdocs-web-1 python manage.py shell -c

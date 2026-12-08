@@ -26,7 +26,7 @@ As long as you are not logged in the application, many pages will not be accessi
 
 ![image: scrolling on the homepage of eScriptorium and logging into the application](img/quick_start/browsing_homepage_and_login.gif "Browsing the homepage before logging into the application (v. v0.13.4b)")
 
-After successfully logging in, you are sent to `{base_url}/projects/` which is your overall dashboard. This page can also be accessed by clicking on "My Projects" in the top navigation bar (the link only appears when you are logged in).
+After successfully logging in, you are sent to `{base_url}/projects/` which is your overall dashboard. This page can also be accessed by clicking on "Projects" in the sidebar (the sidebar entries only appear when you are logged in).
 
 ## Creating a new project
 
@@ -39,7 +39,7 @@ In eScriptorium, the data is organized inside **projects** which contain **docum
 
 You need to have at least one project in your dashboard to create and/or access a document and use eScriptorium's annotation features. Let's create a new project then!
 
-Go to "My Projects" (`{base_url}/projects/`) by clicking on "My Projects" in the nav bar. It will display a list of projects, or an empty page. Now click on the "Create new Project" button: it will open a new page where you can simply type the name of your future project before clicking on "Create". For this tutorial, let's name the project "Sandbox project".
+Go to "My Projects" (`{base_url}/projects/`) by clicking on "Projects" in the sidebar. It will display a list of projects, or an empty page. Now click on the "Create New" button: a dialog opens where you can simply type the name of your future project (a link in the dialog points to the guidelines on how to describe a project) before clicking on "Create". For this tutorial, let's name the project "Sandbox project".
 
 !!! Danger "Before creating a new project"
     Currently, **it is not possible to delete or rename a project**. We strongly advise you to first consider the actual necessity of creating a new project, and secondly to give enough reflection time to choosing the name of your new project. For example, you should avoid names such as "1" or "project" or "blah blah" to make it easier for you identify your projects later, when you will have several projects.  
@@ -106,15 +106,15 @@ Now that the images are loaded on the application, we need to apply a segmentati
 
 Let's go back to the document's dashboard and click on the "Images" tab (`{base_url}/document/{document_id}/images/`). Each thumbnail allows you to interact with one of the document's pages. Select the first page by clicking on the checkbox at the top of thumbnail (it should become black) and then click on the "Segment" button just above.
 
-As explained [in the documentation](segment.md#overview-of-the-segmentation-panel), it will open a panel where we can enter a configuration for the segmentation and layout detection task.
+As explained [in the documentation](segment.md), it will open a panel where we can enter a configuration for the segmentation and layout detection task.
 
-To familiarize with the segmentation interface, we will start with solely detecting the lines on the image. Select the default segmentation model ("default (blla.mlmodel)"), the "Lines Baselines and Masks" and the "Horizontal l2r" options. Make sure the "Override" box is checked and click on "Segment". While the segmentation task in running, a yellow button appears on the thumbnail: it allows you to stop the process if necessary.
+To familiarize with the segmentation interface, we will start with solely detecting the lines on the image. Select the "Default Segmentation Model", tick "Lines" in the "Include" section and keep the "Horizontal Left to Right" text direction. Leave the "Overwrite Existing Segmentation and Transcriptions" box unchecked (there is nothing to overwrite yet) and click on "Segment". While the segmentation task in running, a yellow button appears on the thumbnail: it allows you to stop the process if necessary.
 
 Once the task is over, it is possible to see the result by clicking on the "Edit" button, on the thumbnail.
 
-![image: animation showing the process to start a segmentation task on a document part following the instructions given above. At the end, we show that the document part now displays blues lines marking the location of text lines](img/quick_start/segment_one_page.gif "After the segmentation task is over, blue lines indicate the location of the text lines.")
+![image: animation showing the process to start a segmentation task on a document part following the instructions given above. At the end, we show that the document part now displays blues lines marking the location of text lines](img/predict/predict_segmentation_page.gif "After the segmentation task is over, blue lines indicate the location of the text lines.")
 
-![image: screenshot of the segmentation panel showing which options are used for this step, as listed in the instructions above](img/quick_start//segment_config_lines.png "Make sure the form is filled as shown in this image")
+![image: screenshot of the segmentation panel showing which options are used for this step, as listed in the instructions above](img/quick_start/segment_config_lines.png "Make sure the form is filled as shown in this image")
 
 ## Loading and applying a transcription model
 
@@ -122,18 +122,18 @@ Ideally, you should always control the result of the segmentation step before st
 
 ### Fetch and load a transcription model  
 
-Contrary to the segmentation task, eScriptorium does not systematically provide a default recognition model for the transcription task. Since our document contains printed English, we will use the Manu McFrench model. It is normally designed for French texts, but it is capable of reading printed English as well with relatively good results.
+Contrary to the segmentation task, eScriptorium does not systematically provide a default recognition model for the transcription task. Since our document contains printed English, we will use a general-purpose text recognition model such as PP-OCRv6 (medium), which handles printed Latin text with relatively good results.
 
 !!! Note "Skip this part if..."
-    You can skip this part if you already have access to the Manu McFrench model in your application. To know whether or not it is the case, go to the models page by clicking on "My Models" in the top nav bar.
+    You can skip this part if you already have access to a suitable recognition model in your application. To know whether or not it is the case, go to the models page by clicking on "Models" in the sidebar.
     
-    On Inria's eScriptorium server, for example, several models are "public", which means they are accessible to all users. Manu McFrench is one of them.
+    On some servers, several models are "public", which means they are accessible to all users.
 
-    ![image: screenshot of the list of models on Inria's server, including 4 public models](img/quick_start/inria_s_public_models.png "Inria's server offers at least 4 public models to all the users")
+    ![image: screenshot of the list of models](img/quick_start/inria_s_public_models.png "The Models page lists the models available to you")
 
-Click on [this link](https://doi.org/10.5281/zenodo.6657809) and download the "HTR-United-Manu_McFrench.mlmodel" file.  
+Get the model file from the place where it is published (a model repository such as [Zenodo](https://zenodo.org/communities/ocr_models/) or the [HTRMoPo](https://htrmopo.github.io/) repository). The "Find a model" button of the Models page can also search HTRMoPo directly from eScriptorium.
 
-Let's now [import the model](import.md#import-models) on the application: click on "My Models" in the navigation menu at the top of the window, then click on "Import a model". It will open a new page (`{base_url}/models/new/`) where you select the model to upload and give it a name ("HTR-United-Manu_McFrench (demo)" in the case of our demo). Click on "Upload" and wait until the model is loaded: it now appears in the list of models.
+Let's now [import the model](import.md#import-models) on the application: click on "Models" in the sidebar, then click on "Upload a model". It will open a new page (`{base_url}/models/new/`) where you select the model to upload and give it a name ("PP-OCRv6 medium" in the case of our demo). Click on "Upload" and wait until the model is loaded: it now appears in the list of models.
 
 ![image: animation showing the process to upload a model in the application. At the end, we show that the model now appears in the list of available models.](img/quick_start/import_model.gif "Uploading a model is straightforward but you should avoid uploading several times the same model.")
 
@@ -141,11 +141,11 @@ Let's now [import the model](import.md#import-models) on the application: click 
 
 Now that we have a transcription model, let's go back to our document dashboard. Starting a recognition task is similar to starting a segmentation tasks: we select the first image (the image we previously segmented) by checking the box at the top of the thumbnail and click on the "Transcribe" button.
 
-A shorter form appears, where we select the recognition model to be used. If you successfully uploaded Manu McFrench previously, the model now appears in the list of available models. Select it, and click on "Transcribe". Like before, a yellow button appears on the thumbnail, allowing you to stop the process if necessary.
+A shorter form appears, where we select the recognition model to be used and the name of the transcription layer that will receive the result (for example the name of the model). If you successfully uploaded a model previously, it now appears in the list of available models under "Your Models". Select it, choose or create a layer name, and click on "Transcribe". Like before, a yellow button appears on the thumbnail, allowing you to stop the process if necessary.
 
 Once the task is over, it is possible to see the result by clicking on the "Edit" button, on the thumbnail.
 
-![image: animation showing the process to apply a recognition model to a document. At the end, we show that the page now displays a transcription generated automatically.](img/quick_start/transcribe_one_page.gif "Transcribing a document with a model creates a new transcription version named after the model.")
+![image: animation showing the process to apply a recognition model to a document. At the end, we show that the page now displays a transcription generated automatically.](img/predict/predict_transcription_page.gif "Transcribing a document with a model creates a new transcription version named after the model.")
 
 !!! Note "Where is the transcription?"
     When you click on "Edit" after transcribing a document for the first time, you may not see a text at first: it is because you are, by default, viewing the "manual" transcription version. You need to [switch the displayed transcription version](transcribe.md#transcription-versions) to the one generated during the transcription in order to see the generated text.
@@ -153,7 +153,9 @@ Once the task is over, it is possible to see the result by clicking on the "Edit
 
 ## Manually correct the segmentation and the transcription
 
-Let's look at the result of our automatic segmentation and transcription. Click on the "Edit" button and make sure to activate the "Segmentation" (++ctrl+3++) and "Transcription" (++ctrl+4++) panels. You can deactivate the other panels. <!-- todo: add a link to an overview description of the panels -->
+Let's look at the result of our automatic segmentation and transcription. Click on the "Edit" button: the editor opens with the image on the left. Use the "Change Panel" menu to display the "Segmentation" panel and the "Transcription" panel (see [the description of the panels](terminology.md#edition-panels)).
+
+![image: animation showing how to open the editor and look at the segmentation and the transcription of a page](img/quick_start/view_segmentation_results.gif "Opening the editor to look at the result of the segmentation and transcription")
 
 In the image below, we see that one line was incorrectly segmented (therefore its transcription is incomplete) and a total of eight segments contains incorrect transcriptions. We highlighted the errors in red.
 
@@ -208,7 +210,7 @@ First, let's use the segmentation panel to control the order of the lines. We on
 
 ![image: animation showing how to check the order of the lines in the segmentation panel.](img/quick_start/check_line_order.gif "Checking the order of the lines")
 
-If you need to fix the order of the line, you can check the documentation [here](segment.md#reordering).
+If you need to fix the order of the line, you can check the documentation [here](segment.md#reordering-lines).
 
 Now, let's click on the first line, in the ["Transcription" panel](transcribe.md#editing-with-the-transcription-panel), and use the interface to correct the text. Pressing ++enter++ allows us to save the modification and move to the next segment of text.
 
