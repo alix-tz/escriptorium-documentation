@@ -98,7 +98,8 @@ def add_region(page, cfg):
     a.wait(800)
     a.click(S.ADD_REGIONS)
     a.wait(500)
-    _draw(page, a, [(298, 485), (398, 510)])   # opposite corners of the missing caption region
+    a.click_xy(298, 485)                       # one corner...
+    a.click_xy(398, 510)                       # ...and the opposite corner
     a.wait(2000)
 
 
@@ -112,7 +113,8 @@ def draw_all_regions(page, cfg):
     for corners in ([(274, 443), (415, 474)],
                     [(298, 485), (398, 510)],
                     [(166, 510), (527, 636)]):
-        _draw(page, a, corners)
+        a.click_xy(*corners[0])                 # one corner...
+        a.click_xy(*corners[1])                 # ...then the opposite one
         a.wait(900)
         a.press("Escape")                       # finish this region before starting the next
         a.wait(700)
@@ -378,3 +380,7 @@ def line_order(page, cfg):
     a.wait(500)                                 # hover the drop position
     page.mouse.up()
     a.wait(2200)
+
+
+def bounding_boxes_drawing(page, cfg):
+    draw_all_regions(page, cfg)

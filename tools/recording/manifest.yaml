@@ -52,3 +52,4 @@ segment/create_text_regions_ontology.gif: editor:create_text_regions_ontology
 segment/labeling_text_regions.gif: editor:labeling_text_regions
 transcribe/line_order.gif: editor:line_order
 segment/line_order.gif: editor:line_order
+segment/bounding_boxes_drawing.gif: editor:bounding_boxes_drawing
