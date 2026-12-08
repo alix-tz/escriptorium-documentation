@@ -84,3 +84,9 @@ annotate/ontology.png: shots:ontology_annotations
 annotate/ontology_overview.png: shots:ontology_overview
 search/search_results.png: shots:search_results
 quick_start/segment_config_lines.png: shots:segment_dialog
+segment/text_regions_segmentation.png: shots:text_regions
+segment/baseline.png: shots:baseline_mask
+transcribe/by_hand_2.gif: editor:by_hand_text_panel
+transcribe/correction_2.gif: editor:correct_text_panel
+transcribe/text_panel.png: shots:text_panel_shot
+transcribe/transcription_panel.png: shots:transcription_panel_shot

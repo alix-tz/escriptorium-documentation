@@ -564,3 +564,36 @@ def keyboard_import(page, cfg):
     a.wait(1200)
     a.click(page.get_by_role("button", name="Go back to keyboards"))
     a.wait(2000)
+
+
+# ---------------- Text panel editing (transcribe.md) ----------------
+def by_hand_text_panel(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _text_panel(page, a)
+    from ..widgets import choose
+    choose(page, a, page.locator("select").filter(has=page.locator("option", has_text="manual")).last, "manual")
+    a.wait(1200)
+    a.click_xy(900, 194)                                   # first (empty) line
+    a.wait(800)
+    page.keyboard.type("MORNING DRESS.", delay=40 * cfg.get("pace", 1.0))
+    a.press("Enter")
+    a.wait(500)
+    page.keyboard.type("FIG. CCXLIII.", delay=40 * cfg.get("pace", 1.0))
+    a.wait(800)
+    a.click_xy(500, 300)                                   # click outside: the edits are saved
+    a.wait(1800)
+
+
+def correct_text_panel(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _text_panel(page, a)
+    a.move_to_xy(975, 311)                                 # the word with the recognition mistake ("gokd")
+    a.wait(500)
+    page.mouse.dblclick(975, 311)
+    a.wait(600)
+    page.keyboard.type("gold", delay=90 * cfg.get("pace", 1.0))
+    a.wait(800)
+    a.click_xy(500, 300)
+    a.wait(1800)

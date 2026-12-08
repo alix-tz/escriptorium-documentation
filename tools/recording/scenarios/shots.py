@@ -65,3 +65,44 @@ def segment_dialog(page, cfg):
     page.locator(S.MODAL).get_by_label("Lines").click()
     a.wait(800)
     page.mouse.move(1270, 710)
+
+
+def _editor(page, cfg):
+    from ..fixtures import reset_editor_doc
+    d, p = reset_editor_doc(cfg)
+    a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
+    page.wait_for_timeout(2500)
+    return a
+
+
+def text_regions(page, cfg):
+    """Segmentation panel with several typed text regions."""
+    a = _editor(page, cfg)
+    page.mouse.move(1270, 710)
+    a.wait(500)
+
+
+def baseline_mask(page, cfg):
+    """Zoom on one line: baseline and mask."""
+    a = _editor(page, cfg)
+    a.move_to_xy(340, 570)
+    for _ in range(5):
+        page.mouse.wheel(0, -300)
+        page.wait_for_timeout(300)
+    a.wait(800)
+    page.mouse.move(1270, 710)
+
+
+def text_panel_shot(page, cfg):
+    from .editor import _text_panel
+    a = _editor(page, cfg)
+    _text_panel(page, a)
+    page.mouse.move(1270, 710)
+
+
+def transcription_panel_shot(page, cfg):
+    a = _editor(page, cfg)
+    a.click(page.get_by_role("button", name="Change Panel").last)
+    a.click(page.get_by_text("Transcription", exact=True).locator("visible=true").first)
+    a.wait(1500)
+    page.mouse.move(1270, 710)
