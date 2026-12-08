@@ -22,3 +22,52 @@ def view_segmentation_results(page, cfg):
     a.wait(800)
     a.click(S.LINE_NUMBERS)
     a.wait(1800)
+
+
+# ---------- editing on the "Editor demo" fixture (restored off-camera before each run) ----------
+def _fixture(page, cfg):
+    from ..fixtures import reset_editor_doc
+    d, p = reset_editor_doc(cfg)
+    a = start(page, cfg, f"/document/{d}/part/{p}/edit/")
+    page.wait_for_timeout(2000)
+    return a
+
+
+def _zoom(page, a, x=340, y=570, steps=3):
+    a.move_to_xy(x, y)
+    for _ in range(steps):
+        page.mouse.wheel(0, -300)
+        page.wait_for_timeout(300)
+    a.wait(800)
+
+
+def _tap(page, a, x, y):
+    """A click that the canvas editor registers (it needs a short press)."""
+    a.move_to_xy(x, y)
+    page.mouse.down()
+    a.wait(90)
+    page.mouse.up()
+    a.wait(500)
+
+
+def _draw(page, a, points):
+    a.move_to_xy(*points[0])
+    page.mouse.down()
+    for x, y in points[1:]:
+        page.mouse.move(x, y, steps=int(25 * a.pace))
+    page.mouse.up()
+    a.wait(700)
+
+
+def fix_baseline_by_redrawing(page, cfg):
+    a = _fixture(page, cfg)
+    _zoom(page, a)
+    # the line "ends falling down..." sits at y=573 after zooming
+    _tap(page, a, 330, 573)                    # select its baseline
+    a.wait(800)
+    page.keyboard.press("Delete")
+    a.wait(1500)
+    a.click(S.ADD_LINES)                       # line drawing tool
+    a.wait(500)
+    _draw(page, a, [(118, 573), (350, 572), (582, 572)])
+    a.wait(1800)

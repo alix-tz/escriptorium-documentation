@@ -1,0 +1,67 @@
+"""Editor fixture: a throw-away document ("Editor demo") whose single page is a copy of Demo poem's page 3
+(regions, lines, transcription). Editor scenarios change it freely; `reset_editor_doc` puts it back
+(off-camera) before every run, so each GIF starts from the same state."""
+import io
+import os
+
+from .seed import PROJECT, api, login, results
+
+EDITOR_DOC = "Editor demo"
+SOURCE_DOC, SOURCE_PART = "Demo poem", 3
+LAYER = "pp-ocr medium"
+
+
+def _session(cfg):
+    base = cfg["base_url"].rstrip("/")
+    return base, login(base, os.environ.get("ESCRIPTORIUM_USER", cfg["username"]),
+                       os.environ.get("ESCRIPTORIUM_PASSWORD", cfg["password"]))
+
+
+def reset_editor_doc(cfg):
+    """Return (document pk, part pk) of a freshly restored editor fixture."""
+    base, s = _session(cfg)
+    docs = results(api(s, base, "get", "documents/?page_size=100"))
+    src = next(d for d in docs if d["name"] == SOURCE_DOC)["pk"]
+    proj = next(p for p in results(api(s, base, "get", "projects/?page_size=100")) if p["name"] == PROJECT)
+    doc = next((d for d in docs if d["name"] == EDITOR_DOC), None) or api(s, base, "post", "documents/", json={
+        "name": EDITOR_DOC, "project": proj["slug"], "main_script": "Latin", "read_direction": "ltr"})
+    d = doc["pk"]
+
+    # source page
+    sp = api(s, base, "get", f"documents/{src}/parts/{SOURCE_PART}/")
+    blocks = results(api(s, base, "get", f"documents/{src}/parts/{SOURCE_PART}/blocks/?page_size=500"))
+    lines = results(api(s, base, "get", f"documents/{src}/parts/{SOURCE_PART}/lines/?page_size=500"))
+    trs = results(api(s, base, "get", f"documents/{src}/parts/{SOURCE_PART}/transcriptions/?page_size=2000"))
+    src_layers = {t["pk"]: t["name"] for t in results(api(s, base, "get", f"documents/{src}/transcriptions/"))}
+
+    # (re)create the single page
+    for p in results(api(s, base, "get", f"documents/{d}/parts/?page_size=100")):
+        api(s, base, "delete", f"documents/{d}/parts/{p['pk']}/")
+    img = s.get(base + sp["image"]["uri"]).content
+    part = api(s, base, "post", f"documents/{d}/parts/",
+               files={"image": (sp["filename"], io.BytesIO(img), "image/jpeg")}, data={"name": "Page 1", "typology": ""})
+    pp = part["pk"]
+
+    # layers of the editor doc
+    layers = {t["name"]: t["pk"] for t in results(api(s, base, "get", f"documents/{d}/transcriptions/"))}
+    for name in set(src_layers.values()) | {LAYER}:
+        if name not in layers:
+            layers[name] = api(s, base, "post", f"documents/{d}/transcriptions/", json={"name": name})["pk"]
+
+    bmap = {}
+    for b in sorted(blocks, key=lambda x: x["order"]):
+        nb = api(s, base, "post", f"documents/{d}/parts/{pp}/blocks/",
+                 json={"document_part": pp, "box": b["box"], "typology": b["typology"]})
+        bmap[b["pk"]] = nb["pk"]
+    lmap = {}
+    for l in sorted(lines, key=lambda x: x["order"]):
+        nl = api(s, base, "post", f"documents/{d}/parts/{pp}/lines/", json={
+            "document_part": pp, "baseline": l["baseline"], "mask": l["mask"],
+            "region": bmap.get(l["region"]), "typology": l.get("typology")})
+        lmap[l["pk"]] = nl["pk"]
+    for t in trs:
+        if t["line"] in lmap:
+            api(s, base, "post", f"documents/{d}/parts/{pp}/transcriptions/", json={
+                "line": lmap[t["line"]], "transcription": layers[src_layers[t["transcription"]]],
+                "content": t["content"], "graphs": t.get("graphs")})
+    return d, pp
