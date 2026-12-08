@@ -50,3 +50,5 @@ transcribe/correction.gif: editor:fix_transcription
 segment/default_text_regions.gif: editor:default_text_regions
 segment/create_text_regions_ontology.gif: editor:create_text_regions_ontology
 segment/labeling_text_regions.gif: editor:labeling_text_regions
+transcribe/line_order.gif: editor:line_order
+segment/line_order.gif: editor:line_order

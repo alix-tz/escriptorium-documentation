@@ -355,3 +355,26 @@ def labeling_text_regions(page, cfg):
     a.wait(1000)
     a.click_xy(186, 190)                        # toggle region labels to see the type on the page
     a.wait(2500)
+
+
+def line_order(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    a.click(page.get_by_role("button", name="Change Panel").last)       # right panel: switch to Text / Line Ordering
+    a.click(page.get_by_text("Text / Line Ordering", exact=True))
+    a.wait(1500)
+    a.click(S.LINE_NUMBERS)                                             # show the order on the page too
+    a.wait(800)
+    a.click_xy(988, 153)                                                # toggle sorting mode
+    a.wait(1200)
+    rows = page.locator(".sortmode > *")
+    src, dst = rows.nth(5).bounding_box(), rows.nth(4).bounding_box()   # drag line 6 above line 5
+    x, y0, y1 = src["x"] + 120, src["y"] + src["height"] / 2, dst["y"] + 4
+    a.move_to_xy(x, y0)
+    page.mouse.down()
+    page.mouse.move(x, y0 - 8, steps=4)         # the browser starts a drag after a few pixels
+    a.wait(250)
+    page.mouse.move(x, y1, steps=int(30 * a.pace))
+    a.wait(500)                                 # hover the drop position
+    page.mouse.up()
+    a.wait(2200)
