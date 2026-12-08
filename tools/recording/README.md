@@ -36,6 +36,21 @@ python -m tools.recording --check              # find scenarios broken by UI cha
 `--check` writes no files but **actions still run** (they start real tasks). Scenarios that depend on
 each other run in manifest order (segment -> regions -> transcribe).
 
+## Trimming idle moments
+
+Recordings are post-processed to cut stretches where nothing moves (no pointer, no page change), keeping a
+short hold (`gif.trim_static` in `config.yaml`). The same step works on any existing GIF:
+
+```sh
+python -m tools.recording.trim_static docs/img/predict/*.gif --dry-run   # report only
+python -m tools.recording.trim_static docs/img/predict/*.gif             # in place
+python -m tools.recording.trim_static a.gif -o b.gif --hold 0.4 --min-freeze 0.5
+```
+
+A frame counts as still when no pixel changed by more than `--threshold` (default 30/255) since the previous
+frame; the maximum is used, not the mean, so a lone pointer or typed character counts as movement.
+Re-trimming an already trimmed GIF is cheap but re-quantises colours; prefer re-recording for final output.
+
 ## Extending
 
 - Add the output path and `module:function` to `manifest.yaml`.

@@ -20,6 +20,8 @@ from pathlib import Path
 import yaml
 from playwright.sync_api import sync_playwright
 
+from . import trim_static
+
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 
@@ -47,12 +49,18 @@ CURSOR_JS = """
 """
 
 
-def to_gif(video, out, fps, width, trim=0.0):
+def to_gif(video, out, fps, width, trim=0.0, static=None):
+    """video -> gif. Drops the page-load lead-in (`trim` s) and, if `static` is a dict of
+    trim_static options, every stretch where nothing moves (see trim_static.py)."""
     palette = Path(video).with_suffix(".png")
-    flt = f"fps={fps},scale={width}:-1:flags=lanczos"
+    ranges = [(0.0, trim)] if trim > 0 else []
+    if static is not None:
+        ranges += trim_static.cuts(video, **static)[0]
+    flt = f"{trim_static.select_filter(ranges, fps)},scale={width}:-1:flags=lanczos"
     run = lambda *a: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
-    run("-ss", f"{trim:.2f}", "-i", str(video), "-vf", f"{flt},palettegen=stats_mode=diff:max_colors=96", str(palette))
-    run("-ss", f"{trim:.2f}", "-i", str(video), "-i", str(palette), "-lavfi", f"{flt}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", str(out))
+    run("-i", str(video), "-vf", f"{flt},palettegen=stats_mode=diff:max_colors=96", str(palette))
+    run("-i", str(video), "-i", str(palette), "-lavfi",
+        f"{flt}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", str(out))
 
 
 def logged_in_state(browser, cfg):
@@ -146,7 +154,9 @@ def main():
                 # cut the page-load lead-in: keep only a short lead before the first ready page
                 lead = cfg.get("lead_in", 0.4)
                 trim = max(0.0, cfg["_ready"] - cfg["_t0"] - lead) if cfg.get("_ready") else 0.0
-                to_gif(video, dest, cfg["gif"]["fps"], cfg["gif"]["width"], trim)
+                static = cfg["gif"].get("trim_static")
+                to_gif(video, dest, cfg["gif"]["fps"], cfg["gif"]["width"], trim,
+                       static={} if static is True else (static or None))
                 if dest.stat().st_size > cfg["gif"]["max_bytes"]:
                     print(f"warn  {rel} is {dest.stat().st_size // 1024} kB")
         browser.close()
