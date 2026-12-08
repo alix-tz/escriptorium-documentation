@@ -499,3 +499,68 @@ def remove_text_annotation(page, cfg):
     a.wait(1500)
     a.click_xy(754, 380)                                  # the trash-can icon
     a.wait(2200)
+
+
+# ---------------- virtual_keyboard.md ----------------
+def _keyboard_on(page, a):
+    _text_panel(page, a)
+    a.click_xy(1217, 153)                                  # the keyboard button of the panel
+    a.wait(800)
+    a.click_xy(900, 288)                                   # click in a line: the keyboard appears
+    a.wait(1500)
+
+
+def keyboard_toggle(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _keyboard_on(page, a)
+    a.wait(1500)
+
+
+def _keyboard_manager(page, a):
+    _keyboard_on(page, a)
+    a.click(page.get_by_text("Manage keyboards"))
+    a.wait(1200)
+
+
+def keyboard_create(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _keyboard_manager(page, a)
+    a.click(page.get_by_text("Create a new keyboard"))
+    a.wait(1200)
+    a.click(page.get_by_role("button", name="Edit").last)
+    a.wait(1200)
+    a.click_xy(370, 269)                                   # keyboard name
+    page.keyboard.press("End")
+    page.keyboard.press("Shift+Home")
+    page.keyboard.type("Ligatures", delay=60 * cfg.get("pace", 1.0))
+    a.click(page.get_by_role("button", name="Save"))
+    a.wait(800)
+    for xy, value in (((311, 387), "2"), ((471, 387), "4")):     # rows and columns
+        a.click_xy(*xy)
+        page.keyboard.press("End")
+        page.keyboard.press("Backspace")
+        page.keyboard.type(value, delay=80 * cfg.get("pace", 1.0))
+        a.wait(500)
+    a.wait(800)
+    a.click_xy(258, 330)                                   # first key
+    a.wait(1200)
+    page.screenshot(path="tools/recording/.cache/probe/k5.png")
+    a.wait(500)
+
+
+def keyboard_import(page, cfg):
+    a = _fixture(page, cfg)
+    a.wait(600)
+    _keyboard_manager(page, a)
+    a.click(page.get_by_role("button", name="Import a keyboard"))
+    a.wait(1000)
+    with page.expect_file_chooser() as fc:
+        a.click_xy(408, 302)                               # "Choose a file..."
+    fc.value.set_files("tools/recording/.cache/assets/medieval_keyboard.json")
+    a.wait(1000)
+    a.click_xy(872, 302)                                   # Import
+    a.wait(1200)
+    a.click(page.get_by_role("button", name="Go back to keyboards"))
+    a.wait(2000)

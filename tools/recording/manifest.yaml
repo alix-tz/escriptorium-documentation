@@ -76,3 +76,6 @@ collaborate/escriptorium_collaborate_share_document.gif: collaborate:share_docum
 users/login_logout.gif: users:login_logout
 users/review_edit_profile.gif: users:review_edit_profile
 users/invite.gif: users:invite
+keyboard/toggle.gif: editor:keyboard_toggle
+keyboard/create.gif: editor:keyboard_create
+keyboard/import.gif: editor:keyboard_import
