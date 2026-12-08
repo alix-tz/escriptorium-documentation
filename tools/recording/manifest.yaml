@@ -101,3 +101,5 @@ search/search_homepage.png: shots:search_homepage
 search/search_document.png: shots:search_document
 train/models_list.png: shots:models_list
 segment/overview_panel.png: shots:overview_panel
+export/my_exports.png: shots:my_exports
+export/escriptorium_export_model.png: shots:models_list

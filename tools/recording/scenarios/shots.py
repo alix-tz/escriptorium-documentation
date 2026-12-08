@@ -223,3 +223,7 @@ def annotation_panel_shot(page, cfg):
     a.click(page.get_by_text("Image Annotation", exact=True).locator("visible=true").first)
     a.wait(2000)
     page.mouse.move(1270, 710)
+
+
+def my_exports(page, cfg):
+    _shot(page, cfg, "/downloads/", "text=My Exports")

@@ -29,7 +29,7 @@ eScriptorium allows users to export annotations (segmentation and transcription)
 
 The exporting feature is located in the "Images" page (also accessible at `{base_url}/document/{document-id}/images/`), inside an eScriptorium document.  
 
-Select the relevant document-parts by ticking their checkboxes, then click on the "Export" button, next to the "Import" button. A pop-up box then appears. It allows to set four parameters for the export.
+Select the relevant document-parts by ticking their round checkboxes, then click on the "Export" button of the action bar that appears at the top of the page. A pop-up box then appears. It allows to set the parameters of the export: the transcription, the file format, whether to include the images or the characters, and the region types to keep.
 
 !!! Tip
     You can select multiple documents at once by pressing the ++shift++ key.
@@ -38,7 +38,7 @@ Select the relevant document-parts by ticking their checkboxes, then click on th
 
 ### Select the transcription version
 
-In the first drop-down menu, you can select which transcription version is to be exported.  
+In the "Transcription" drop-down menu, you can select which transcription version is to be exported.  
 
 !!! Note
     - Manual transcriptions are registered as the **manual** version.
@@ -55,7 +55,7 @@ In the first drop-down menu, you can select which transcription version is to be
 
 ### Select the output format
 
-In the second drop-down menu, you can select between three output formats:
+In the "File Format" drop-down menu, you can select between three output formats:
 
 - Text for plain text  
 - PAGE for [PAGE XML](http://www.primaresearch.org/publications/ICPR2010_Pletschacher_PAGE)
@@ -70,6 +70,10 @@ You can include the images corresponding to the selected document-parts by ticki
 As mentioned in the export pop-up box, and depending on the images' size, including images in the export can significantly increase the time to produce and download the export.
 
 ![image: Ticking the checkbox for including images in the export](img/export/escriptorium_export_include_images.gif "Checking the box to include images in the export.")
+
+### Include characters
+
+Ticking "Include Characters" adds the character-level data (such as the confidence of each character) to the export. This data is only present for transcriptions coming from automatic recognition and is invalidated by manual edition.
 
 ### Include or exclude certain region types or lines
 
@@ -101,6 +105,12 @@ When exporting plain text, clicking on "Download" will redirect you to a new URL
 !!! Tip
     If you plan on doing several exports, we recommend to close the green message-box after each export (after downloading the file of course).  
 
+### Download an archive of the selected pages
+
+The "..." button of the action bar (next to "Export") offers a "Download Archive" entry. It prepares an archive of the selected pages that you can download from the [My Exports](#find-previous-exports) page, as soon as it is ready.
+
 ### Find previous exports
 
-Each export is provided a unique permanent link. You can save it, for example to automatically re-download it later without having to set the whole export again but it is also possible to find the links to all your previous exports in the [Profile page, under the "Files" tab](users.md#review-and-edit-your-profile).
+Each export is provided a unique permanent link. You can save it, for example to automatically re-download it later without having to set the whole export again but it is also possible to find the links to all your previous exports on the "My Exports" page (`{base_url}/downloads/`, also reachable from the [Profile settings, under the "Files" tab](users.md#review-and-edit-your-profile)). The page lists the label, type, size, creation and expiration dates and the number of downloads of each export, with a "Download" and a "Delete" button. Exports are deleted automatically after a number of days that you can set in your profile settings (30 by default; 0 disables the automatic clean-up).
+
+![image: The My Exports page](img/export/my_exports.png "The My Exports page lists your previous exports.")
