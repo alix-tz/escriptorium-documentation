@@ -67,3 +67,6 @@ tags/change_tag_color_or_text.gif: tags:change_tag_color_or_text
 tags/delete_a_tag.gif: tags:delete_a_tag
 search/query_from_search_bar.gif: search:query_from_search_bar
 search/search_document_tlevels.gif: search:search_scope
+train/train_recognizer.gif: train:train_recognizer
+train/train_segmenter.gif: train:train_segmenter
+train/monitor_models_list.gif: train:monitor_models_list

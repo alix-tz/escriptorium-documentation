@@ -131,3 +131,16 @@ def reset_tags_project(cfg, with_tags=False):
             if names:
                 api(s, base, "patch", f"documents/{d['pk']}/", json={"tags": [tags[n] for n in names]})
     return proj["slug"], [d["pk"] for d in docs]
+
+
+TRAIN_MODELS = ("Fashion recognizer", "Fashion segmenter")
+
+
+def reset_training(cfg):
+    """Off-camera: remove saved collections and the models created by the training scenarios."""
+    base, s = _session(cfg)
+    for c in results(api(s, base, "get", "collections/?page_size=100")):
+        api(s, base, "delete", f"collections/{c['id']}/")
+    for m in results(api(s, base, "get", "models/?page_size=100")):
+        if m["name"] in TRAIN_MODELS:
+            api(s, base, "delete", f"models/{m['pk']}/")
