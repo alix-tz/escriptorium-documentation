@@ -1,0 +1,27 @@
+# Compose override for the throwaway documentation stack: adds Elasticsearch 8 (needed by the search GIFs)
+# and switches search on in the web/celery services. Used by setup.sh:
+#   docker compose -p escdocs -f <escriptorium>/docker-compose.yml -f tools/recording/demo-stack.override.yml up -d
+x-search: &search
+  DISABLE_ELASTICSEARCH: "false"
+  ELASTICSEARCH_URL: http://es:9200
+
+services:
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+  web:
+    environment: *search
+    depends_on: [es]
+  celery-main:
+    environment: *search
+  celery-low-priority:
+    environment: *search
+  celery-gpu:
+    environment: *search
+  celery-live:
+    environment: *search
+  celery-intensive-inference:
+    environment: *search

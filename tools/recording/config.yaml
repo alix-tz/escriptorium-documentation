@@ -5,9 +5,9 @@ password: docs-demo-password   # created by seed_user.py (demo instance only)
 viewport: {width: 1280, height: 720}
 gif:
   fps: 12
-  width: 800
+  width: 1280
   trim_static: true      # cut moments where nothing moves; or a dict of options (see trim_static.py)
-  max_bytes: 3500000     # warn above this size
+  max_bytes: 9000000     # warn above this size
 output_root: docs/img
 pace: 1.6                # >1 = slower pointer, typing and pauses
 # Model files to upload in the import-model scenarios (override with ESCRIPTORIUM_MODELS_DIR).

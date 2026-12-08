@@ -33,11 +33,3 @@ def choose(page, a, select, label):
     page.evaluate("() => document.getElementById('__fake_select').remove()")
     select.select_option(label=label)
     a.wait(800)
-
-
-def export_select_partdocuments(page, cfg):
-    a = start(page, cfg, "/document/1/images/")
-    a.wait(300)
-    _select_cards(page, a, ["Page 1 -", "Page 2 -"])
-    _bar_action(page, a, "Export")
-    a.wait(1500)

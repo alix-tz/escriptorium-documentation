@@ -102,3 +102,11 @@ def export_download(page, cfg):
         a.click(link.first)
     dl.value.save_as(dest)
     a.wait(1500)
+
+
+def export_select_partdocuments(page, cfg):
+    a = start(page, cfg, "/document/1/images/")
+    a.wait(300)
+    _select_cards(page, a, ["Page 1 -", "Page 2 -"])
+    _bar_action(page, a, "Export")
+    a.wait(1500)

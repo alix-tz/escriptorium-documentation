@@ -3,6 +3,39 @@
 Regenerates the GIFs/PNGs in `docs/img/` by driving a running eScriptorium instance with
 Playwright and converting the video with ffmpeg. Re-run it after each release.
 
+## 0. Quick start: one script
+
+```sh
+tools/recording/setup.sh
+```
+
+Needs `docker` (with the compose plugin), `ffmpeg`, `python3`, `curl` and a checkout of eScriptorium
+(default `~/dev/escriptorium`, with its `variables.env`). It is idempotent, so re-run it after a reboot or a release.
+It:
+
+1. checks the prerequisites;
+2. creates `tools/recording/.venv` with Playwright, Chromium and the Python requirements;
+3. pulls the eScriptorium image (`ESCRIPTORIUM_TAG`, default `v26.10`) and tags it `latest`;
+4. starts the throwaway stack `escdocs` on <http://localhost:8080> with Elasticsearch
+   (`demo-stack.override.yml`);
+5. creates the demo accounts (`seed_user.py`), the Junicode font (`seed_font.py`, downloaded from GitHub) and the demo
+   project/images (`seed.py`);
+6. reports missing model files (see below);
+7. rebuilds the search index and checks that the recorder loads.
+
+Variables: `ESCRIPTORIUM_DIR`, `ESCRIPTORIUM_TAG`, `COMPOSE_PROJECT`, `BASE_URL`, `ESCRIPTORIUM_MODELS_DIR`,
+`ESCRIPTORIUM_FONTS_DIR`, `JUNICODE_URL`.
+
+**Models are the one manual step.** The script cannot fetch them for you: download `ppocrv6_medium.safetensors` and
+`dfine_ladas_medium.safetensors` with `htrmopo get <doi>` inside the web container and copy them to
+`~/escriptorium-demo-models/`. Only the model, predict and train GIFs need them.
+
+Then record with the venv: `source tools/recording/.venv/bin/activate && python -m tools.recording --list`.
+The full run takes about 30 minutes. Stop the stack with
+`docker compose -p escdocs -f <escriptorium>/docker-compose.yml -f tools/recording/demo-stack.override.yml stop`.
+
+The sections below describe the same steps by hand.
+
 ## 1. Start a throwaway demo instance (never your own data)
 
 From an eScriptorium checkout, using the **released image** (not the dev override, which
@@ -30,7 +63,7 @@ python -m tools.recording.seed                 # project + document with the dem
 
 Optional extras used by some scenarios:
 
-- **Search** (`search/` GIFs and screenshots): add an Elasticsearch 8 service to the demo stack (single node,
+- **Search** (`search/` GIFs and screenshots; `demo-stack.override.yml` already does this): add an Elasticsearch 8 service to the demo stack (single node,
   `xpack.security.enabled=false`) and set `DISABLE_ELASTICSEARCH=false` and `ELASTICSEARCH_URL=http://es:9200` on the
   `web` and `celery` services. The index is rebuilt before each search scenario with `search_index_cmd`
   (`manage.py index`).
