@@ -11,7 +11,7 @@ In this section, we offer a short tutorial whose goal is to get you acquainted w
 First of all, you need to make sure that you [possess an account](FAQ.md#how-can-i-have-an-escriptorium-account) either on a local installation of eScriptorium or on an online server. Then you can follow the instructions below:
 
 !!! Note "Two interfaces"
-    This tutorial describes the new interface, which is the default for new accounts. The screenshots and animations were taken in the legacy interface and may look slightly different. See [Two interfaces](index.md#two-interfaces).
+    This tutorial describes the new interface, which is the default for new accounts. The screenshots and animations show this new interface. See [Two interfaces](index.md#two-interfaces).
 
 [TOC]
 

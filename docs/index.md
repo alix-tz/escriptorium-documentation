@@ -22,7 +22,7 @@ eScriptorium currently offers two versions of its user interface:
 - the **new interface**, which is the default for new accounts;
 - the **legacy interface**, which you can switch to from your profile: go to "Profile" → "Profile Settings", and in the "Information" tab tick the "Legacy mode" checkbox. Unticking it brings you back to the new interface.
 
-Some features exist only in one of the two interfaces. Many screenshots and animations in this documentation were taken in the legacy interface and have not been replaced yet: button positions and labels may differ slightly in the new interface. Where the difference matters, the text says so.
+Some features exist only in one of the two interfaces. The screenshots and animations of this documentation were taken in eScriptorium v26.10, in the interface that the section describes: the new one in most pages, the legacy one in the sections written for it. Where the two interfaces differ, the text says so.
 
 ## Quick start 🚀
 
