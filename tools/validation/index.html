@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>GIF validation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,sans-serif;display:flex;height:100vh;color:#1d2230;background:#f4f5f7}
+#side{width:340px;border-right:1px solid #d6d9e0;background:#fff;display:flex;flex-direction:column}
+#top{padding:10px;border-bottom:1px solid #e3e5eb}#top h1{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between}
+#top a{font-weight:400;font-size:13px}
+select,input,textarea,button{font:inherit}select,input[type=search]{width:100%;padding:5px;margin-top:4px}
+#bar{display:flex;height:6px;margin-top:8px;border-radius:3px;overflow:hidden;background:#e3e5eb}
+#list{overflow:auto;flex:1}.row{padding:7px 10px;border-bottom:1px solid #f0f1f4;cursor:pointer;display:flex;gap:8px;align-items:center}
+.row:hover{background:#f4f7ff}.row.sel{background:#e3ecff}.row .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:#c5c9d3}
+.approved{background:#2e9e5b}.needs_work{background:#e8a317}.rejected{background:#d64545}.pending{background:#c5c9d3}
+.tag{font-size:10px;padding:1px 5px;border-radius:8px;background:#e6edff;color:#2c4a9a}.tag.old{background:#f1e6d6;color:#8a5a1d}.tag.stale{background:#fde8e8;color:#a33}
+#main{flex:1;overflow:auto;padding:16px 22px}
+#cmp{display:flex;gap:16px;flex-wrap:wrap}.pane{flex:1;min-width:320px;background:#fff;border:1px solid #d6d9e0;border-radius:8px;padding:8px}
+.pane h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;color:#667}.pane img{max-width:100%;display:block;border:1px solid #eee}
+.meta{color:#556;font-size:13px;margin:6px 0}.refs{background:#fff;border:1px solid #d6d9e0;border-radius:8px;padding:8px 12px;margin:12px 0}
+.refs div{margin:4px 0}.actions{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+button{padding:8px 14px;border:1px solid #bbc;border-radius:6px;background:#fff;cursor:pointer}
+button.a{background:#2e9e5b;color:#fff;border-color:#2e9e5b}button.n{background:#e8a317;color:#fff;border-color:#e8a317}button.r{background:#d64545;color:#fff;border-color:#d64545}
+textarea{width:100%;height:70px;padding:6px;border:1px solid #bbc;border-radius:6px}kbd{background:#0002;border-radius:3px;padding:0 4px;font-size:11px}
+#sheet img{max-width:100%;border:1px solid #ddd;border-radius:6px;margin-top:6px}.hint{color:#778;font-size:12px}
+</style></head><body>
+<div id="side"><div id="top"><h1>GIF validation <a href="/summary">Summary →</a></h1>
+<select id="filter"><option value="all">All GIFs</option><option value="todo" selected>To review (referenced, pending)</option>
+<option value="regen">Regenerated</option><option value="pending">Pending</option><option value="approved">Approved</option>
+<option value="needs_work">Needs work</option><option value="rejected">Rejected</option><option value="old">Still old UI</option>
+<option value="unref">Unreferenced</option></select><input type="search" id="q" placeholder="Search path / page…">
+<div id="bar"></div><div class="hint" id="count"></div></div><div id="list"></div></div>
+<div id="main"><p class="hint">Select a GIF on the left.</p></div>
+<script>
+let ITEMS=[],SEL=null;const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mb=b=>(b/1e6).toFixed(1)+' MB';
+const FILTERS={all:()=>true,todo:i=>i.refs.length&&i.verdict==='pending',regen:i=>i.regenerated,pending:i=>i.verdict==='pending',
+ approved:i=>i.verdict==='approved',needs_work:i=>i.verdict==='needs_work',rejected:i=>i.verdict==='rejected',
+ old:i=>i.refs.length&&!i.regenerated&&!i.legacy,unref:i=>!i.refs.length};
+function visible(){const q=$('#q').value.toLowerCase(),f=FILTERS[$('#filter').value];
+ return ITEMS.filter(i=>f(i)&&(!q||i.path.toLowerCase().includes(q)||i.refs.some(r=>r.page.includes(q))));}
+function renderList(){const v=visible();$('#count').textContent=v.length+' shown of '+ITEMS.length;
+ $('#list').innerHTML=v.map(i=>`<div class="row ${i.path===SEL?'sel':''}" data-p="${esc(i.path)}"><span class="dot ${i.verdict}"></span>
+ <span class="n" title="${esc(i.path)}">${esc(i.path)}</span>${i.regenerated?'<span class="tag">new</span>':''}${i.stale?'<span class="tag stale">changed</span>':''}${!i.refs.length?'<span class="tag old">unused</span>':''}</div>`).join('');
+ const t=ITEMS.length||1,c=k=>ITEMS.filter(i=>i.verdict===k).length;
+ $('#bar').innerHTML=['approved','needs_work','rejected'].map(k=>`<div class="${k}" style="width:${100*c(k)/t}%"></div>`).join('');}
+function renderMain(){const i=ITEMS.find(x=>x.path===SEL);if(!i)return;const bust='?t='+i.mtime;
+ $('#main').innerHTML=`<h2 style="margin:0">${esc(i.path)} <span class="dot ${i.verdict}" style="display:inline-block"></span></h2>
+ <div class="meta">${mb(i.size)} · ${i.width||'?'}×${i.height||'?'} · ${i.duration||'?'} s ${i.size>3.5e6?'· <b style="color:#c33">over size budget</b>':''}${i.stale?' · <b style="color:#a33">re-recorded since your last review</b>':''}${i.regenerated?' · recorded by tools/recording':' · <b>not produced by the recorder (old UI?)</b>'}</div>
+ <div id="cmp"><div class="pane"><h3>New (working tree)</h3><img src="/gif/${encodeURI(i.path)}${bust}"></div>
+ ${i.has_old?`<div class="pane"><h3>Before (git base)</h3><img src="/old/${encodeURI(i.path)}"></div>`:''}</div>
+ <div class="refs"><b>Used in</b>${i.refs.length?i.refs.map(r=>`<div><code>${esc(r.page)}:${r.line}</code> — ${esc(r.alt||'(no alt)')}${r.title?` <span class="hint">“${esc(r.title)}”</span>`:''}</div>`).join(''):'<div class="hint">Not referenced by any page.</div>'}</div>
+ <div class="actions"><button class="a" onclick="vote('approved')">Approve <kbd>A</kbd></button><button class="n" onclick="vote('needs_work')">Needs work <kbd>N</kbd></button>
+ <button class="r" onclick="vote('rejected')">Reject <kbd>R</kbd></button><button onclick="vote('pending')">Reset <kbd>U</kbd></button>
+ <button onclick="go(-1)">← Prev <kbd>K</kbd></button><button onclick="go(1)">Next <kbd>J</kbd></button><button onclick="sheet()">Frames <kbd>F</kbd></button></div>
+ <textarea id="note" placeholder="Note: what is wrong / what to re-record (saved with the verdict)">${esc(i.note)}</textarea>
+ <div class="hint">Verdict recorded: <b>${i.verdict}</b>. Re-record with <code>python -m tools.recording --gif ${esc(i.path)}</code></div><div id="sheet"></div>`;}
+async function load(){ITEMS=await (await fetch('/api/items')).json();if(!SEL&&visible()[0])SEL=visible()[0].path;renderList();renderMain();}
+async function vote(v){const i=ITEMS.find(x=>x.path===SEL);if(!i)return;
+ await fetch('/api/verdict',{method:'POST',body:JSON.stringify({path:SEL,verdict:v,note:$('#note').value})});
+ const cur=SEL,vis=visible().map(x=>x.path);const idx=vis.indexOf(cur);await load2();
+ if(v!=='pending'){const nxt=visible().map(x=>x.path);SEL=nxt.includes(cur)?cur:(nxt[Math.min(idx,nxt.length-1)]||cur);}
+ renderList();renderMain();}
+async function load2(){ITEMS=await (await fetch('/api/items')).json();}
+function go(d){const v=visible().map(x=>x.path),k=v.indexOf(SEL);const n=v[Math.max(0,Math.min(v.length-1,k+d))];if(n){SEL=n;renderList();renderMain();}}
+function sheet(){$('#sheet').innerHTML=`<div class="hint">1 frame per second, left→right, top→bottom</div><img src="/sheet/${encodeURI(SEL)}">`;}
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){SEL=r.dataset.p;renderList();renderMain();}});
+$('#filter').onchange=$('#q').oninput=()=>{renderList();};
+addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;
+ ({a:()=>vote('approved'),n:()=>vote('needs_work'),r:()=>vote('rejected'),u:()=>vote('pending'),j:()=>go(1),k:()=>go(-1),f:sheet}[e.key.toLowerCase()]||(()=>{}))();});
+load();
+</script></body></html>

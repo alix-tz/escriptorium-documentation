@@ -8,11 +8,11 @@ date: 2023-10-09
 
 # Segment with eScriptorium
 
-This section introduces the **segmentation panel** and some related features. The segmentation panel is [one of the panels available](terminology.md#edition-panels) in the "Edit" tab, once you are in a document (`{base_url}/document/{document-id}/images/`).
+This section introduces the **segmentation panel** and some related features. The segmentation panel is [one of the panels available](terminology.md#edition-panels) in the edition page of a document part (`{base_url}/document/{document-id}/part/{part-id}/edit/`).
 
-The segmentation panel is toggled by clicking on the "Segmentation" button at the top of the page (or by pressing ++control+3++).
+The segmentation panel is selected from the "Change Panel" menu at the top of a panel (or added next to the others with "Add Panel").
 
-![image: Activation of the segmentation panel in eScriptorium](img/segment/segmentation_panel.gif "The 3rd panel is used to manually edit the segmentation")
+![image: Activation of the segmentation panel in eScriptorium](img/segment/segmentation_panel.gif "The segmentation panel is used to manually edit the segmentation")
 
 ## Forewords on segmentation
 
@@ -39,7 +39,7 @@ Segmentation can result [from a prediction](predict.md#predict-the-segmentation)
 
 ## Region segmentation
 
-In the following example, we segmented and labeled the zones that bear a semantic role for our comprehension of the text. We are dealing with a poem, so we drew with eScriptorium bounding boxes around the page number (in blue), the title (in purple), and the stanzas (in green).
+In the following example, we segmented and labeled the zones that bear a semantic role for our comprehension of the text. The page comes from a fashion magazine of the early 19th century ("Gallery of Fashion"): we drew with eScriptorium bounding boxes around the title, the figure number and the paragraph of description.
 
 However, you could have decided to annotate the layout more precisely. For example, the printed page number on the top right corner could have been annotated too. It is up to you to decide how deep you want to go into the text regions segmentation, depending on your needs.
 
@@ -71,7 +71,7 @@ You can delete an active region by clicking on the red trashcan button, or by pr
 !!! tip
     All advanced features are described in a help window, just click on **`?`** in the Segmentation panel.  
 
-    You should also check [the shortcut page](shortcuts.md#edition-page---segmentation-panel) in this documentation!
+    You should also check [the shortcut page](shortcuts.md#edition-page-segmentation-panel) in this documentation!
 
 !!! note
     It is possible to create nested text regions or to have several regions overlapping. Note, however that this may cause strange behavior when you want to associate a series of lines to their corresponding regions, and above all that it is not possible to efficiently train a segmentation model to produce overlapping regions: currently kraken segmentation models are not able to assign more than one type to a pixel.
@@ -140,7 +140,7 @@ Other line manipulations include:
 !!! tip
     All advanced features are described in a help window, just click on **`?`** in the Segmentation panel.
 
-    You should also check [the shortcut page](shortcuts.md#edition-page---segmentation-panel) in this documentation!
+    You should also check [the shortcut page](shortcuts.md#edition-page-segmentation-panel) in this documentation!
 
 ### Draw the masks
 
@@ -153,13 +153,19 @@ eScriptorium asynchronously calculates the mask associated with each segment. Wh
 !!! warning "Don't fix the masks"
     Unless you have a good reason to, it is not recommended to manually modify the masks: it would be a tedious task and the risk of the modifications being overwritten by an automatic mask calculation is too high.
 
+## Overview panel
+
+The "Overview" panel (chosen from the "Change Panel" menu) lists every line and region of the current document part in a table, which is handy to check a segmentation or a transcription at a glance. The buttons at the top of the panel switch between regions and lines, show or hide the transcription and the tags column, and a filter field lets you search by type, ID or transcription. The pencil icon at the end of a row opens that line or region for editing.
+
+![image: The Overview panel next to the segmentation panel](img/segment/overview_panel.png "The Overview panel lists the lines and regions of the current element, with their type and transcription.")
+
 ## Reordering lines
 
 As mentioned above, regions and lines are ordered. The reading order of the text lines is calculated automatically as a background task (asynchronously). There are two ways to control the line order:
 
 - You can display the reading order of the lines on the “Segmentation” panel by clicking on the **Toggle ordering display** button or by pressing ++l++.
 
-- You can also use the “Text” panel (shortcut ++ctrl+5++) where the transcription will appear as a succession of lines. Each line is associated to a number, corresponding to the reading order.
+- You can also use the “Text / Line Ordering” panel (chosen from the "Change Panel" menu) where the transcription will appear as a succession of lines. Each line is associated to a number, corresponding to the reading order.
 
 Reading order doesn't affect the transcription task but it will affect how the text is exported. In some cases the reading order is crucial so you will want to control and correct it, while in other cases it is not important or not necessary.
 
@@ -192,34 +198,20 @@ Labeling lines and regions allows you to associate types to them. Labeling is ha
 
 ### Define the ontology
 
-The ontology panel is one of the tabs you can access when you are working in a document (also accessible via `{base_url}/document/{document-id}/ontology/`).
+The ontology is managed from the "Manage Ontology" dialog of the edition page (the button at the top-right corner of the page, next to the "information" button).
 
-Region types and lines types are defined in two different sections of the form.
+Region types, line types and part types are defined in different tabs of the dialog. The ontology belongs to a document: changing it does not affect the other documents.
 
-![image: Ontology tab](img/segment/ontology_tab.png "Illustration of the ontology tab.")
+![image: Ontology tab](img/segment/ontology_tab.png "The Ontology dialog, with its Region Types tab.")
 
-By default, eScriptorium documents are created with four active region types:
-
-- Commentary
-- Illustration
-- Main
-- Title
-
-And four inactive line types:
-
-- Correction
-- Main
-- Numbering
-- Signature
-
-You can use them or deactivate them to use your own. Simply check or uncheck the box next to a type to activate/deactivate it. Remember to click on the "Update" button to save the changes.
+By default, eScriptorium documents come with a list of default region types (based on the [SegmOnto](https://segmonto.github.io/) vocabulary, such as "MainZone", "DropCapitalZone" or "TitlePageZone") and default line types. You can use them or deactivate them to use your own. Simply check or uncheck the box next to a type to activate/deactivate it. Remember to click on the "Save" button to save the changes.
 
 ![image: Deactivating default text regions](img/segment/default_text_regions.gif "Modifying the text region ontology by deactivating default region types.")
 
 !!! note "More region/line types"
     When you import the segmentation/transcription [from XML files](import.md#import-segmentation-and-transcription), new region and line types are created automatically to match the ontology used in the imported documents.
 
-To create your own types, write the desired name for the new region in the dedicated field and then click on the **`+`** button. Again, remember to click on the "Update" button to save the changes.
+To create your own types, click on "Add New" in the "Custom Region Types" section, write the desired name for the new type and choose a color. Again, remember to click on the "Save" button to save the changes.
 
 ![image: Creating a custom ontology](img/segment/create_text_regions_ontology.gif "Adding region types to the text region ontology.")
 

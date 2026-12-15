@@ -1,0 +1,182 @@
+{
+  "export/escriptorium_export_download.gif": {
+    "mtime": 1796742018.247098,
+    "note": "",
+    "updated": "2026-12-08T16:11:26",
+    "verdict": "approved"
+  },
+  "export/escriptorium_export_format.gif": {
+    "mtime": 1796741901.9256861,
+    "note": "",
+    "updated": "2026-12-08T16:13:46",
+    "verdict": "approved"
+  },
+  "import/import_iiif.gif": {
+    "mtime": 1796741542.860503,
+    "note": "",
+    "updated": "2026-12-08T16:32:12",
+    "verdict": "approved"
+  },
+  "import/import_local_files.gif": {
+    "mtime": 1796741244.1585186,
+    "note": "",
+    "updated": "2026-12-08T16:31:55",
+    "verdict": "approved"
+  },
+  "import/import_mets.gif": {
+    "mtime": 1796742268.3020012,
+    "note": "",
+    "updated": "2026-12-08T16:31:45",
+    "verdict": "approved"
+  },
+  "import/import_models.gif": {
+    "mtime": 1796739808.442796,
+    "note": "",
+    "updated": "2026-12-08T15:24:39",
+    "verdict": "approved"
+  },
+  "import/import_pdf.gif": {
+    "mtime": 1796741272.6866126,
+    "note": "",
+    "updated": "2026-12-08T16:30:35",
+    "verdict": "approved"
+  },
+  "import/import_xml.gif": {
+    "mtime": 1796742301.7131221,
+    "note": "",
+    "updated": "2026-12-08T16:30:51",
+    "verdict": "approved"
+  },
+  "predict/go_to_task_monitoring.gif": {
+    "mtime": 1796740149.3859081,
+    "note": "Need a non-admin user",
+    "updated": "2026-12-08T15:37:13",
+    "verdict": "approved"
+  },
+  "predict/go_to_task_reports.gif": {
+    "mtime": 1796740161.5999484,
+    "note": "",
+    "updated": "2026-12-08T15:37:26",
+    "verdict": "approved"
+  },
+  "predict/predict_regions_dfine.gif": {
+    "mtime": 1796740865.2262697,
+    "note": "",
+    "updated": "2026-12-08T15:43:08",
+    "verdict": "approved"
+  },
+  "predict/predict_segmentation.gif": {
+    "mtime": 1796740832.886163,
+    "note": "Should be line and regions :)",
+    "updated": "2026-12-08T15:43:24",
+    "verdict": "approved"
+  },
+  "predict/predict_segmentation_page.gif": {
+    "mtime": 1796740346.4425583,
+    "note": "Show also how you can select multiple.",
+    "updated": "2026-12-08T15:38:05",
+    "verdict": "approved"
+  },
+  "predict/predict_transcription.gif": {
+    "mtime": 1796740898.0073779,
+    "note": "",
+    "updated": "2026-12-08T15:43:45",
+    "verdict": "approved"
+  },
+  "predict/predict_transcription_page.gif": {
+    "mtime": 1796740410.013768,
+    "note": "Show also how you can select multiple.",
+    "updated": "2026-12-08T15:35:43",
+    "verdict": "approved"
+  },
+  "quick_start/add_region.gif": {
+    "mtime": 1796747221.9155831,
+    "note": "",
+    "updated": "2026-12-08T17:33:05",
+    "verdict": "approved"
+  },
+  "quick_start/browsing_homepage_and_login.gif": {
+    "mtime": 1796739762.4726539,
+    "note": "",
+    "updated": "2026-12-08T15:25:31",
+    "verdict": "approved"
+  },
+  "quick_start/check_line_order.gif": {
+    "mtime": 1796747363.5721195,
+    "note": "",
+    "updated": "2026-12-08T17:33:10",
+    "verdict": "approved"
+  },
+  "quick_start/create_my_first_document.gif": {
+    "mtime": 1796745653.996535,
+    "note": "",
+    "updated": "2026-12-08T17:33:46",
+    "verdict": "approved"
+  },
+  "quick_start/create_my_first_project.gif": {
+    "mtime": 1796745585.6272624,
+    "note": "",
+    "updated": "2026-12-08T17:33:52",
+    "verdict": "approved"
+  },
+  "quick_start/draw_all_regions.gif": {
+    "mtime": 1796747311.2029212,
+    "note": "",
+    "updated": "2026-12-08T17:34:03",
+    "verdict": "approved"
+  },
+  "quick_start/fix_baseline.gif": {
+    "mtime": 1796747529.831749,
+    "note": "",
+    "updated": "2026-12-08T17:34:14",
+    "verdict": "approved"
+  },
+  "quick_start/fix_transcription.gif": {
+    "mtime": 1796746326.1161723,
+    "note": "",
+    "updated": "2026-12-08T17:35:11",
+    "verdict": "approved"
+  },
+  "quick_start/import_images.gif": {
+    "mtime": 1796745692.8686903,
+    "note": "",
+    "updated": "2026-12-08T17:35:23",
+    "verdict": "approved"
+  },
+  "quick_start/import_model.gif": {
+    "mtime": 1796739785.9397264,
+    "note": "",
+    "updated": "2026-12-08T15:25:56",
+    "verdict": "approved"
+  },
+  "quick_start/view_segmentation_results.gif": {
+    "mtime": 1796745773.0880103,
+    "note": "",
+    "updated": "2026-12-08T17:40:07",
+    "verdict": "needs_work"
+  },
+  "segment/adding_point_baseline.gif": {
+    "mtime": 1796747697.3643832,
+    "note": "",
+    "updated": "2026-12-08T17:35:32",
+    "verdict": "approved"
+  },
+  "segment/baseline_freehand.gif": {
+    "mtime": 1796747639.7671652,
+    "note": "",
+    "updated": "2026-12-08T17:35:42",
+    "verdict": "approved"
+  },
+  "segment/baseline_straight.gif": {
+    "mtime": 1796747611.5080583,
+    "note": "",
+    "updated": "2026-12-08T17:35:53",
+    "verdict": "approved"
+  },
+  "segment/scissors.gif": {
+    "mtime": 1796747768.4936526,
+    "note": "",
+    "updated": "2026-12-08T17:38:21",
+    "verdict": "approved"
+  }
+}

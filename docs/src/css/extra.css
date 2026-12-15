@@ -37,3 +37,13 @@ kbd {
   box-shadow: 0 1px 0px rgba(0, 0, 0, 0.2), 0 0 0 2px #fff inset;
   background-color: #f7f7f7;
 }*/
+/* GIF player controls (see src/javascripts/gif-controls.js) */
+.gif-player { display: inline-block; max-width: 100%; }
+.gif-player canvas { max-width: 100%; height: auto; cursor: pointer; display: block; }
+.gif-controls { display: flex; gap: .3rem; margin-top: .25rem; }
+.gif-btn {
+  font: inherit; font-size: .7rem; line-height: 1; padding: .25rem .55rem; cursor: pointer;
+  border: 1px solid #bbb; border-radius: .2rem;
+  background: #fff; color: #333;
+}
+.gif-btn.active { background: #2980b9; border-color: #2980b9; color: #fff; }

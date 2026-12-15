@@ -12,13 +12,13 @@ The virtual keyboard allows you to set a series of special characters to be easi
 
 ## Toggle the keyboard
 
-Toggling the virtual keyboard can be done in the "Transcription" panel or in the "Text" panel. Click on the "keyboard" button and place the cursor in the text field. As soon as you click the text field, the virtual keyboard will appear.
+Toggling the virtual keyboard can be done in the "Transcription" panel or in the "Text" panel. Click on the "keyboard" button in the header of the panel and place the cursor in a line. As soon as you click a line, the virtual keyboard will appear.
 
 ![image: Illustration of toggling the keyboard.](img/keyboard/toggle.gif "Toggling the keyboard from the Transcription and the Text panels.")
 
 ## Create a virtual keyboard
 
-It is possible to create your own virtual keyboard through the eScriptorium application by clicking "Manage keyboards", available when the virtual keyboard is toggled. Then click on "Create a new keyboard", then "Edit". In the edit panel, you can set the size of the keyboard (number of rows or columns) and configure each key by clicking on it. You can pick a glyph and then optionally assign a key binding to the key. Key binding allows you to set key board shortcuts.  
+It is possible to create your own virtual keyboard through the eScriptorium application by clicking "Manage keyboards", available when the virtual keyboard is toggled. Then click on "Create a new keyboard", then "Edit" (a keyboard can also be generated from images with "Generate Keyboard from Images"). In the edit panel, you can set the size of the keyboard (number of rows or columns) and configure each key by clicking on it. You can pick a glyph and then optionally assign a key binding to the key. Key binding allows you to set key board shortcuts.  
 
 It is possible to export the resulting keyboard configuration into a JSON file which you can share with other users or simply store on your machine to import in another documents.  
 
@@ -28,6 +28,10 @@ To set the new virtual keyboard as your default virtual keyboard, click on "Use"
 
 !!! Note
     Virtual keyboard configurations are tied to a document and a user. You need to share your configuration with another user if you want them to have it as well. Similarly, you will need to import or create the virtual keyboard configuration in each of your document.  
+
+## Keyboard shortcuts
+
+The "Shortcut settings" button of the keyboards manager opens a dialog where you can define the shortcuts used to type the keys of the virtual keyboard from your physical keyboard. Each key of a keyboard can also be given its own shortcut (a single character) when you edit it, as shown on the keys of the "demo" keyboard ("Press A", "Press C"...).
 
 ## Import a virtual keyboard configuration
 
